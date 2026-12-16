@@ -110,7 +110,7 @@
     <button id="calendarBtn" class="active" type="button">Calendar: commitments</button>
     <button id="topicsBtn" type="button">Topics: learning outcomes</button>
     <span class="asof">Indexed 16 Dec · Brisbane date</span>
-    <span class="asof" data-publication-timestamp>Published 2026-12-16 11:58 Brisbane</span>
+    <span class="asof" data-publication-timestamp>Published 2026-12-16 12:00 Brisbane</span>
   </div>
 </header>
 <main>
@@ -153,7 +153,7 @@
     <div class="metric"><strong id="completedCount">-</strong><span>completed evidence items</span></div>
     <div class="metric"><strong id="openCount">-</strong><span>open or overdue items</span></div>
     <div class="metric"><strong id="assessmentCount">-</strong><span>graded deadlines ahead</span></div>
-    <div class="metric"><strong id="nextItem">-</strong><span>next concrete commitment</span></div>
+    <div class="metric"><strong id="nextItem">-</strong><span>next dated item (may be a proposal)</span></div>
   </div>
 </main>
 <script>
@@ -234,8 +234,8 @@ const topics = [
   {course:'ECON1020', name:'Impact Report and final exam', status:'waiting', period:'7 Jan / 6-13 Feb', detail:'Impact Report has not released; exact exam sitting, seat and venue are unknown.'}
 ];
 
-const start = new Date('2026-12-01T12:00:00+10:00');
-const end = new Date('2027-02-13T12:00:00+10:00');
+const start = new Date(2026, 11, 1, 12);
+const end = new Date(2027, 1, 13, 12);
 const brisbaneToday = new Intl.DateTimeFormat('en-CA', {timeZone:'Australia/Brisbane', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
 const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 const pretty = d => d.toLocaleDateString('en-AU', {weekday:'short', day:'numeric', month:'short'});
@@ -265,7 +265,8 @@ function renderCalendar() {
     const firstDay = (gridOrigin.getDay()+6)%7;
     const gridStart = new Date(gridOrigin); gridStart.setDate(1-firstDay);
     const lastVisible = new Date(range.end);
-    const visibleDays = (Math.ceil((((lastVisible-gridStart)/86400000)+1)/7))*7;
+    const calendarDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const visibleDays = Math.ceil(((calendarDay(lastVisible)-calendarDay(gridStart))/86400000+1)/7)*7;
     for (let i=0; i<visibleDays; i++) {
       const d = new Date(gridStart); d.setDate(gridStart.getDate()+i);
       const key = iso(d);
