@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.4.3">
-<meta name="study-planner-updated-at" content="2026-12-17 14:52 Brisbane">
+<meta name="study-planner-version" content="1.5.0">
+<meta name="study-planner-updated-at" content="2026-12-17 20:58 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -25,7 +25,7 @@
   h1 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); }
   .subtitle { color: #b8c6d2; font-size: 12px; margin-top: 2px; }
   .controls { display: flex; flex: 1 1 610px; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
-  .mode-switch { display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid #647586; border-radius: 999px; background: #0d1620; }
+  .mode-switch { display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid #647586; border-radius: 999px; background: #0d1620; }
   .mode-switch button { padding: 5px 11px; border: 0; background: transparent; }
   .mode-switch button.active { background: #6d4ed1; }
   button { border: 1px solid #647586; background: #1a2733; color: var(--ink); border-radius: 999px; padding: 7px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -40,6 +40,9 @@
   .update-banner { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px clamp(14px, 2.5vw, 30px); border-bottom: 1px solid #4f7297; background: #213753; color: #edf7ff; }
   .update-banner button { margin-left: auto; padding: 5px 9px; }
   main { width: 100%; padding: 10px clamp(8px, 1.5vw, 22px) 26px; }
+  .published-view { display: grid; gap: 8px; }
+  .published-frame-note { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; padding: 8px 10px; border: 1px solid #52657a; border-radius: 8px; background: #172431; color: #cad5de; font-size: 12px; }
+  .published-frame { width: 100%; height: max(72vh, 720px); border: 1px solid var(--line); border-radius: 10px; background: white; }
   .summary { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 8px; margin-top: 16px; }
   .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .metric strong { display: block; font-size: 22px; }
@@ -74,14 +77,15 @@
   .event small { display: block; margin-top: 2px; }
   .event .course { font-weight: 900; display: inline-block; margin-right: 3px; }
   .event-header, .event-line, .event-content-line { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+  .event-header, .event-line, .event-content-line { min-width: 0; flex-wrap: wrap; }
   .event-header { min-height: 16px; }
-  .event-private-meta { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; min-width: 0; text-align: right; }
+  .event-private-meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 3px 6px; min-width: 0; margin-left: auto; text-align: right; }
   .event-private-meta strong { white-space: nowrap; }
   .event-content-line { align-items: flex-end; margin-top: 3px; }
-  .event-title { display: block; min-width: 0; line-height: 1.2; }
+  .event-title { display: block; flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
   .event-detail { display: inline; line-height: 1.2; }
   .event-kind { font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-  .event-state { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.18); font-size: 9px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; }
+  .event-state { display: inline-flex; flex: 0 0 auto; max-width: 100%; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.18); font-size: 9px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
   .event-state-icon { width: 13px; text-align: center; font-size: 12px; line-height: 1; }
   .preview-note { margin-bottom: 8px; padding: 8px 10px; border: 1px solid #52657a; border-radius: 8px; background: #172431; color: #cad5de; font-size: 12px; }
   .type { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; margin-right: 4px; font-size: 10px; font-weight: 1000; color: white; background: #0a0f14; border: 1px solid currentColor; vertical-align: -3px; }
@@ -162,7 +166,7 @@
   @media (max-width: 900px) {
     header { align-items: flex-start; }
     .planner-title { flex-basis: 100%; }
-    .controls { flex-wrap: wrap; justify-content: flex-end; }
+    .controls { flex-wrap: wrap; justify-content: flex-start; }
     .freshness { width: 100%; margin-left: 0; }
     .summary { grid-template-columns: 1fr 1fr; }
     .legend-sections { grid-template-columns: 1fr; }
@@ -170,7 +174,21 @@
     .legend-section:first-child { border-top: 0; padding-top: 0; }
     .weekdays, .days { grid-template-columns: repeat(5, minmax(110px, 1fr)) minmax(62px, .5fr) minmax(62px, .5fr); }
     .month.full-weekend .weekdays, .month.full-weekend .days { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
-    .calendar-scroll { overflow-x: auto; }
+    .calendar-scroll { overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .month { min-width: 900px; }
+    .month.full-weekend { min-width: 1050px; }
+  }
+  @media (max-width: 560px) {
+    header { gap: 10px; }
+    .controls { gap: 6px; }
+    .mode-switch { width: 100%; }
+    .mode-switch button { min-width: 0; padding-inline: 6px; white-space: normal; font-size: 12px; }
+    .controls > button { flex: 1 1 calc(50% - 6px); white-space: normal; }
+    .update-banner { align-items: flex-start; flex-wrap: wrap; }
+    .update-banner button { margin-left: 0; }
+    .summary { grid-template-columns: 1fr; }
+    .published-frame { height: 78vh; min-height: 560px; border-radius: 6px; }
+    .review-pair, .legend-review { grid-template-columns: 1fr; }
   }
   @media print {
     :root { color-scheme: light; }
@@ -191,8 +209,9 @@
   </div>
   <div class="controls">
     <div id="plannerModeSwitch" class="mode-switch" role="group" aria-label="Planner display mode">
-      <button id="privateModeBtn" class="active" type="button">Private</button>
-      <button id="publicModeBtn" type="button">Public</button>
+      <button id="privateModeBtn" class="active" type="button">Private draft</button>
+      <button id="publishedModeBtn" type="button">Public now</button>
+      <button id="publicModeBtn" type="button">Public preview</button>
     </div>
     <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
     <button id="topicsBtn" type="button">Topics: learning outcomes</button>
@@ -211,9 +230,17 @@
   <button id="dismissUpdates" type="button">Mark read and dismiss</button>
 </div>
 <main>
+  <section id="publishedView" class="published-view" hidden aria-label="Currently published public planner">
+    <div id="publishedFrameNote" class="published-frame-note">
+      <span id="publishedFrameText">Public now: the currently published planner.</span>
+      <a href="https://argo20k.github.io/t-hub-public/" target="_blank" rel="noreferrer">Open published page separately</a>
+    </div>
+    <iframe id="publishedFrame" class="published-frame" title="Currently published public study planner" loading="lazy"></iframe>
+  </section>
+  <div id="plannerSurface">
   <div id="publicPreviewNote" class="preview-note" hidden>
-    Public view: broad commitment labels, no Topics or detailed task links. The range begins at the earliest
-    overdue week, or at the current week when there is no overdue item.
+    Public preview: broad commitment labels, no Topics or detailed task links. This renders the latest private
+    data as it would appear publicly; it is not the currently published snapshot.
   </div>
   <div class="legend-wrap">
     <div id="plannerLegend" class="legend">
@@ -273,6 +300,7 @@
     <div class="metric"><strong id="assessmentCount">-</strong><span>graded deadlines ahead</span></div>
     <div class="metric"><strong id="nextItem">-</strong><span>next dated item · forecast is not allocation</span></div>
   </div>
+  </div>
 </main>
 <dialog id="releaseDialog" aria-labelledby="releaseTitle">
   <div class="release-head">
@@ -295,13 +323,21 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.4.3","latestPrivateUpdatedAt":"2026-12-17 14:52 Brisbane","publishedAt":"2026-12-17 14:56 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"a93b22cce6b6c5f35c8b03fba5fe0c7a759829d4108192b0606bd50af58ad351","latestPrivateVersion":"1.4.3"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.5.0","latestPrivateUpdatedAt":"2026-12-17 20:58 Brisbane","publishedAt":"2026-12-17 21:01 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"d5509e407ae471860cedf80da792cea8cc419f91f2f34d6297aaadddbd750496","latestPrivateVersion":"1.5.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.5.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Add Private draft, Public now and Public preview modes so the private planner can compare the published snapshot with the latest public rendering.',
+        'Show update banners in public mode and keep mobile calendar cards readable in a horizontally scrollable minimum-width grid.'
+      ]
+    },
     {
       version: '1.4.3',
       date: '17 Dec 2026',
@@ -829,7 +865,7 @@ function renderUnreadState() {
   const unread=unreadCount();
   updateCount.hidden=unread===0;
   updateCount.textContent=String(unread);
-  updateBanner.hidden=unread===0 || plannerMode==='public';
+  updateBanner.hidden=unread===0;
   updateBannerText.textContent=unread+' update'+(unread===1?'':'s')+' since your last visit';
 }
 function markUpdatesRead() {
@@ -997,15 +1033,29 @@ function renderVisualReview() {
   host.append(intro, pairs);
 }
 
-const privateModeBtn=document.getElementById('privateModeBtn'), publicModeBtn=document.getElementById('publicModeBtn');
+const privateModeBtn=document.getElementById('privateModeBtn');
+const publishedModeBtn=document.getElementById('publishedModeBtn');
+const publicModeBtn=document.getElementById('publicModeBtn');
 function applyPlannerMode(mode) {
   plannerMode=mode;
-  const isPublic=mode==='public';
+  const isPublishedView=mode==='published';
+  const isPublic=mode!=='private';
   document.getElementById('plannerModeSwitch').hidden=isPublishedPage;
   privateModeBtn.classList.toggle('active', !isPublic);
-  publicModeBtn.classList.toggle('active', isPublic);
+  publishedModeBtn.classList.toggle('active', isPublishedView);
+  publicModeBtn.classList.toggle('active', mode==='public');
   privateModeBtn.setAttribute('aria-pressed', String(!isPublic));
-  publicModeBtn.setAttribute('aria-pressed', String(isPublic));
+  publishedModeBtn.setAttribute('aria-pressed', String(isPublishedView));
+  publicModeBtn.setAttribute('aria-pressed', String(mode==='public'));
+  document.getElementById('publishedView').hidden=!isPublishedView;
+  document.getElementById('plannerSurface').hidden=isPublishedView;
+  const publishedFrame=document.getElementById('publishedFrame');
+  if (isPublishedView && !publishedFrame.getAttribute('src') && window.location.protocol==='file:') {
+    publishedFrame.src='../../t-hub-public/index.html';
+  }
+  document.getElementById('publishedFrameText').textContent=publicState.version
+    ? 'Public now · published v'+publicState.version+' on '+(publicState.publishedAt || 'an unknown date')+'.'
+    : 'Public now · the current published planner is unversioned or unavailable.';
   document.querySelectorAll('.private-only-legend').forEach(el => el.hidden=isPublic);
   document.getElementById('blankLegend').hidden=!isPublic;
   document.getElementById('estimateLegend').hidden=isPublic;
@@ -1031,7 +1081,7 @@ function applyPlannerMode(mode) {
       el.style.borderLeft='5px dashed #e1b958';
     }
   });
-  document.getElementById('publicPreviewNote').hidden=!isPublic || isPublishedPage;
+  document.getElementById('publicPreviewNote').hidden=mode!=='public' || isPublishedPage;
   document.getElementById('plannerDetailNote').hidden=isPublic;
   document.getElementById('plannerWorkflowNote').hidden=isPublic;
   document.getElementById('plannerSummary').hidden=isPublic;
@@ -1043,10 +1093,11 @@ function applyPlannerMode(mode) {
     calendarBtn.classList.add('active');
     topicsBtn.classList.remove('active');
   }
-  renderCalendar();
+  if (!isPublishedView) renderCalendar();
   renderUnreadState();
 }
 privateModeBtn.onclick=()=>applyPlannerMode('private');
+publishedModeBtn.onclick=()=>applyPlannerMode('published');
 publicModeBtn.onclick=()=>applyPlannerMode('public');
 const visualReviewDialog=document.getElementById('visualReviewDialog');
 document.getElementById('visualReviewBtn').onclick=()=>{renderVisualReview(); visualReviewDialog.showModal();};
