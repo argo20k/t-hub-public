@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.6.0">
-<meta name="study-planner-updated-at" content="2026-12-17 21:18 Brisbane">
+<meta name="study-planner-version" content="1.9.1">
+<meta name="study-planner-updated-at" content="2026-12-17 23:15 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -83,6 +83,7 @@
   .event-title { display: block; flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
   .event-detail { display: inline; line-height: 1.2; }
   .event-kind { font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .public-event .event-kind.fixed-badge { padding: 2px 6px; border: 1px solid #ff9caf; border-radius: 999px; background: #a62f4a; color: #fff7f9; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
   .event-state { display: inline-flex; flex: 0 0 auto; max-width: 100%; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.18); font-size: 9px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
   .event-state-icon { width: 13px; text-align: center; font-size: 12px; line-height: 1; }
   .preview-note { margin-bottom: 8px; padding: 8px 10px; border: 1px solid #52657a; border-radius: 8px; background: #172431; color: #cad5de; font-size: 12px; }
@@ -102,12 +103,16 @@
   .event.fixed .fixed-time { font-weight: 1000; font-size: 12px; }
   .event.allocated { background: var(--allocated); color: var(--allocated-ink); border-left: 8px double #63b4ef; }
   .event.allocated.done { background: var(--done); color: var(--done-ink); border-left-color: #62d893; box-shadow: 0 0 0 1px #092317; }
-  .event.forecast { background: var(--forecast); color: var(--forecast-ink); border-left: 6px dashed #e1b958; }
+  .event.forecast { position: relative; background: var(--forecast); color: var(--forecast-ink); border-left: 0; padding-left: 10px; }
+  .event.forecast::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; border-radius: inherit; background: repeating-linear-gradient(to bottom, #e1b958 0 7px, transparent 7px 12px); }
   .public-event.allocated, .public-event.forecast { background: #183a55; color: #d4eaff; border-color: rgba(255,255,255,.18); }
   .public-event.allocated { border-left: 8px double #72bdf2; }
-  .public-event.forecast { border-left: 6px dashed #72bdf2; }
+  .public-event.forecast { border-left: 0; padding-left: 10px; }
+  .public-event.forecast::before { background: repeating-linear-gradient(to bottom, #72bdf2 0 7px, transparent 7px 12px); }
   .public-event.fixed.assessed:not(.done) { background: #5d2432; color: #fff2f5; border-left-color: #ff8498; box-shadow: 0 0 0 1px #6f2b3a; }
-  .public-event.done, .public-event.assessed.done { background: #2a3139; color: #b8c0c8; border-color: rgba(255,255,255,.12); border-left-color: #697681; box-shadow: none; }
+  .public-event.done, .public-event.assessed.done, .public-event.allocated.done, .public-event.forecast.done { background: #2a3139; color: #b8c0c8; border-color: rgba(255,255,255,.12); border-left-color: #697681; box-shadow: none; }
+  .public-event.allocated.done { border-left-color: #697681; }
+  .public-event.forecast.done::before { background: repeating-linear-gradient(to bottom, #697681 0 7px, transparent 7px 12px); }
   .public-event.past-open { background: #5d2730; color: #ffdce1; border-left-color: #ff8498; }
   .public-event .event-state { background: rgba(0,0,0,.16); border-color: rgba(255,255,255,.22); }
   .timing-label { font-size: 9px; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; font-weight: 1000; }
@@ -156,6 +161,32 @@
   .review-difference .symbol { flex: 0 0 auto; font-weight: 1000; }
   .review-difference.add .symbol { color: #75d996; }
   .review-difference.remove .symbol { color: #aeb8c1; }
+  .format-options { display: grid; gap: 12px; margin-bottom: 14px; }
+  .format-option { padding: 11px; border: 1px solid #4b5d70; border-radius: 10px; background: #101923; }
+  .format-option h3 { margin: 0 0 3px; font-size: 15px; }
+  .format-option-intro { margin: 0 0 9px; color: var(--muted); font-size: 12px; }
+  .format-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .format-sample { min-width: 0; padding: 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+  .format-sample .event { margin: 0; }
+  .option-a-head, .option-b-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+  .option-time { font-size: 13px; font-weight: 1000; }
+  .option-fixed { padding: 2px 6px; border: 1px solid #ff9caf; border-radius: 999px; background: #a62f4a; color: #fff7f9; font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; }
+  .option-description { margin-top: 5px; overflow-wrap: anywhere; line-height: 1.25; }
+  .option-private-course { font-weight: 1000; }
+  .option-footer, .option-b-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 6px; color: #d3dde5; font-size: 10px; }
+  .option-timing { color: #bdd9ef; font-weight: 800; }
+  .option-footer .event-state, .event-private-footer .event-state { margin-left: auto; }
+  .event-private-head, .event-private-footer { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+  .event-private-head strong { font-size: 12px; }
+  .event-private-description { margin-top: 4px; overflow-wrap: anywhere; line-height: 1.25; }
+  .event-private-description .course { margin-right: 3px; }
+  .event-private-footer { margin-top: 6px; color: #d3dde5; font-size: 10px; }
+  .event-private-timing { color: #bdd9ef; font-weight: 850; }
+  .option-ids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 9px 0 0; padding: 0; list-style: none; color: #bdc9d3; font-size: 11px; }
+  .option-ids strong { color: #f2f5f7; }
+  .option-b-head { flex-wrap: nowrap; }
+  .option-b-identity { display: inline-flex; align-items: center; min-width: 0; font-weight: 1000; }
+  .option-b-meta .option-timing { margin-left: auto; }
   .legend-review { grid-template-columns: minmax(0, 1fr) minmax(250px, .55fr); }
   .legend-review .review-column { display: contents; }
   .legend-review .review-column h4 { display: block; grid-column: 1 / -1; margin-bottom: -6px; }
@@ -186,6 +217,7 @@
     .update-banner button { margin-left: 0; }
     .summary { grid-template-columns: 1fr; }
     .review-pair, .legend-review { grid-template-columns: 1fr; }
+    .format-samples, .option-ids { grid-template-columns: 1fr; }
   }
   @media print {
     :root { color-scheme: light; }
@@ -243,13 +275,13 @@
           </div>
         </section>
         <section class="legend-section">
-          <div class="legend-title">Timing authority</div>
+          <div class="legend-title">Timing flexibility</div>
           <div class="legend-grid">
             <span class="swatch"><span class="dot" style="background:#283747;border-left:5px solid #ff8498"></span>Fixed · official date/time</span>
-            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="study" style="background:var(--allocated);border-left:5px double #63b4ef"></span><span data-private-text="Allocated · T-Hub approved" data-public-text="Allocated · confirmed time">Allocated · T-Hub approved</span></span>
-            <span class="swatch"><span class="dot" data-private-style="forecast" data-public-style="study" style="background:var(--forecast);border-left:5px dashed #e1b958"></span><span data-private-text="Forecast only · unallocated" data-public-text="Forecast · flexible study">Forecast only · unallocated</span></span>
+            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="study" style="background:var(--allocated);border-left:5px double #63b4ef"></span><span data-private-text="Flexible · confirmed · allocated time" data-public-text="Flexible · confirmed study time" data-public-legacy-text="Allocated · confirmed time">Flexible · confirmed · allocated time</span></span>
+            <span class="swatch"><span class="dot" data-private-style="forecast" data-public-style="study" style="background:var(--forecast);border-left:5px dashed #e1b958"></span><span data-private-text="Flexible · forecast · unallocated" data-public-text="Flexible · forecast study time" data-public-legacy-text="Forecast · flexible study">Flexible · forecast · unallocated</span></span>
           </div>
-          <div class="legend-note"><span data-private-text="Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task." data-public-text="Flexible forecast placement may move and is not a reservation.">Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task.</span></div>
+          <div class="legend-note"><span data-private-text="Only Fixed is immovable. Confirmed flexible time may be reallocated; forecast placement is unconfirmed and may move." data-public-text="Only Fixed cannot move. Confirmed flexible study may be reallocated; forecast study may move." data-public-legacy-text="Flexible forecast placement may move and is not a reservation.">Only Fixed is immovable. Confirmed flexible time may be reallocated; forecast placement is unconfirmed and may move.</span></div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Event type and navigation</div>
@@ -312,13 +344,53 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.6.0","latestPrivateUpdatedAt":"2026-12-17 23:15 Brisbane","publishedAt":"2026-12-17 22:08 Brisbane","legacy":false,"context":"public","pendingVersions":5,"fingerprint":"7ae5e96ab1e05bb0b2d1c959681da6abf62a6e3fbfa1965362d759cb33a0b999","latestPrivateVersion":"1.9.1"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.9.1","latestPrivateUpdatedAt":"2026-12-17 23:15 Brisbane","publishedAt":"2026-12-17 22:53 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"c980d95f40da78aa012b895789aa8470d3adcb5cb5dce38f32fe42a164c98474","latestPrivateVersion":"1.9.1"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.9.1',
+      date: '17 Dec 2026',
+      changes: [
+        'Use an evenly spaced custom rail for forecast cards so dashed flexible markers remain consistent.',
+        'Prevent private green completion styling from overriding the subdued gray completion style in public views.'
+      ]
+    },
+    {
+      version: '1.9.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Apply the selected Option A private-card hierarchy: time first, red Fixed badge, course and task in the description, and flexible timing in a quiet footer.',
+        'Anchor Complete and Not started at the bottom right consistently without removing private task details.'
+      ]
+    },
+    {
+      version: '1.8.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Add two numbered private-card formatting options to Visual review without changing the live private layout.',
+        'Let the owner compare compact public-inspired and hybrid private arrangements element by element.'
+      ]
+    },
+    {
+      version: '1.7.1',
+      date: '17 Dec 2026',
+      changes: [
+        'Make Public now apply its retained snapshot version’s card and legend presentation instead of the current preview renderer.',
+        'Keep Public now and Public preview distinct when only formatting has changed between their versions.'
+      ]
+    },
+    {
+      version: '1.7.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Use consistent Fixed, Flexible confirmed and Flexible forecast timing language while preserving detailed private states.',
+        'In public cards, show a prominent Fixed badge only; move commitment and flexibility detail into the description.'
+      ]
+    },
     {
       version: '1.6.0',
       date: '17 Dec 2026',
@@ -510,6 +582,18 @@ const publicState = window.STUDY_PLANNER_PUBLIC_STATE || {version:null, publishe
 const isPublishedPage = publicState.context === 'public';
 let plannerMode = isPublishedPage ? 'public' : 'private';
 const isPublicRendering = () => plannerMode !== 'private';
+const versionAtLeast = (value, minimum) => {
+  const left=String(value || '0.0.0').split('.').map(Number);
+  const right=String(minimum).split('.').map(Number);
+  for (let index=0; index<3; index++) {
+    if (left[index]!==right[index]) return left[index]>right[index];
+  }
+  return true;
+};
+const presentationVersion = () => plannerMode==='published'
+  ? (publicState.publishedSnapshot?.version || publicState.version)
+  : plannerMeta.version;
+const usesFixedOnlyBadge = () => versionAtLeast(presentationVersion(), '1.7.0');
 
 const start = new Date(2026, 11, 1, 12);
 const end = new Date(2027, 1, 13, 12);
@@ -542,12 +626,21 @@ const publicEventKind = e => {
   return e.a || /deadline|due/i.test(e.t) ? 'Deadline' : 'Duration';
 };
 const publicEventTitle = e => {
-  if (eventTiming(e) === 'forecast') return 'Flexible university study';
-  if (eventTiming(e) === 'allocated') return 'University study';
-  if (/Applied Class/i.test(e.t)) return 'Zoom class';
-  if (/\bexam\b/i.test(e.t)) return 'University exam';
+  if (!usesFixedOnlyBadge()) {
+    if (eventTiming(e) === 'forecast') return 'Flexible university study';
+    if (eventTiming(e) === 'allocated') return 'University study';
+    if (/Applied Class/i.test(e.t)) return 'Zoom class';
+    if (/\bexam\b/i.test(e.t)) return 'University exam';
+    if (/releases/i.test(e.t)) return 'University assessment release';
+    if (/due|deadline|Quiz|Paper Review|Project|Report/i.test(e.t) && (e.a || /due|deadline/i.test(e.t))) return 'University assignment';
+    return 'University commitment';
+  }
+  if (eventTiming(e) === 'forecast') return 'Flexible university study · may move';
+  if (eventTiming(e) === 'allocated') return 'University study · confirmed flexible time';
+  if (/Applied Class/i.test(e.t)) return 'Zoom class · class time';
+  if (/\bexam\b/i.test(e.t)) return 'University exam · exam period';
   if (/releases/i.test(e.t)) return 'University assessment release';
-  if (/due|deadline|Quiz|Paper Review|Project|Report/i.test(e.t) && (e.a || /due|deadline/i.test(e.t))) return 'University assignment';
+  if (/due|deadline|Quiz|Paper Review|Project|Report/i.test(e.t) && (e.a || /due|deadline/i.test(e.t))) return 'University assignment deadline';
   return 'University commitment';
 };
 const compactDuration = minutes => {
@@ -592,12 +685,15 @@ const eventMainText = (event, timing) => {
 };
 const eventTimingLabel = (event, timing) => {
   if (isPublicRendering()) {
-    if (timing === 'forecast') return 'Forecast';
-    if (timing === 'allocated') return 'Allocated';
-    return publicEventKind(event);
+    if (!usesFixedOnlyBadge()) {
+      if (timing === 'forecast') return 'Forecast';
+      if (timing === 'allocated') return 'Allocated';
+      return publicEventKind(event);
+    }
+    return timing === 'fixed' ? 'Fixed' : '';
   }
-  if (timing === 'forecast') return 'Forecast';
-  if (timing === 'allocated') return 'Allocated';
+  if (timing === 'forecast') return 'Flexible · forecast';
+  if (timing === 'allocated') return 'Flexible · confirmed';
   if (timing === 'fixed') return 'Fixed';
   return publicEventKind(event);
 };
@@ -612,31 +708,36 @@ const eventTitle = (event, timing) => {
 };
 const renderEventContent = (item, event, timing, assessed, completion) => {
   if (!isPublicRendering()) {
-    const header = document.createElement('div');
-    header.className='event-header';
-    const identity = document.createElement('span');
+    const header=document.createElement('div'); header.className='event-private-head';
+    const main=document.createElement('strong'); main.textContent=eventMainText(event,timing); header.appendChild(main);
+    if (timing==='fixed') {
+      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent='Fixed'; header.appendChild(fixed);
+    }
+    const description=document.createElement('div'); description.className='event-private-description';
+    const identity=document.createElement('span');
     if (assessed) {
-      const type = document.createElement('span');
-      type.className='type assessed';
-      type.textContent='A';
+      const type=document.createElement('span'); type.className='type assessed'; type.textContent='A';
       identity.appendChild(type);
     }
-    appendEventPart(identity, 'course', event.c+':');
-    const meta = document.createElement('span');
-    meta.className='event-private-meta';
-    const main = document.createElement('strong');
-    main.textContent=eventMainText(event, timing);
-    meta.appendChild(main);
-    appendEventPart(meta, 'event-kind', eventTimingLabel(event, timing));
-    header.append(identity, meta);
-    item.appendChild(header);
+    appendEventPart(identity,'course',event.c+' ·');
+    description.append(identity,document.createTextNode(eventTitle(event,timing)));
+    const footer=document.createElement('div'); footer.className='event-private-footer';
+    if (timing==='allocated' || timing==='forecast') {
+      appendEventPart(footer,'event-private-timing',timing==='allocated'?'Flexible · confirmed':'Flexible · forecast');
+    }
+    const state=document.createElement('span'); state.className='event-state';
+    const stateIcon=document.createElement('span'); stateIcon.className='event-state-icon'; stateIcon.textContent=completion.icon;
+    state.append(stateIcon,document.createTextNode(completion.label)); footer.appendChild(state);
+    item.append(header,description,footer);
+    return;
   } else {
     const line = document.createElement('div');
     line.className='event-line';
     const main = document.createElement('strong');
     main.textContent=eventMainText(event, timing);
     line.appendChild(main);
-    appendEventPart(line, 'event-kind', eventTimingLabel(event, timing));
+    const timingLabel=appendEventPart(line, 'event-kind', eventTimingLabel(event, timing));
+    if (timingLabel && timing === 'fixed' && usesFixedOnlyBadge()) timingLabel.classList.add('fixed-badge');
     item.appendChild(line);
   }
 
@@ -645,10 +746,10 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
   const title = document.createElement('span');
   title.className='event-title';
   title.textContent=eventTitle(event, timing);
-  if (isPublicRendering() && timing === 'forecast') {
+  if (isPublicRendering() && !usesFixedOnlyBadge() && timing === 'forecast') {
     title.append(document.createTextNode(' · '));
     appendEventPart(title, 'event-detail', 'may move');
-  } else if (isPublicRendering() && timing === 'allocated') {
+  } else if (isPublicRendering() && !usesFixedOnlyBadge() && timing === 'allocated') {
     title.append(document.createTextNode(' · '));
     appendEventPart(title, 'event-detail', 'allocated time');
   }
@@ -749,8 +850,8 @@ function renderCalendar() {
         if (timing !== 'forecast' && key < brisbaneToday && e.s !== 'done') status = 'past-open';
         item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'')+(isPublicRendering()?' public-event':'');
         item.setAttribute('aria-label', isPublicRendering()
-          ? [publicEventTime(e), publicEventTitle(e), publicEventKind(e), timing === 'forecast' ? 'Forecast, may move' : timing === 'allocated' ? 'Allocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
-          : [e.c, e.t, timing === 'forecast' ? 'Forecast only, unallocated' : timing === 'allocated' ? 'Allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
+          ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? 'Fixed' : timing === 'allocated' ? 'Flexible confirmed' : 'Flexible forecast', completionState(e, status).label].filter(Boolean).join(' · ')
+          : [e.c, e.t, timing === 'forecast' ? 'Flexible forecast, unallocated' : timing === 'allocated' ? 'Flexible confirmed time, allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         renderEventContent(item, e, timing, assessed, completionState(e, status));
         cell.appendChild(item);
       });
@@ -960,6 +1061,117 @@ function reviewLegend(mode) {
   });
   return clone;
 }
+function privateOptionSample(option, event, status) {
+  const timing=eventTiming(event);
+  const sample=document.createElement('article'); sample.className='format-sample';
+  const card=document.createElement('div');
+  card.className='event '+status+(timing?' '+timing:'')+((event.a || event.k==='A')?' assessed':'');
+  const time=publicEventTime(event) || event.estimate || '';
+  const completion=completionState(event,status);
+  const state=document.createElement('span'); state.className='event-state';
+  state.append(document.createTextNode(completion.icon+' '+completion.label));
+  const flexibleLabel=timing==='allocated'
+    ? 'Flexible · confirmed'
+    : timing==='forecast'
+      ? 'Flexible · forecast'
+      : '';
+  if (option==='a') {
+    const head=document.createElement('div'); head.className='option-a-head';
+    const timeLabel=document.createElement('span'); timeLabel.className='option-time'; timeLabel.textContent=time;
+    head.appendChild(timeLabel);
+    if (timing==='fixed') {
+      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent='Fixed'; head.appendChild(fixed);
+    }
+    const description=document.createElement('div'); description.className='option-description';
+    const course=document.createElement('span'); course.className='option-private-course';
+    course.textContent=event.c+' · ';
+    description.append(course);
+    if (event.a || event.k==='A') {
+      const type=document.createElement('span'); type.className='type assessed'; type.textContent='A'; description.append(type);
+    }
+    description.append(document.createTextNode(event.t.replace(new RegExp('^'+time.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*·\\s*','i'),'') ));
+    const footer=document.createElement('div'); footer.className='option-footer';
+    if (flexibleLabel) {
+      const flexible=document.createElement('span'); flexible.className='option-timing'; flexible.textContent=flexibleLabel; footer.appendChild(flexible);
+    }
+    if (event.estimate && timing==='allocated') {
+      const estimate=document.createElement('span'); estimate.textContent=event.estimate; footer.appendChild(estimate);
+    }
+    footer.appendChild(state);
+    card.append(head,description,footer);
+  } else {
+    const head=document.createElement('div'); head.className='option-b-head';
+    const identity=document.createElement('span'); identity.className='option-b-identity';
+    if (event.a || event.k==='A') {
+      const type=document.createElement('span'); type.className='type assessed'; type.textContent='A'; identity.appendChild(type);
+    }
+    identity.append(document.createTextNode(event.c+':'));
+    head.appendChild(identity);
+    if (timing==='fixed') {
+      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent='Fixed'; head.appendChild(fixed);
+    }
+    const description=document.createElement('div'); description.className='option-description';
+    description.textContent=event.t.replace(new RegExp('^'+time.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*·\\s*','i'),'');
+    const meta=document.createElement('div'); meta.className='option-b-meta';
+    const timeLabel=document.createElement('strong'); timeLabel.textContent=time; meta.appendChild(timeLabel);
+    if (flexibleLabel) {
+      const flexible=document.createElement('span'); flexible.className='option-timing'; flexible.textContent=flexibleLabel; meta.appendChild(flexible);
+    }
+    meta.appendChild(state);
+    card.append(head,description,meta);
+  }
+  sample.appendChild(card);
+  return sample;
+}
+function privateFormatOptions() {
+  const wrapper=document.createElement('section'); wrapper.className='format-options';
+  const fixed=events.find(e=>e.d==='2026-12-18' && e.fixed && e.k==='A');
+  const allocated=events.find(e=>e.timing==='allocated');
+  const forecast=events.find(e=>e.d==='2026-12-18' && e.timing==='forecast');
+  const choices=[
+    {
+      option:'a',
+      title:'Option A · compact public-inspired private card',
+      intro:'Time leads. Course and A marker move into the description. Fixed is the only strong timing badge; flexible detail moves to a quiet footer.',
+      ids:[
+        ['A.1','Header: exact time leads, with the public-style red Fixed badge when applicable.'],
+        ['A.2','Description: course and A marker precede the full private task title.'],
+        ['A.3','Footer: Flexible · confirmed or Flexible · forecast appears in muted text.'],
+        ['A.4','State: Complete / Not started remains visible at the lower right.'],
+        ['A.5','Information kept: exact title, estimate, course, assessment marker and timing authority.']
+      ]
+    },
+    {
+      option:'b',
+      title:'Option B · hybrid private card',
+      intro:'Course and A marker keep their familiar position. The new red Fixed badge is adopted, while time and flexible state stay below the full task description.',
+      ids:[
+        ['B.1','Header: course and A marker retain the current leading position.'],
+        ['B.2','Header badge: only fixed events receive the new red Fixed badge.'],
+        ['B.3','Description: full private task title remains on its own line.'],
+        ['B.4','Meta row: exact time, flexible state and completion sit together below.'],
+        ['B.5','Information kept: exact title, estimate, course, assessment marker and timing authority.']
+      ]
+    }
+  ];
+  choices.forEach(choice => {
+    const option=document.createElement('div'); option.className='format-option';
+    const title=document.createElement('h3'); title.textContent=choice.title;
+    const intro=document.createElement('p'); intro.className='format-option-intro'; intro.textContent=choice.intro;
+    const samples=document.createElement('div'); samples.className='format-samples';
+    [fixed,allocated,forecast].filter(Boolean).forEach(event => samples.appendChild(
+      privateOptionSample(choice.option,event,event.s==='done'?'done':'planned')
+    ));
+    const ids=document.createElement('ul'); ids.className='option-ids';
+    choice.ids.forEach(([id,text]) => {
+      const item=document.createElement('li');
+      const strong=document.createElement('strong'); strong.textContent=id+' — ';
+      item.append(strong,document.createTextNode(text)); ids.appendChild(item);
+    });
+    option.append(title,intro,samples,ids); wrapper.appendChild(option);
+  });
+  return wrapper;
+}
 function renderVisualReview() {
   const host=document.getElementById('visualReviewBody');
   host.innerHTML='';
@@ -976,8 +1188,9 @@ function renderVisualReview() {
       ? [{type:'add',text:'Assessment markers.'},{type:'add',text:'Estimate guidance.'}]
       : [
           {type:'add',text:'Blank-day meaning.'},
-          {type:'add',text:'Blue Allocated + Forecast.'},
-          {type:'add',text:'Solid/dotted rails retained.'}
+          {type:'add',text:'Only Fixed receives a badge.'},
+          {type:'add',text:'Flexible status appears in the description.'},
+          {type:'add',text:'Solid/dotted rails retained for detail.'}
         ]);
     legendPair.appendChild(column);
   });
@@ -1006,16 +1219,16 @@ function renderVisualReview() {
       status:'past-open'
     },
     {
-      title:'Allocated study · not started',
+      title:'Flexible study · confirmed',
       privateNotes:[{type:'add',text:'Detailed study task.'}],
-      publicNotes:[{type:'add',text:'Confirmed time.'},{type:'add',text:'Blue Allocated.'},{type:'remove',text:'Task detail.'}],
+      publicNotes:[{type:'add',text:'Confirmed flexible time in the description.'},{type:'add',text:'No extra top-right label.'},{type:'remove',text:'Task detail.'}],
       event:events.find(e=>e.timing==='allocated'),
       status:'planned'
     },
     {
-      title:'Flexible study · not started',
-      privateNotes:[{type:'add',text:'Named tasks.'},{type:'add',text:'Yellow Forecast.'}],
-      publicNotes:[{type:'add',text:'One daily total.'},{type:'add',text:'Blue dotted Forecast.'},{type:'remove',text:'Task names.'}],
+      title:'Flexible study · forecast',
+      privateNotes:[{type:'add',text:'Named tasks.'},{type:'add',text:'Yellow forecast rail.'}],
+      publicNotes:[{type:'add',text:'One daily total · may move.'},{type:'add',text:'No extra top-right label.'},{type:'remove',text:'Task names.'}],
       event:events.find(e=>e.d==='2026-12-22' && e.timing==='forecast'),
       status:'planned'
     },
@@ -1039,7 +1252,7 @@ function renderVisualReview() {
     });
     pairs.appendChild(pair);
   });
-  host.append(intro, pairs);
+  host.append(privateFormatOptions(),intro,pairs);
 }
 
 const privateModeBtn=document.getElementById('privateModeBtn');
@@ -1074,7 +1287,9 @@ function applyPlannerMode(mode) {
   document.getElementById('blankLegend').hidden=!isPublic;
   document.getElementById('estimateLegend').hidden=isPublic;
   document.querySelectorAll('#plannerLegend [data-private-text]').forEach(el => {
-    el.textContent=isPublic?el.dataset.publicText:el.dataset.privateText;
+    el.textContent=!isPublic
+      ? el.dataset.privateText
+      : (usesFixedOnlyBadge() ? el.dataset.publicText : (el.dataset.publicLegacyText || el.dataset.publicText));
   });
   document.querySelectorAll('#plannerLegend [data-public-style]').forEach(el => {
     const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
