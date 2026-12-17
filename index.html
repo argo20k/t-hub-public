@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.9.1">
-<meta name="study-planner-updated-at" content="2026-12-17 23:15 Brisbane">
+<meta name="study-planner-version" content="1.13.0">
+<meta name="study-planner-updated-at" content="2026-12-17 23:50 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -25,15 +25,22 @@
   h1 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); }
   .subtitle { color: #b8c6d2; font-size: 12px; margin-top: 2px; }
   .controls { display: flex; flex: 1 1 610px; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+  .secondary-controls { display: flex; flex: 0 0 auto; gap: 8px; align-items: center; }
   .mode-switch { display: inline-grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border: 1px solid #647586; border-radius: 999px; background: #0d1620; }
   .mode-switch button { padding: 5px 11px; border: 0; background: transparent; }
   .mode-switch button.active { background: #6d4ed1; }
   .mode-switch button:disabled { cursor: not-allowed; opacity: .45; }
+  .view-switch { display: inline-grid; grid-template-columns: repeat(2, auto); padding: 3px; border: 1px solid #647586; border-radius: 999px; background: #0d1620; }
+  .view-switch button { padding: 5px 11px; border: 0; background: transparent; }
+  .view-switch button.active { background: #6d4ed1; }
+  .view-switch button:disabled { cursor: not-allowed; opacity: .45; }
   button { border: 1px solid #647586; background: #1a2733; color: var(--ink); border-radius: 999px; padding: 7px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   button.active { background: #6d4ed1; border-color: #9b87f5; }
+  button:disabled { cursor: not-allowed; opacity: .45; filter: saturate(.35); }
   button:hover, button:focus-visible { outline: 2px solid #b7a6ff; outline-offset: 2px; }
   .count { display: inline-grid; place-items: center; min-width: 19px; height: 19px; margin-left: 5px; padding: 0 5px; border-radius: 999px; background: #d84f70; color: white; font-size: 11px; }
   .freshness { display: grid; grid-template-columns: 52px auto auto; gap: 3px 8px; width: max-content; max-width: 100%; margin-left: auto; color: #b8c6d2; font-size: 11px; }
+  .header-status { display: flex; align-items: flex-start; justify-content: flex-end; gap: 10px; margin-left: auto; }
   .freshness-label { font-weight: 900; color: #e5edf4; }
   .freshness-value { font-variant-numeric: tabular-nums; }
   .freshness-delta { grid-column: 2 / 4; color: #d8cffc; }
@@ -184,6 +191,11 @@
   .event-private-timing { color: #bdd9ef; font-weight: 850; }
   .option-ids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 9px 0 0; padding: 0; list-style: none; color: #bdc9d3; font-size: 11px; }
   .option-ids strong { color: #f2f5f7; }
+  .wording-options { display: grid; gap: 8px; margin-bottom: 14px; }
+  .wording-option { display: grid; grid-template-columns: 56px 1fr 1fr; gap: 9px; align-items: center; padding: 9px; border: 1px solid #4b5d70; border-radius: 8px; background: #101923; }
+  .wording-option .wording-id { font-weight: 1000; color: #bdaeff; }
+  .wording-example { min-width: 0; padding: 6px 8px; border-radius: 6px; background: var(--panel); }
+  .wording-example small { display: block; margin-bottom: 2px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-size: 9px; }
   .option-b-head { flex-wrap: nowrap; }
   .option-b-identity { display: inline-flex; align-items: center; min-width: 0; font-weight: 1000; }
   .option-b-meta .option-timing { margin-left: auto; }
@@ -196,6 +208,7 @@
     header { align-items: flex-start; }
     .planner-title { flex-basis: 100%; }
     .controls { flex-wrap: wrap; justify-content: flex-start; }
+    .header-status { width: 100%; align-items: center; justify-content: space-between; margin-left: 0; }
     .freshness { width: 100%; margin-left: 0; }
     .summary { grid-template-columns: 1fr 1fr; }
     .legend-sections { grid-template-columns: 1fr; }
@@ -213,11 +226,17 @@
     .mode-switch { width: 100%; }
     .mode-switch button { min-width: 0; padding-inline: 6px; white-space: normal; font-size: 12px; }
     .controls > button { flex: 1 1 calc(50% - 6px); white-space: normal; }
+    .secondary-controls { width: 100%; }
+    .secondary-controls button { flex: 1 1 0; min-width: 0; white-space: normal; }
+    .view-switch { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .view-switch button { min-width: 0; white-space: normal; font-size: 12px; }
     .update-banner { align-items: flex-start; flex-wrap: wrap; }
     .update-banner button { margin-left: 0; }
     .summary { grid-template-columns: 1fr; }
     .review-pair, .legend-review { grid-template-columns: 1fr; }
     .format-samples, .option-ids { grid-template-columns: 1fr; }
+    .wording-option { grid-template-columns: 45px 1fr; }
+    .wording-option .wording-example:last-child { grid-column: 2; }
   }
   @media print {
     :root { color-scheme: light; }
@@ -242,16 +261,23 @@
       <button id="publicModeBtn" type="button">Public preview</button>
       <button id="publishedModeBtn" type="button">Public now</button>
     </div>
-    <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
-    <button id="topicsBtn" type="button">Topics: learning outcomes</button>
-    <button id="visualReviewBtn" type="button">Visual review</button>
-    <button id="updatesBtn" type="button">What’s new <span id="updateCount" class="count" hidden>0</span></button>
+    <div id="plannerViewSwitch" class="view-switch" role="group" aria-label="Planner view">
+      <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
+      <button id="topicsBtn" type="button">Topics: learning outcomes</button>
+    </div>
+    <div class="secondary-controls" role="group" aria-label="Planner actions">
+      <button id="visualReviewBtn" type="button">Visual review</button>
+      <button id="updatesBtn" type="button">What’s new <span id="updateCount" class="count" hidden>0</span></button>
+      <button id="livePlannerAction" type="button">Open live public planner ↗</button>
+    </div>
   </div>
-  <div class="freshness" aria-label="Planner freshness">
-    <span class="freshness-label">Private</span><span id="privateFreshness" class="freshness-value"></span><span id="privateVersion"></span>
-    <span class="freshness-label">Public</span><span id="publicFreshness" class="freshness-value"></span><span id="publicVersion"></span>
-    <span id="publicationDelta" class="freshness-delta"></span>
-    <span id="relativeFreshness" class="freshness-relative"></span>
+  <div class="header-status">
+    <div class="freshness" aria-label="Planner freshness">
+      <span class="freshness-label">Private</span><span id="privateFreshness" class="freshness-value"></span><span id="privateVersion"></span>
+      <span class="freshness-label">Public</span><span id="publicFreshness" class="freshness-value"></span><span id="publicVersion"></span>
+      <span id="publicationDelta" class="freshness-delta"></span>
+      <span id="relativeFreshness" class="freshness-relative"></span>
+    </div>
   </div>
 </header>
 <div id="updateBanner" class="update-banner" hidden>
@@ -260,9 +286,6 @@
 </div>
 <main>
   <div id="plannerSurface">
-  <div id="publicPreviewNote" class="preview-note" hidden>
-    Public preview: latest private data rendered with public wording.
-  </div>
   <div class="legend-wrap">
     <div id="plannerLegend" class="legend">
       <div class="legend-sections">
@@ -344,13 +367,45 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.9.1","latestPrivateUpdatedAt":"2026-12-17 23:50 Brisbane","publishedAt":"2026-12-17 22:53 Brisbane","legacy":false,"context":"public","pendingVersions":4,"fingerprint":"c980d95f40da78aa012b895789aa8470d3adcb5cb5dce38f32fe42a164c98474","latestPrivateVersion":"1.13.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.13.0","latestPrivateUpdatedAt":"2026-12-17 23:50 Brisbane","publishedAt":"2026-12-17 23:27 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"cb5f6e26da85c2c7df11c4923dc9056aab79251e7f25d5f6b2b0b7b5fa666a08","latestPrivateVersion":"1.13.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.13.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Keep Visual review, What’s new and Open live public planner together as one wrapped action group.',
+        'Use the selected status wording: Public X versions behind, or Public up to date.'
+      ]
+    },
+    {
+      version: '1.12.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Make Open live public planner a standard header control visible in Private, Public preview and Public now.',
+        'Keep the action beside the other header controls and allow the controls to wrap naturally when space is limited.'
+      ]
+    },
+    {
+      version: '1.11.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Group Calendar and Topics into a two-way segmented view switch.',
+        'Keep Calendar, Topics and Visual review visible but disabled in public modes, always returning public views to Calendar.'
+      ]
+    },
+    {
+      version: '1.10.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Add a prominent Open live public planner action to Public preview and Public now while keeping Private uncluttered.',
+        'Open the deployed GitHub Pages planner in a separate tab for a real-site check.'
+      ]
+    },
     {
       version: '1.9.1',
       date: '17 Dec 2026',
@@ -892,10 +947,10 @@ const publicDelta = () => {
   const latestPrivate = publicState.context === 'public'
     ? (publicState.latestPrivateVersion || publicState.version || plannerMeta.version)
     : plannerMeta.version;
-  if (!publicState.version) return 'Legacy public snapshot · 1 version not published';
+  if (!publicState.version) return 'Public version unavailable';
   if (publicState.context === 'public' && Number.isInteger(publicState.pendingVersions)) {
     const pending = publicState.pendingVersions;
-    return pending === 0 ? '0 changes pending' : pending+' version'+(pending===1?'':'s')+' not published';
+    return pending === 0 ? 'Public up to date' : 'Public '+pending+' version'+(pending===1?'':'s')+' behind';
   }
   const announcedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === latestPrivate);
   const publishedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === publicState.version);
@@ -903,9 +958,9 @@ const publicDelta = () => {
     ? Math.max(0, publishedIndex - announcedIndex)
     : 0;
   if (publicState.context === 'public' && !publicState.latestPrivateVersion && plannerMeta.version !== publicState.version) {
-    return '0 changes pending · private drift is not live until a metadata update';
+    return 'Public up to date · private drift not announced';
   }
-  return pending === 0 ? '0 changes pending' : pending+' version'+(pending===1?'':'s')+' not published';
+  return pending === 0 ? 'Public up to date' : 'Public '+pending+' version'+(pending===1?'':'s')+' behind';
 };
 const parseBrisbaneTime = value => {
   const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) Brisbane$/.exec(value);
@@ -1252,7 +1307,27 @@ function renderVisualReview() {
     });
     pairs.appendChild(pair);
   });
-  host.append(privateFormatOptions(),intro,pairs);
+  const wording=document.createElement('section'); wording.className='wording-options';
+  const wordingTitle=document.createElement('h3'); wordingTitle.textContent='Version status wording options';
+  wording.appendChild(wordingTitle);
+  [
+    ['V.1','3 versions ahead','Up to date'],
+    ['V.2','3 versions unpublished','No unpublished versions'],
+    ['V.3','3 planner updates pending','0 planner updates pending'],
+    ['V.4','Public is 3 versions behind','Public is current'],
+    ['V.5','Public planner: 3 versions behind','Public planner: current']
+  ].forEach(([id,behind,current]) => {
+    const row=document.createElement('div'); row.className='wording-option';
+    const label=document.createElement('span'); label.className='wording-id'; label.textContent=id;
+    const drift=document.createElement('div'); drift.className='wording-example';
+    const driftHelp=document.createElement('small'); driftHelp.textContent='When private is newer';
+    drift.append(driftHelp,document.createTextNode(behind));
+    const matched=document.createElement('div'); matched.className='wording-example';
+    const matchedHelp=document.createElement('small'); matchedHelp.textContent='When versions match';
+    matched.append(matchedHelp,document.createTextNode(current));
+    row.append(label,drift,matched); wording.appendChild(row);
+  });
+  host.append(wording,intro,pairs);
 }
 
 const privateModeBtn=document.getElementById('privateModeBtn');
@@ -1310,18 +1385,12 @@ function applyPlannerMode(mode) {
       el.style.borderLeft='5px dashed #e1b958';
     }
   });
-  const publicPreviewNote=document.getElementById('publicPreviewNote');
-  publicPreviewNote.hidden=!isPublic || isPublishedPage;
-  publicPreviewNote.textContent=isPublishedView
-    ? 'Public now · published v'+publicState.version+' from '+publicState.publishedAt+'. This is the last published data snapshot.'
-    : (publicMatchesPreview
-      ? 'Public preview · latest private data v'+plannerMeta.version+' rendered with public wording. Public now matches this version and is unavailable as a duplicate.'
-      : 'Public preview · latest private data v'+plannerMeta.version+' rendered with public wording. It is not published yet; compare it with Public now.');
   document.getElementById('plannerDetailNote').hidden=isPublic;
   document.getElementById('plannerWorkflowNote').hidden=isPublic;
   document.getElementById('plannerSummary').hidden=isPublic;
-  topicsBtn.hidden=isPublic;
-  document.getElementById('visualReviewBtn').hidden=isPublic;
+  calendarBtn.disabled=isPublic;
+  topicsBtn.disabled=isPublic;
+  document.getElementById('visualReviewBtn').disabled=isPublic;
   if (isPublic) {
     document.getElementById('calendarView').classList.add('active');
     document.getElementById('topicsView').classList.remove('active');
@@ -1334,6 +1403,7 @@ function applyPlannerMode(mode) {
 privateModeBtn.onclick=()=>applyPlannerMode('private');
 publishedModeBtn.onclick=()=>applyPlannerMode('published');
 publicModeBtn.onclick=()=>applyPlannerMode('public');
+document.getElementById('livePlannerAction').onclick=()=>window.open('https://argo20k.github.io/t-hub-public/','_blank','noopener,noreferrer');
 const visualReviewDialog=document.getElementById('visualReviewDialog');
 document.getElementById('visualReviewBtn').onclick=()=>{renderVisualReview(); visualReviewDialog.showModal();};
 document.getElementById('closeVisualReview').onclick=()=>visualReviewDialog.close();
