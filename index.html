@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.1.0">
-<meta name="study-planner-updated-at" content="2026-12-17 10:05 Brisbane">
+<meta name="study-planner-version" content="1.2.0">
+<meta name="study-planner-updated-at" content="2026-12-17 10:38 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -74,23 +74,23 @@
   .waiting { background: var(--waiting); color: var(--waiting-ink); }
   .break { background: var(--break); color: var(--break-ink); }
   .past-open { background: var(--past-open); color: var(--past-open-ink); font-weight: 700; }
-  .event.fixed { border: 2px solid #a28ee8; padding: 5px 6px; box-shadow: 0 0 0 1px #211b35; }
-  .event.assessed { border-color: #ff829e; box-shadow: 0 0 0 1px #25070f; }
-  .event.assessed.done { background: var(--done); color: var(--done-ink); border-color: #62d893; box-shadow: 0 0 0 1px #092317; }
-  .event.fixed .fixed-label { display: block; font-size: 9px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; font-weight: 1000; color: #ded5ff; }
+  .event.fixed { border-left: 6px solid #ff8498; padding-left: 8px; }
+  .event.assessed { border-left-color: #ff8498; box-shadow: 0 0 0 1px #25070f; }
+  .event.assessed.done { background: var(--done); color: var(--done-ink); border-left-color: #62d893; box-shadow: 0 0 0 1px #092317; }
+  .event.fixed .fixed-label { display: block; font-size: 9px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; font-weight: 1000; color: #ffd8df; }
   .event.assessed .fixed-label { color: #ffe0e6; }
   .event.assessed.done .fixed-label { color: #b9f5cc; }
   .event.fixed .fixed-time { font-weight: 1000; font-size: 12px; }
-  .event.allocated { background: var(--allocated); color: var(--allocated-ink); border: 2px solid #559bd5; }
-  .event.forecast { background: var(--forecast); color: var(--forecast-ink); border: 2px dashed #d6b15a; }
+  .event.allocated { background: var(--allocated); color: var(--allocated-ink); border-left: 8px double #63b4ef; }
+  .event.forecast { background: var(--forecast); color: var(--forecast-ink); border-left: 6px dashed #e1b958; }
   .timing-label { font-size: 9px; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; font-weight: 1000; }
   .type.assessed { background: var(--fixed); border-color: #ff9caf; }
   .break-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; padding: 5px 7px; min-height: 31px; }
   .break-span.start { margin-left: 0; border-radius: 5px 0 0 5px; }
   .break-span.end { margin-right: 0; border-radius: 0 5px 5px 0; }
-  .exam-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; padding: 5px 7px; background: #4a3540; color: #ffe2e8; min-height: 31px; border-color: #bd6d82; }
-  .exam-span.start { margin-left: 0; border-radius: 5px 0 0 5px; }
-  .exam-span.end { margin-right: 0; border-radius: 0 5px 5px 0; }
+  .exam-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; border-top: 2px solid #bd6d82; border-bottom: 2px solid #bd6d82; padding: 5px 7px; background: #4a3540; color: #ffe2e8; min-height: 31px; }
+  .exam-span.start { margin-left: 0; border-radius: 5px 0 0 5px; border-left: 2px solid #bd6d82; }
+  .exam-span.end { margin-right: 0; border-radius: 0 5px 5px 0; border-right: 2px solid #bd6d82; }
   .view { display: none; }
   .view.active { display: block; }
   .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
@@ -166,18 +166,16 @@
           <div class="legend-title">Completion / work state</div>
           <div class="legend-grid">
             <span class="swatch"><span class="dot" style="background:var(--past-open)"></span>Overdue · derived from an incomplete deadline</span>
-            <span class="swatch"><span class="dot" style="background:var(--open)"></span>Open / in progress</span>
             <span class="swatch"><span class="dot" style="background:var(--done)"></span>Complete</span>
             <span class="swatch"><span class="dot" style="background:var(--planned)"></span>Not started</span>
-            <span class="swatch"><span class="dot" style="background:var(--waiting)"></span>Waiting for source/details</span>
           </div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Timing authority</div>
           <div class="legend-grid">
-            <span class="swatch"><span class="dot" style="background:transparent;border:2px solid #a28ee8"></span>Fixed · official date/time</span>
-            <span class="swatch"><span class="dot" style="background:var(--allocated);border:2px solid #559bd5"></span>Allocated · T-Hub approved</span>
-            <span class="swatch"><span class="dot" style="background:var(--forecast);border:2px dashed #d6b15a"></span>Forecast only · unallocated</span>
+            <span class="swatch"><span class="dot" style="background:#283747;border-left:5px solid #ff8498"></span>Fixed · official date/time</span>
+            <span class="swatch"><span class="dot" style="background:var(--allocated);border-left:5px double #63b4ef"></span>Allocated · T-Hub approved</span>
+            <span class="swatch"><span class="dot" style="background:var(--forecast);border-left:5px dashed #e1b958"></span>Forecast only · unallocated</span>
           </div>
           <div class="legend-note">Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task.</div>
         </section>
@@ -186,7 +184,8 @@
           <div class="legend-grid">
             <span class="swatch"><span class="type-key" style="background:var(--fixed);border-color:#ff829e">A</span>Assessment or compulsory assessed class</span>
             <span class="swatch"><span class="dot" style="background:var(--planned)"></span>No A badge means learning / flexible preparation</span>
-            <span class="swatch"><span class="dot" style="background:var(--break)"></span>Break / holiday</span>
+            <span class="swatch"><span class="dot" style="background:var(--break)"></span>Teaching break</span>
+            <span class="swatch"><span class="dot" style="background:#4a3540;border:2px solid #bd6d82"></span>Fixed exam window · sitting TBA</span>
             <span class="swatch"><span class="today-key"></span>Today</span>
           </div>
           <div class="legend-note">Use <strong>est. 45m</strong> for estimates and <strong>45m</strong> after a confirmed or reported duration.</div>
@@ -202,8 +201,8 @@
     <div class="topic-grid" id="topics"></div>
     <div class="note">
       Topic status is not inferred from a page having been indexed. “Complete” requires recorded learning or
-      submission evidence; “open” means a named task is unfinished; “waiting” means released material or exact
-      details are not yet available.
+      submission evidence. “Not started” means the named outcome is unfinished; a waiting-for-source note names
+      availability separately without adding another work state.
     </div>
   </section>
   <div class="note">
@@ -213,7 +212,7 @@
   </div>
   <div class="summary">
     <div class="metric"><strong id="completedCount">-</strong><span>completed evidence items</span></div>
-    <div class="metric"><strong id="openCount">-</strong><span>open or overdue items</span></div>
+    <div class="metric"><strong id="openCount">-</strong><span>not-started or overdue items</span></div>
     <div class="metric"><strong id="assessmentCount">-</strong><span>graded deadlines ahead</span></div>
     <div class="metric"><strong id="nextItem">-</strong><span>next dated item · forecast is not allocation</span></div>
   </div>
@@ -232,13 +231,22 @@
   </div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"publishedAt":"2026-12-17 10:13 Brisbane","fingerprint":"01dd43103fe2f5c4240982c4d274b6f4a726544bfc962b576db38c855709a0c7","version":"1.1.0","legacy":false};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"publishedAt":"2026-12-17 10:44 Brisbane","fingerprint":"4befafde294fd36a3b899aa8e9a879bbc3100a1c5f0a69e9df3d4afbc71f7091","context":"public","version":"1.2.0","legacy":false};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.2.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Simplify work state to Not started, Complete and derived Overdue.',
+        'Use left rails for Fixed, Allocated and Forecast-only timing authority.',
+        'Treat future ECON lecture/tutorial learning as self-paced Forecast-only work and restore connected date ranges.'
+      ]
+    },
     {
       version: '1.1.0',
       date: '17 Dec 2026',
@@ -270,10 +278,10 @@ const events = [
   {d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Paper Review + Quizzes 2/3 individual deadlines', s:'done', a:true},
   {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
   {d:'2026-12-15', c:'STAT', k:'A', t:'Quiz 4 individual complete', s:'done'},
-  {d:'2026-12-16', c:'STAT', k:'L', t:'Normal distribution preparation', s:'open', timing:'forecast', estimate:'est. 45m'},
-  {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'planned', timing:'forecast', estimate:'est. 75m'},
-  {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 5 + collaborative Quiz 5', s:'open'},
-  {d:'2026-12-21', c:'STAT', k:'A', t:'2:00 pm · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'open', a:true},
+  {d:'2026-12-16', c:'STAT', k:'L', t:'Normal distribution preparation', s:'planned', timing:'forecast', estimate:'est. 45m'},
+  {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'planned', timing:'allocated', time:'09:10-11:55 (with break)', approvedAt:'17 Dec'},
+  {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 5 + collaborative Quiz 5', s:'planned'},
+  {d:'2026-12-21', c:'STAT', k:'A', t:'2:00 pm · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'planned', a:true},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
   {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
   {d:'2027-01-11', c:'STAT', k:'A', t:'2:00 pm · Quizzes 6/7 individual deadlines', s:'planned', a:true},
@@ -281,9 +289,9 @@ const events = [
   {d:'2027-01-15', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 9 + collaborative Quiz 9', s:'planned'},
   {d:'2027-01-18', c:'STAT', k:'A', t:'2:00 pm · Quizzes 8/9 individual deadlines', s:'planned', a:true},
   {d:'2027-01-19', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 10 + collaborative Quiz 10', s:'planned'},
-  {d:'2027-01-22', c:'STAT', k:'A', timing:'forecast', estimate:'est. 90m', t:'Applied class pattern · allocation to verify', s:'waiting'},
+  {d:'2027-01-22', c:'STAT', k:'A', timing:'forecast', estimate:'est. 90m', t:'Applied class pattern · allocation to verify', s:'planned'},
   {d:'2027-01-25', c:'STAT', k:'A', t:'2:00 pm · Quiz 10 individual deadline', s:'planned', a:true},
-  {d:'2027-01-27', c:'STAT', k:'A', t:'2:00 pm · Research Project due', s:'open', a:true},
+  {d:'2027-01-27', c:'STAT', k:'A', t:'2:00 pm · Research Project due', s:'planned', a:true},
 
   // ECON1020 teaching and graded work
   {d:'2026-12-01', c:'ECON', k:'L', t:'Lecture · GDP / introduction', s:'done'},
@@ -293,21 +301,21 @@ const events = [
   {d:'2026-12-08', c:'ECON', k:'L', t:'Topic 2 Growth tutorial', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
-  {d:'2026-12-15', c:'ECON', k:'L', t:'Lecture 5 AD-AS · source complete, learning open', s:'open', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-15', c:'ECON', k:'L', t:'Topic 4 Inflation tutorial · uncompleted', s:'past-open', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-17', c:'ECON', k:'L', fixed:true, time:'1:00-3:00 pm', t:'Fiscal Policy lecture', s:'planned'},
-  {d:'2026-12-17', c:'ECON', k:'L', fixed:true, time:'3:00-5:00 pm', t:'AD-AS tutorial', s:'planned'},
-  {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'open', timing:'forecast', estimate:'est. 45m'},
-  {d:'2026-12-22', c:'ECON', k:'L', fixed:true, time:'Official timetable · 1:00-5:00 pm', t:'Money & Banking lecture + Fiscal Policy tutorial', s:'planned'},
-  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet catch-up', s:'open', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'open', timing:'forecast', estimate:'est. 75m'},
+  {d:'2026-12-15', c:'ECON', k:'L', t:'Lecture 5 AD-AS learning · source complete', s:'planned', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-15', c:'ECON', k:'L', t:'Topic 4 Inflation tutorial', s:'planned', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-17', c:'ECON', k:'L', t:'Fiscal Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-17', c:'ECON', k:'L', t:'AD-AS tutorial self-paced learning', s:'planned', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'planned', timing:'forecast', estimate:'est. 45m'},
+  {d:'2026-12-22', c:'ECON', k:'L', t:'Money & Banking + Fiscal Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
+  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet catch-up', s:'planned', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'planned', timing:'forecast', estimate:'est. 75m'},
   {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 9 am', s:'planned', a:true},
-  {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 4 pm', s:'open', a:true},
-  {d:'2027-01-12', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'Monetary Policy + Money/Banking tutorial', s:'planned'},
-  {d:'2027-01-14', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'Open Macroeconomy + Monetary Policy tutorial', s:'planned'},
-  {d:'2027-01-19', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'International Finance + Open Economy tutorial', s:'planned'},
-  {d:'2027-01-21', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'Course review + International Finance tutorial', s:'planned'},
-  {d:'2027-01-29', c:'ECON', k:'A', t:'Impact Report due 4 pm', s:'open', a:true},
+  {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 4 pm', s:'planned', a:true},
+  {d:'2027-01-12', c:'ECON', k:'L', t:'Monetary Policy + Money/Banking self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
+  {d:'2027-01-14', c:'ECON', k:'L', t:'Open Macroeconomy + Monetary Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
+  {d:'2027-01-19', c:'ECON', k:'L', t:'International Finance + Open Economy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
+  {d:'2027-01-21', c:'ECON', k:'L', t:'Course review + International Finance self-paced learning', s:'planned', timing:'forecast', estimate:'est. 90m'},
+  {d:'2027-01-29', c:'ECON', k:'A', t:'Impact Report due 4 pm', s:'planned', a:true},
 ];
 
 const breakSpans = [
@@ -404,7 +412,7 @@ function renderCalendar() {
         let status = e.s;
         if (status === 'progress') status = 'open';
         if (timing === 'forecast' && status === 'past-open') status = 'open';
-        if (timing !== 'forecast' && key < brisbaneToday && e.s === 'open') status = 'past-open';
+        if (timing !== 'forecast' && key < brisbaneToday && e.s !== 'done') status = 'past-open';
         item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'');
         item.setAttribute('aria-label', [e.c, e.t, timing === 'forecast' ? 'Forecast only, unallocated' : timing === 'allocated' ? 'Allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         const type = document.createElement('span');
@@ -443,7 +451,8 @@ function renderTopics() {
   topics.forEach(t => {
     const card = document.createElement('article'); card.className='topic '+t.status;
     const tag = document.createElement('div'); tag.className='tag';
-    tag.textContent=t.course+' · '+t.period+' · '+(t.status==='past-open'?'past / incomplete':t.status);
+    const topicState=t.status==='done'?'complete':t.status==='waiting'?'not started · source/details waiting':'not started';
+    tag.textContent=t.course+' · '+t.period+' · '+topicState;
     const h = document.createElement('h3'); h.textContent=t.name;
     const p = document.createElement('p'); p.textContent=t.detail;
     card.append(tag,h,p); host.appendChild(card);
@@ -452,7 +461,7 @@ function renderTopics() {
 
 renderCalendar(); renderTopics();
 document.getElementById('completedCount').textContent=events.filter(e=>e.s==='done').length;
-document.getElementById('openCount').textContent=events.filter(e=>e.s==='open'||e.s==='past-open'||e.s==='progress').length;
+document.getElementById('openCount').textContent=events.filter(e=>['open','past-open','progress','planned'].includes(e.s)).length;
 document.getElementById('assessmentCount').textContent=events.filter(e=>e.a && e.d>=brisbaneToday && e.s!=='done').length;
 const next = events.filter(e=>e.d>=brisbaneToday && ['progress','open','planned'].includes(e.s)).sort((a,b)=>a.d.localeCompare(b.d))[0];
 document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00+10:00'))+' · '+next.t+(next.timing==='forecast'?' · forecast only':'') : 'No known item';
@@ -465,6 +474,7 @@ const releasedAfter = version => {
   return index;
 };
 const publicDelta = () => {
+  if (publicState.context === 'public') return 'Published snapshot v'+plannerMeta.version+' · private drift is not live on this public page.';
   if (!publicState.version) return 'Public snapshot is an unversioned legacy release; publish v'+plannerMeta.version+' to establish the baseline.';
   const behind = releasedAfter(publicState.version);
   return behind === 0 ? 'Public snapshot is up to date with the private planner.' : 'Public snapshot is '+behind+' version'+(behind===1?'':'s')+' behind the private planner.';
