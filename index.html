@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.2.1">
-<meta name="study-planner-updated-at" content="2026-12-17 10:48 Brisbane">
+<meta name="study-planner-version" content="1.4.3">
+<meta name="study-planner-updated-at" content="2026-12-17 14:52 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -21,9 +21,13 @@
   [hidden] { display: none !important; }
   body { margin: 0; font: 15px/1.38 system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
   header { min-height: 78px; padding: 14px clamp(14px, 2.5vw, 30px); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: #111c28; color: white; border-bottom: 3px solid #7f5af0; }
+  .planner-title { flex: 0 0 auto; }
   h1 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); }
   .subtitle { color: #b8c6d2; font-size: 12px; margin-top: 2px; }
-  .controls { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+  .controls { display: flex; flex: 1 1 610px; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+  .mode-switch { display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid #647586; border-radius: 999px; background: #0d1620; }
+  .mode-switch button { padding: 5px 11px; border: 0; background: transparent; }
+  .mode-switch button.active { background: #6d4ed1; }
   button { border: 1px solid #647586; background: #1a2733; color: var(--ink); border-radius: 999px; padding: 7px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   button.active { background: #6d4ed1; border-color: #9b87f5; }
   button:hover, button:focus-visible { outline: 2px solid #b7a6ff; outline-offset: 2px; }
@@ -57,6 +61,7 @@
   .month:last-child { border-bottom: 0; }
   .month h2 { margin: 0; padding: 6px 10px; font-size: 14px; background: var(--panel-2); }
   .weekdays, .days { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)) minmax(68px, .52fr) minmax(68px, .52fr); }
+  .month.full-weekend .weekdays, .month.full-weekend .days { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
   .weekday { padding: 7px; text-align: center; font-weight: 800; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #101923; color: #cdd7df; }
   .day { min-height: 120px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
   .day:nth-child(7n) { border-right: 0; }
@@ -68,6 +73,17 @@
   .event { border-radius: 5px; padding: 4px 5px; margin: 3px 0; font-size: 11.5px; border: 1px solid rgba(255,255,255,.12); }
   .event small { display: block; margin-top: 2px; }
   .event .course { font-weight: 900; display: inline-block; margin-right: 3px; }
+  .event-header, .event-line, .event-content-line { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+  .event-header { min-height: 16px; }
+  .event-private-meta { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: 6px; min-width: 0; text-align: right; }
+  .event-private-meta strong { white-space: nowrap; }
+  .event-content-line { align-items: flex-end; margin-top: 3px; }
+  .event-title { display: block; min-width: 0; line-height: 1.2; }
+  .event-detail { display: inline; line-height: 1.2; }
+  .event-kind { font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .event-state { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.18); font-size: 9px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; }
+  .event-state-icon { width: 13px; text-align: center; font-size: 12px; line-height: 1; }
+  .preview-note { margin-bottom: 8px; padding: 8px 10px; border: 1px solid #52657a; border-radius: 8px; background: #172431; color: #cad5de; font-size: 12px; }
   .type { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; margin-right: 4px; font-size: 10px; font-weight: 1000; color: white; background: #0a0f14; border: 1px solid currentColor; vertical-align: -3px; }
   .done { background: var(--done); color: var(--done-ink); }
   .open { background: var(--open); color: var(--open-ink); }
@@ -83,7 +99,15 @@
   .event.assessed.done .fixed-label { color: #b9f5cc; }
   .event.fixed .fixed-time { font-weight: 1000; font-size: 12px; }
   .event.allocated { background: var(--allocated); color: var(--allocated-ink); border-left: 8px double #63b4ef; }
+  .event.allocated.done { background: var(--done); color: var(--done-ink); border-left-color: #62d893; box-shadow: 0 0 0 1px #092317; }
   .event.forecast { background: var(--forecast); color: var(--forecast-ink); border-left: 6px dashed #e1b958; }
+  .public-event.allocated, .public-event.forecast { background: #183a55; color: #d4eaff; border-color: rgba(255,255,255,.18); }
+  .public-event.allocated { border-left: 8px double #72bdf2; }
+  .public-event.forecast { border-left: 6px dashed #72bdf2; }
+  .public-event.fixed.assessed:not(.done) { background: #5d2432; color: #fff2f5; border-left-color: #ff8498; box-shadow: 0 0 0 1px #6f2b3a; }
+  .public-event.done, .public-event.assessed.done { background: #2a3139; color: #b8c0c8; border-color: rgba(255,255,255,.12); border-left-color: #697681; box-shadow: none; }
+  .public-event.past-open { background: #5d2730; color: #ffdce1; border-left-color: #ff8498; }
+  .public-event .event-state { background: rgba(0,0,0,.16); border-color: rgba(255,255,255,.22); }
   .timing-label { font-size: 9px; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; font-weight: 1000; }
   .type.assessed { background: var(--fixed); border-color: #ff9caf; }
   .break-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; padding: 5px 7px; min-height: 31px; }
@@ -107,6 +131,7 @@
   a { color: #8fc7ff; }
   dialog { width: min(680px, calc(100vw - 28px)); padding: 0; border: 1px solid #647386; border-radius: 14px; color: var(--ink); background: #111821; box-shadow: 0 24px 90px #000; }
   dialog::backdrop { background: rgba(0,0,0,.72); }
+  .visual-review-dialog { width: min(1120px, calc(100vw - 28px)); }
   .release-head,.release-actions { display: flex; align-items: center; gap: 10px; padding: 13px 17px; }
   .release-head { border-bottom: 1px solid var(--line); }
   .release-head h2 { margin: 0 auto 0 0; }
@@ -116,8 +141,27 @@
   .release-list div { margin-bottom: 9px; font-weight: 850; }
   .release-list small { display: block; color: var(--muted); font-weight: 500; }
   .release-notes li { margin: 7px 0; }
+  .visual-review-body { max-height: 72vh; overflow: auto; padding: 14px 17px 18px; }
+  .visual-review-intro { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+  .review-pairs { display: grid; gap: 13px; }
+  .review-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: #101923; }
+  .review-pair h3 { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+  .review-column { min-width: 0; }
+  .review-column h4 { margin: 0 0 5px; color: #cbd5dd; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .review-column .event { margin: 0; }
+  .review-differences { display: grid; gap: 3px; margin: 7px 0 0; padding: 0; list-style: none; font-size: 11px; }
+  .review-difference { display: flex; gap: 6px; color: #cbd4dc; }
+  .review-difference .symbol { flex: 0 0 auto; font-weight: 1000; }
+  .review-difference.add .symbol { color: #75d996; }
+  .review-difference.remove .symbol { color: #aeb8c1; }
+  .legend-review { grid-template-columns: minmax(0, 1fr) minmax(250px, .55fr); }
+  .legend-review .review-column { display: contents; }
+  .legend-review .review-column h4 { display: block; grid-column: 1 / -1; margin-bottom: -6px; }
+  .legend-review .review-column .legend { min-width: 0; }
+  .legend-review .review-differences { align-content: start; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: #0e161f; }
   @media (max-width: 900px) {
     header { align-items: flex-start; }
+    .planner-title { flex-basis: 100%; }
     .controls { flex-wrap: wrap; justify-content: flex-end; }
     .freshness { width: 100%; margin-left: 0; }
     .summary { grid-template-columns: 1fr 1fr; }
@@ -125,6 +169,7 @@
     .legend-section { border-left: 0; border-top: 1px solid #455466; padding: 7px 0 0; }
     .legend-section:first-child { border-top: 0; padding-top: 0; }
     .weekdays, .days { grid-template-columns: repeat(5, minmax(110px, 1fr)) minmax(62px, .5fr) minmax(62px, .5fr); }
+    .month.full-weekend .weekdays, .month.full-weekend .days { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
     .calendar-scroll { overflow-x: auto; }
   }
   @media print {
@@ -140,13 +185,18 @@
 </head>
 <body>
 <header>
-  <div>
+  <div class="planner-title">
     <h1>Summer Semester 2026 planner</h1>
     <div class="subtitle">STAT1201 + ECON1020</div>
   </div>
   <div class="controls">
+    <div id="plannerModeSwitch" class="mode-switch" role="group" aria-label="Planner display mode">
+      <button id="privateModeBtn" class="active" type="button">Private</button>
+      <button id="publicModeBtn" type="button">Public</button>
+    </div>
     <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
     <button id="topicsBtn" type="button">Topics: learning outcomes</button>
+    <button id="visualReviewBtn" type="button">Visual review</button>
     <button id="updatesBtn" type="button">What’s new <span id="updateCount" class="count" hidden>0</span></button>
   </div>
   <div class="freshness" aria-label="Planner freshness">
@@ -161,14 +211,18 @@
   <button id="dismissUpdates" type="button">Mark read and dismiss</button>
 </div>
 <main>
+  <div id="publicPreviewNote" class="preview-note" hidden>
+    Public view: broad commitment labels, no Topics or detailed task links. The range begins at the earliest
+    overdue week, or at the current week when there is no overdue item.
+  </div>
   <div class="legend-wrap">
-    <div class="legend">
+    <div id="plannerLegend" class="legend">
       <div class="legend-sections">
         <section class="legend-section">
           <div class="legend-title">Completion / work state</div>
           <div class="legend-grid">
             <span class="swatch"><span class="dot" style="background:var(--past-open)"></span>Overdue · derived from an incomplete deadline</span>
-            <span class="swatch"><span class="dot" style="background:var(--done)"></span>Complete</span>
+            <span class="swatch"><span class="dot" data-private-style="complete" data-public-style="quiet-complete" style="background:var(--done)"></span><span data-private-text="Complete" data-public-text="Complete · deliberately subdued">Complete</span></span>
             <span class="swatch"><span class="dot" style="background:var(--planned)"></span>Not started</span>
           </div>
         </section>
@@ -176,21 +230,22 @@
           <div class="legend-title">Timing authority</div>
           <div class="legend-grid">
             <span class="swatch"><span class="dot" style="background:#283747;border-left:5px solid #ff8498"></span>Fixed · official date/time</span>
-            <span class="swatch"><span class="dot" style="background:var(--allocated);border-left:5px double #63b4ef"></span>Allocated · T-Hub approved</span>
-            <span class="swatch"><span class="dot" style="background:var(--forecast);border-left:5px dashed #e1b958"></span>Forecast only · unallocated</span>
+            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="study" style="background:var(--allocated);border-left:5px double #63b4ef"></span><span data-private-text="Allocated · T-Hub approved" data-public-text="Allocated · confirmed time">Allocated · T-Hub approved</span></span>
+            <span class="swatch"><span class="dot" data-private-style="forecast" data-public-style="study" style="background:var(--forecast);border-left:5px dashed #e1b958"></span><span data-private-text="Forecast only · unallocated" data-public-text="Forecast · flexible study">Forecast only · unallocated</span></span>
           </div>
-          <div class="legend-note">Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task.</div>
+          <div class="legend-note"><span data-private-text="Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task." data-public-text="Flexible forecast placement may move and is not a reservation.">Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task.</span></div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Event type and navigation</div>
           <div class="legend-grid">
-            <span class="swatch"><span class="type-key" style="background:var(--fixed);border-color:#ff829e">A</span>Assessment or compulsory assessed class</span>
-            <span class="swatch"><span class="dot" style="background:var(--planned)"></span>No A badge means learning / flexible preparation</span>
+            <span class="swatch private-only-legend"><span class="type-key" style="background:var(--fixed);border-color:#ff829e">A</span>Assessment or compulsory assessed class</span>
+            <span class="swatch private-only-legend"><span class="dot" style="background:var(--planned)"></span>No A badge means learning / flexible preparation</span>
             <span class="swatch"><span class="dot" style="background:var(--break)"></span>Teaching break</span>
             <span class="swatch"><span class="dot" style="background:#4a3540;border:2px solid #bd6d82"></span>Fixed exam window · sitting TBA</span>
             <span class="swatch"><span class="today-key"></span>Today</span>
+            <span id="blankLegend" class="swatch" hidden>Blank = no commitment shown</span>
           </div>
-          <div class="legend-note">Use <strong>est. 45m</strong> for estimates and <strong>45m</strong> after a confirmed or reported duration.</div>
+          <div id="estimateLegend" class="legend-note">Use <strong>est. 45m</strong> for estimates and <strong>45m</strong> after a confirmed or reported duration.</div>
         </section>
       </div>
     </div>
@@ -201,18 +256,18 @@
   </section>
   <section id="topicsView" class="view">
     <div class="topic-grid" id="topics"></div>
-    <div class="note">
+    <div id="plannerDetailNote" class="note">
       Topic status is not inferred from a page having been indexed. “Complete” requires recorded learning or
       submission evidence. “Not started” means the named outcome is unfinished; a waiting-for-source note names
       availability separately without adding another work state.
     </div>
   </section>
-  <div class="note">
+  <div id="plannerWorkflowNote" class="note">
     Exact January personal allocations and examination sittings remain unconfirmed. Dashed forecast cards do
     not allocate time; they show a possible order only. T-Hub is the authority for allocated flexible work.
     Official class/deadline changes and confirmed outcomes must be updated in Studies first.
   </div>
-  <div class="summary">
+  <div id="plannerSummary" class="summary">
     <div class="metric"><strong id="completedCount">-</strong><span>completed evidence items</span></div>
     <div class="metric"><strong id="openCount">-</strong><span>not-started or overdue items</span></div>
     <div class="metric"><strong id="assessmentCount">-</strong><span>graded deadlines ahead</span></div>
@@ -232,14 +287,61 @@
     <button id="markUpdatesRead" type="button">Mark all as read</button>
   </div>
 </dialog>
+<dialog id="visualReviewDialog" class="visual-review-dialog" aria-labelledby="visualReviewTitle">
+  <div class="release-head">
+    <h2 id="visualReviewTitle">Private / Public visual review</h2>
+    <button id="closeVisualReview" type="button">Close</button>
+  </div>
+  <div id="visualReviewBody" class="visual-review-body"></div>
+</dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.2.1","latestPrivateUpdatedAt":"2026-12-17 14:52 Brisbane","publishedAt":"2026-12-17 10:56 Brisbane","legacy":false,"context":"public","pendingVersions":5,"fingerprint":"eccd3d9e7013b7ae3932a699fd3deeb2f5be8e7c14d91e41f8162848769dd0c1","latestPrivateVersion":"1.4.3"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.4.3","latestPrivateUpdatedAt":"2026-12-17 14:52 Brisbane","publishedAt":"2026-12-17 14:56 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"a93b22cce6b6c5f35c8b03fba5fe0c7a759829d4108192b0606bd50af58ad351","latestPrivateVersion":"1.4.3"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.4.3',
+      date: '17 Dec 2026',
+      changes: [
+        'Give every column equal width for months that contain weekend study events.',
+        'Keep weekends narrow in months without scheduled Saturday or Sunday items.'
+      ]
+    },
+    {
+      version: '1.4.2',
+      date: '17 Dec 2026',
+      changes: [
+        'Reschedule the missed 16 December Normal distributions block to Friday 18 December at 7:45-9:00 am.',
+        'Add the remaining timed Week 3 work as visible Forecast cards and correct completed Allocated cards to the Complete tint.'
+      ]
+    },
+    {
+      version: '1.4.1',
+      date: '17 Dec 2026',
+      changes: [
+        'Mark the approved 17 December sampling, confidence-interval and sample-size allocation complete from recorded study evidence.',
+        'Keep 15-17 December ECON learning as Forecast-only because no approved T-Hub allocation or completion evidence exists.'
+      ]
+    },
+    {
+      version: '1.4.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Keep the Private/Public switch anchored while preserving What’s new in both modes.',
+        'Keep Forecast visible beside Allocated in blue, use subdued completed cards and red fixed assessments, and show compact mode-specific +/- notes in Visual review.'
+      ]
+    },
+    {
+      version: '1.3.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Add clear Complete, Not started and Overdue icon labels while preserving existing timing rails and colour tints.',
+        'Add a private-only Public preview that uses the same compact card and legend layout, broad wording, daily flexible totals and the earliest useful week.'
+      ]
+    },
     {
       version: '1.2.1',
       date: '17 Dec 2026',
@@ -288,9 +390,19 @@ const events = [
   {d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Paper Review + Quizzes 2/3 individual deadlines', s:'done', a:true},
   {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
   {d:'2026-12-15', c:'STAT', k:'A', t:'Quiz 4 individual complete', s:'done'},
-  {d:'2026-12-16', c:'STAT', k:'L', t:'Normal distribution preparation', s:'planned', timing:'forecast', estimate:'est. 45m'},
-  {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'planned', timing:'allocated', time:'09:10-11:55 (with break)', approvedAt:'17 Dec'},
+  {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'done', timing:'allocated', time:'09:10-11:55', approvedAt:'17 Dec'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Normal distributions', s:'planned', timing:'allocated', time:'07:45-09:00', estimate:'1h15m', approvedAt:'17 Dec'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'t decisions and power', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Applied Class 5 exercise pre-flight', s:'planned', timing:'forecast', time:'10:15-10:35', estimate:'est. 20m'},
   {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 5 + collaborative Quiz 5', s:'planned'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff, retention and source capture', s:'planned', timing:'forecast', time:'15:00-15:10', estimate:'est. 10m'},
+  {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1-Q5 first pass', s:'planned', timing:'forecast', time:'09:00-10:30', estimate:'est. 90m'},
+  {d:'2026-12-19', c:'STAT', k:'A', t:'Named-gap retries', s:'planned', timing:'forecast', time:'10:45-11:45', estimate:'est. 60m'},
+  {d:'2026-12-19', c:'STAT', k:'L', t:'Recovery decision', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
+  {d:'2026-12-20', c:'STAT', k:'A', t:'Final Quiz 4/5 gap block', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
+  {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check', s:'planned', timing:'forecast', time:'10:15-11:45', estimate:'est. 90m'},
+  {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
+  {d:'2026-12-21', c:'STAT', k:'A', t:'Final Blackboard verification', s:'planned', timing:'forecast', time:'10:00-10:30', estimate:'est. 30m'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'2:00 pm · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'planned', a:true},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
   {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
@@ -316,9 +428,8 @@ const events = [
   {d:'2026-12-17', c:'ECON', k:'L', t:'Fiscal Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 60m'},
   {d:'2026-12-17', c:'ECON', k:'L', t:'AD-AS tutorial self-paced learning', s:'planned', timing:'forecast', estimate:'est. 60m'},
   {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'planned', timing:'forecast', estimate:'est. 45m'},
-  {d:'2026-12-22', c:'ECON', k:'L', t:'Money & Banking + Fiscal Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
-  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet catch-up', s:'planned', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'planned', timing:'forecast', estimate:'est. 75m'},
+  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet first pass', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
+  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
   {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 9 am', s:'planned', a:true},
   {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 4 pm', s:'planned', a:true},
   {d:'2027-01-12', c:'ECON', k:'L', t:'Monetary Policy + Money/Banking self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
@@ -340,8 +451,8 @@ const topics = [
   {course:'STAT1201', name:'Continuous data, visualisation and R', status:'done', period:'Week 2', detail:'Quiz 2 individual and collaborative work complete. Retained class and source routes are available.'},
   {course:'STAT1201', name:'Probability, conditional probability and expectation', status:'done', period:'Week 2', detail:'Quiz 3 individual and collaborative work complete and verified.'},
   {course:'STAT1201', name:'Binomial distributions and sample proportions', status:'done', period:'Week 3', detail:'Applied Class 4 and Quiz 4 complete; exact outcomes were verified.'},
-  {course:'STAT1201', name:'Normal distributions', status:'open', period:'Week 3', detail:'Current learning item: Module 5 and self-paced page are indexed; learning evidence is still open.'},
-  {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'open', period:'Week 3', detail:'Scheduled before Friday class and needed for Quiz 5.'},
+  {course:'STAT1201', name:'Normal distributions', status:'open', period:'Week 3', detail:'The missed Wednesday block is rescheduled and allocated for Friday 18 December, 7:45-9:00 am; learning evidence is still open.'},
+  {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'done', period:'Week 3', detail:'Sampling distribution, confidence intervals and sample-size learning completed on 17 December; t decisions and power remain in the separate next topic.'},
   {course:'STAT1201', name:'t decisions and power', status:'open', period:'Week 3', detail:'Required for Applied Class 5 and Quiz 5; not yet completed.'},
   {course:'STAT1201', name:'Quiz 5 individual Q1-Q5', status:'open', period:'Due 21 Dec', detail:'Exact prompts and R/data routes indexed; work remains incomplete.'},
   {course:'STAT1201', name:'Later weekly material and Research Project', status:'waiting', period:'January', detail:'Future Blackboard topics/resources and project instructions need acquisition as released.'},
@@ -355,11 +466,157 @@ const topics = [
   {course:'ECON1020', name:'Impact Report and final exam', status:'waiting', period:'7 Jan / 6-13 Feb', detail:'Impact Report has not released; exact exam sitting, seat and venue are unknown.'}
 ];
 
+const publicState = window.STUDY_PLANNER_PUBLIC_STATE || {version:null, publishedAt:null, legacyLabel:'No publication record'};
+const isPublishedPage = publicState.context === 'public';
+let plannerMode = isPublishedPage ? 'public' : 'private';
+
 const start = new Date(2026, 11, 1, 12);
 const end = new Date(2027, 1, 13, 12);
 const brisbaneToday = new Intl.DateTimeFormat('en-CA', {timeZone:'Australia/Brisbane', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
 const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 const pretty = d => d.toLocaleDateString('en-AU', {weekday:'short', day:'numeric', month:'short'});
+const eventTiming = e => e.timing || (e.fixed ? 'fixed' : (e.a ? 'fixed' : ''));
+const mondayOf = date => {
+  const result = new Date(date);
+  result.setDate(result.getDate() - ((result.getDay()+6)%7));
+  return result;
+};
+const publicRangeStart = () => {
+  const overdue = events
+    .filter(e => e.s !== 'done' && eventTiming(e) !== 'forecast' && e.d < brisbaneToday)
+    .map(e => e.d)
+    .sort()[0];
+  const basis = overdue ? new Date(overdue+'T12:00:00+10:00') : new Date(brisbaneToday+'T12:00:00+10:00');
+  return iso(mondayOf(basis));
+};
+const publicEventTime = e => {
+  if (e.time) return e.time.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, '');
+  const match = /\b(\d{1,2}(?::\d{2})? (?:am|pm))\b/i.exec(e.t);
+  return match ? match[1] : '';
+};
+const publicEventKind = e => {
+  const timing = eventTiming(e);
+  if (timing === 'forecast' || timing === 'allocated') return 'Duration';
+  if (/releases/i.test(e.t)) return 'Release';
+  return e.a || /deadline|due/i.test(e.t) ? 'Deadline' : 'Duration';
+};
+const publicEventTitle = e => {
+  if (eventTiming(e) === 'forecast') return 'Flexible university study';
+  if (eventTiming(e) === 'allocated') return 'University study';
+  if (/Applied Class/i.test(e.t)) return 'Zoom class';
+  if (/\bexam\b/i.test(e.t)) return 'University exam';
+  if (/releases/i.test(e.t)) return 'University assessment release';
+  if (/due|deadline|Quiz|Paper Review|Project|Report/i.test(e.t) && (e.a || /due|deadline/i.test(e.t))) return 'University assignment';
+  return 'University commitment';
+};
+const compactDuration = minutes => {
+  const hours = Math.floor(minutes/60);
+  const remainder = minutes%60;
+  return (hours ? hours+'h' : '')+(hours && remainder ? ' ' : '')+(remainder ? remainder+'m' : '');
+};
+const publicDayEvents = dayEvents => {
+  const forecast = dayEvents.filter(e => eventTiming(e) === 'forecast');
+  const fixed = dayEvents.filter(e => eventTiming(e) !== 'forecast');
+  if (forecast.length <= 1) return fixed.concat(forecast);
+  const minutes = forecast.reduce((total, e) => {
+    const match = /(\d+)m/.exec(e.estimate || '');
+    return total + (match ? Number(match[1]) : 0);
+  }, 0);
+  const combined = {
+    ...forecast[0],
+    estimate: minutes ? 'est. '+compactDuration(minutes) : 'estimate pending',
+    s: forecast.every(e => e.s === 'done') ? 'done' : 'planned'
+  };
+  return fixed.concat(combined);
+};
+const completionState = (event, status) => {
+  if (status === 'past-open') return {icon:'!', label:'Overdue'};
+  if (event.s === 'done') return {icon:'✓', label:'Complete'};
+  return {icon:'□', label:'Not started'};
+};
+const appendEventPart = (item, className, value) => {
+  if (!value) return;
+  const part = document.createElement('span');
+  part.className=className;
+  part.textContent=value;
+  item.appendChild(part);
+  return part;
+};
+const eventMainText = (event, timing) => {
+  const time = publicEventTime(event);
+  if (plannerMode === 'public' && timing === 'forecast') {
+    return (event.estimate || 'estimate pending').replace(/^est\. /,'~');
+  }
+  return time || (event.estimate || '');
+};
+const eventTimingLabel = (event, timing) => {
+  if (plannerMode === 'public') {
+    if (timing === 'forecast') return 'Forecast';
+    if (timing === 'allocated') return 'Allocated';
+    return publicEventKind(event);
+  }
+  if (timing === 'forecast') return 'Forecast';
+  if (timing === 'allocated') return 'Allocated';
+  if (timing === 'fixed') return 'Fixed';
+  return publicEventKind(event);
+};
+const eventTitle = (event, timing) => {
+  if (plannerMode === 'public') return publicEventTitle(event);
+  const time=publicEventTime(event);
+  if (!time) return event.t;
+  const escaped=time.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return event.t
+    .replace(new RegExp('^'+escaped+'\\s*·\\s*','i'),'')
+    .replace(/ \\(with break\\)/gi,'');
+};
+const renderEventContent = (item, event, timing, assessed, completion) => {
+  if (plannerMode === 'private') {
+    const header = document.createElement('div');
+    header.className='event-header';
+    const identity = document.createElement('span');
+    if (assessed) {
+      const type = document.createElement('span');
+      type.className='type assessed';
+      type.textContent='A';
+      identity.appendChild(type);
+    }
+    appendEventPart(identity, 'course', event.c+':');
+    const meta = document.createElement('span');
+    meta.className='event-private-meta';
+    const main = document.createElement('strong');
+    main.textContent=eventMainText(event, timing);
+    meta.appendChild(main);
+    appendEventPart(meta, 'event-kind', eventTimingLabel(event, timing));
+    header.append(identity, meta);
+    item.appendChild(header);
+  } else {
+    const line = document.createElement('div');
+    line.className='event-line';
+    const main = document.createElement('strong');
+    main.textContent=eventMainText(event, timing);
+    line.appendChild(main);
+    appendEventPart(line, 'event-kind', eventTimingLabel(event, timing));
+    item.appendChild(line);
+  }
+
+  const content = document.createElement('div');
+  content.className='event-content-line';
+  const title = document.createElement('span');
+  title.className='event-title';
+  title.textContent=eventTitle(event, timing);
+  if (plannerMode === 'public' && timing === 'forecast') {
+    title.append(document.createTextNode(' · '));
+    appendEventPart(title, 'event-detail', 'may move');
+  } else if (plannerMode === 'public' && timing === 'allocated') {
+    title.append(document.createTextNode(' · '));
+    appendEventPart(title, 'event-detail', 'allocated time');
+  }
+  const state = document.createElement('span'); state.className='event-state';
+  const stateIcon = document.createElement('span'); stateIcon.className='event-state-icon'; stateIcon.textContent=completion.icon;
+  state.append(stateIcon, document.createTextNode(completion.label));
+  content.append(title, state);
+  item.appendChild(content);
+};
 const eventMap = {};
 events.forEach(e => (eventMap[e.d] ||= []).push(e));
 
@@ -371,11 +628,26 @@ function renderCalendar() {
     {title:'December 2026', start:new Date(2026, 11, 1, 12), end:new Date(2026, 11, 31, 12)},
     {title:'January 2027', start:new Date(2027, 0, 1, 12), end:new Date(2027, 0, 31, 12)},
     {title:'February 2027', start:new Date(2027, 1, 1, 12), end:new Date(2027, 1, 13, 12)}
-  ];
+  ].map(range => {
+    if (plannerMode === 'public') {
+      const publicStart = new Date(publicRangeStart()+'T12:00:00+10:00');
+      if (publicStart > range.start) range.start = publicStart;
+    }
+    return range;
+  }).filter(range => range.start <= range.end);
   ranges.forEach(range => {
-    const gridOrigin = new Date(range.start.getFullYear(), range.start.getMonth(), 1);
+    const gridOrigin = plannerMode === 'public'
+      ? mondayOf(range.start)
+      : new Date(range.start.getFullYear(), range.start.getMonth(), 1);
     const month = document.createElement('section');
     month.className = 'month';
+    const rangeStartKey=iso(range.start), rangeEndKey=iso(range.end);
+    const hasWeekendEvent=events.some(event => {
+      if (event.d < rangeStartKey || event.d > rangeEndKey) return false;
+      const weekday=new Date(event.d+'T12:00:00+10:00').getDay();
+      return weekday===0 || weekday===6;
+    });
+    if (hasWeekendEvent) month.classList.add('full-weekend');
     const title = document.createElement('h2');
     title.textContent = range.title;
     month.appendChild(title);
@@ -387,7 +659,8 @@ function renderCalendar() {
     month.appendChild(weekdays);
     const grid = document.createElement('div'); grid.className='days';
     const firstDay = (gridOrigin.getDay()+6)%7;
-    const gridStart = new Date(gridOrigin); gridStart.setDate(1-firstDay);
+    const gridStart = new Date(gridOrigin);
+    if (plannerMode === 'private') gridStart.setDate(1-firstDay);
     const lastVisible = new Date(range.end);
     const calendarDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     const visibleDays = Math.ceil(((calendarDay(lastVisible)-calendarDay(gridStart))/86400000+1)/7)*7;
@@ -404,7 +677,9 @@ function renderCalendar() {
         band.className='event break break-span';
         if (key===span.from) band.classList.add('start');
         if (key===span.to) band.classList.add('end');
-        band.textContent=key===span.from?span.label:'Break';
+        band.textContent=plannerMode === 'public'
+          ? (key===span.from?'University teaching break':'Break')
+          : (key===span.from?span.label:'Break');
         cell.appendChild(band);
       });
       if (!outsideRange) examSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
@@ -412,41 +687,26 @@ function renderCalendar() {
         band.className='event exam-span';
         if (key===span.from) band.classList.add('start');
         if (key===span.to) band.classList.add('end');
-        band.textContent=key===span.from?span.label:'Exam period';
+        band.textContent=plannerMode === 'public'
+          ? (key===span.from?'University exam period · 6-13 Feb':'Exam period')
+          : (key===span.from?span.label:'Exam period');
         cell.appendChild(band);
       });
-      if (!outsideRange) (eventMap[key]||[]).forEach(e => {
+      const dayEvents = eventMap[key] || [];
+      const visibleDayEvents = plannerMode === 'public' ? publicDayEvents(dayEvents) : dayEvents;
+      if (!outsideRange) visibleDayEvents.forEach(e => {
         const item = document.createElement('div');
-        const timing = e.timing || (e.fixed ? 'fixed' : (e.a ? 'fixed' : ''));
+        const timing = eventTiming(e);
         const assessed = e.a || e.k === 'A';
         let status = e.s;
         if (status === 'progress') status = 'open';
         if (timing === 'forecast' && status === 'past-open') status = 'open';
         if (timing !== 'forecast' && key < brisbaneToday && e.s !== 'done') status = 'past-open';
-        item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'');
-        item.setAttribute('aria-label', [e.c, e.t, timing === 'forecast' ? 'Forecast only, unallocated' : timing === 'allocated' ? 'Allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
-        const type = document.createElement('span');
-        if (assessed) {
-          type.className='type assessed';
-          type.textContent='A';
-        }
-        const course = document.createElement('span'); course.className='course'; course.textContent=e.c+':';
-        if (type.textContent) item.append(type);
-        item.append(course);
-        if (timing === 'fixed' && e.time) {
-          const label = document.createElement('span'); label.className='fixed-label';
-          label.textContent=(e.s==='done'?'Completed ':'')+(assessed?'assessed':'optional live')+' · fixed time';
-          const fixedTime = document.createElement('span'); fixedTime.className='fixed-time'; fixedTime.textContent=e.time;
-          item.append(label, fixedTime, document.createElement('br'), document.createTextNode(e.t));
-        } else if (timing === 'allocated') {
-          const label = document.createElement('span'); label.className='timing-label'; label.textContent='Allocated · T-Hub '+e.approvedAt;
-          item.append(label, document.createElement('br'), document.createTextNode(e.time+' · '+e.t));
-        } else if (timing === 'forecast') {
-          const label = document.createElement('span'); label.className='timing-label'; label.textContent='Forecast only · unallocated';
-          item.append(label, document.createElement('br'), document.createTextNode(e.t+' · '+(e.estimate || 'estimate pending')));
-        } else {
-          item.append(document.createTextNode(' '+e.t));
-        }
+        item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'')+(plannerMode==='public'?' public-event':'');
+        item.setAttribute('aria-label', plannerMode === 'public'
+          ? [publicEventTime(e), publicEventTitle(e), publicEventKind(e), timing === 'forecast' ? 'Forecast, may move' : timing === 'allocated' ? 'Allocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
+          : [e.c, e.t, timing === 'forecast' ? 'Forecast only, unallocated' : timing === 'allocated' ? 'Allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
+        renderEventContent(item, e, timing, assessed, completionState(e, status));
         cell.appendChild(item);
       });
       grid.appendChild(cell);
@@ -476,7 +736,6 @@ document.getElementById('assessmentCount').textContent=events.filter(e=>e.a && e
 const next = events.filter(e=>e.d>=brisbaneToday && ['progress','open','planned'].includes(e.s)).sort((a,b)=>a.d.localeCompare(b.d))[0];
 document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00+10:00'))+' · '+next.t+(next.timing==='forecast'?' · forecast only':'') : 'No known item';
 
-const publicState = window.STUDY_PLANNER_PUBLIC_STATE || {version:null, publishedAt:null, legacyLabel:'No publication record'};
 const versionIndex = version => plannerMeta.releaseNotes.findIndex(note => note.version === version);
 const releasedAfter = version => {
   const index = versionIndex(version);
@@ -570,7 +829,7 @@ function renderUnreadState() {
   const unread=unreadCount();
   updateCount.hidden=unread===0;
   updateCount.textContent=String(unread);
-  updateBanner.hidden=unread===0;
+  updateBanner.hidden=unread===0 || plannerMode==='public';
   updateBannerText.textContent=unread+' update'+(unread===1?'':'s')+' since your last visit';
 }
 function markUpdatesRead() {
@@ -589,6 +848,211 @@ releaseDialog.addEventListener('click', event => { if (event.target===releaseDia
 const calendarBtn=document.getElementById('calendarBtn'), topicsBtn=document.getElementById('topicsBtn');
 calendarBtn.onclick=()=>{document.getElementById('calendarView').classList.add('active'); document.getElementById('topicsView').classList.remove('active'); calendarBtn.classList.add('active'); topicsBtn.classList.remove('active');};
 topicsBtn.onclick=()=>{document.getElementById('topicsView').classList.add('active'); document.getElementById('calendarView').classList.remove('active'); topicsBtn.classList.add('active'); calendarBtn.classList.remove('active');};
+
+function reviewSample(mode, event, status) {
+  const previousMode=plannerMode;
+  plannerMode=mode;
+  const timing=eventTiming(event);
+  const item=document.createElement('div');
+  item.className='event '+status+(timing?' '+timing:'')+((event.a || event.k==='A')?' assessed':'')+(mode==='public'?' public-event':'');
+  renderEventContent(item, event, timing, event.a || event.k==='A', completionState(event, status));
+  plannerMode=previousMode;
+  return item;
+}
+function appendReviewDifferences(column, notes) {
+  if (!notes || notes.length===0) return;
+  const list=document.createElement('ul'); list.className='review-differences';
+  notes.forEach(note => {
+    const item=document.createElement('li'); item.className='review-difference '+note.type;
+    const symbol=document.createElement('span'); symbol.className='symbol'; symbol.textContent=note.type==='add'?'+':'−';
+    const text=document.createElement('span'); text.textContent=note.text;
+    item.append(symbol,text); list.appendChild(item);
+  });
+  column.appendChild(list);
+}
+function reviewLegend(mode) {
+  const clone=document.getElementById('plannerLegend').cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+  const isPublic=mode==='public';
+  clone.querySelectorAll('[data-public-style]').forEach(el => {
+    const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
+    if (style==='study') {
+      el.style.background='#183a55';
+      el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed #72bdf2':'5px double #72bdf2';
+    } else if (style==='quiet-complete') {
+      el.style.background='#2a3139';
+      el.style.borderColor='#697681';
+    } else if (style==='complete') {
+      el.style.background='var(--done)';
+    } else if (style==='allocated') {
+      el.style.background='var(--allocated)';
+      el.style.borderLeft='5px double #63b4ef';
+    } else if (style==='forecast') {
+      el.style.background='var(--forecast)';
+      el.style.borderLeft='5px dashed #e1b958';
+    }
+  });
+  clone.querySelectorAll('[data-private-text]').forEach(el => {
+    el.textContent=isPublic?el.dataset.publicText:el.dataset.privateText;
+  });
+  clone.querySelectorAll('.private-only-legend').forEach(el => {
+    el.hidden=isPublic;
+    el.style.display=isPublic?'none':'';
+  });
+  const blank=clone.querySelectorAll('.swatch');
+  blank.forEach(el => {
+    if (el.textContent.trim()==='Blank = no commitment shown') {
+      el.hidden=!isPublic;
+      el.style.display=isPublic?'':'none';
+    }
+  });
+  clone.querySelectorAll('.legend-note').forEach(el => {
+    if (el.textContent.includes('est. 45m')) {
+      el.hidden=isPublic;
+      el.style.display=isPublic?'none':'';
+    }
+  });
+  return clone;
+}
+function renderVisualReview() {
+  const host=document.getElementById('visualReviewBody');
+  host.innerHTML='';
+  const intro=document.createElement('p');
+  intro.className='visual-review-intro';
+  intro.textContent='This review uses the same renderer as the calendar. Public removes detail; it does not switch to another card format.';
+  const legendPair=document.createElement('div'); legendPair.className='review-pair legend-review';
+  const legendTitle=document.createElement('h3'); legendTitle.textContent='Legend structure';
+  ['private','public'].forEach(mode => {
+    const column=document.createElement('section'); column.className='review-column';
+    const title=document.createElement('h4'); title.textContent=mode;
+    column.append(title, reviewLegend(mode));
+    appendReviewDifferences(column, mode==='private'
+      ? [{type:'add',text:'Assessment markers.'},{type:'add',text:'Estimate guidance.'}]
+      : [
+          {type:'add',text:'Blank-day meaning.'},
+          {type:'add',text:'Blue Allocated + Forecast.'},
+          {type:'add',text:'Solid/dotted rails retained.'}
+        ]);
+    legendPair.appendChild(column);
+  });
+  legendPair.prepend(legendTitle);
+  const pairs=document.createElement('div'); pairs.className='review-pairs'; pairs.appendChild(legendPair);
+  const scenarios=[
+    {
+      title:'Fixed commitment · complete',
+      privateNotes:[{type:'add',text:'Course + A marker.'},{type:'add',text:'Detailed title.'},{type:'add',text:'Green Complete tint.'}],
+      publicNotes:[{type:'add',text:'Broad Zoom label.'},{type:'add',text:'Gray Complete tint.'},{type:'remove',text:'Course + A + task detail.'}],
+      event:events.find(e=>e.d==='2026-12-04' && e.c==='STAT'),
+      status:'done'
+    },
+    {
+      title:'Fixed commitment · not started',
+      privateNotes:[{type:'add',text:'Course + A marker.'},{type:'add',text:'Detailed deadline.'}],
+      publicNotes:[{type:'add',text:'Exact time + red Fixed.'},{type:'remove',text:'Course + A + task detail.'}],
+      event:events.find(e=>e.d==='2027-01-25' && e.c==='STAT'),
+      status:'planned'
+    },
+    {
+      title:'Deadline · overdue',
+      privateNotes:[{type:'add',text:'Detailed assignment.'},{type:'add',text:'A marker.'}],
+      publicNotes:[{type:'add',text:'Overdue + red emphasis.'},{type:'remove',text:'Detailed title.'}],
+      event:{d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Example assignment deadline', s:'planned', a:true},
+      status:'past-open'
+    },
+    {
+      title:'Allocated study · not started',
+      privateNotes:[{type:'add',text:'Detailed study task.'}],
+      publicNotes:[{type:'add',text:'Confirmed time.'},{type:'add',text:'Blue Allocated.'},{type:'remove',text:'Task detail.'}],
+      event:events.find(e=>e.timing==='allocated'),
+      status:'planned'
+    },
+    {
+      title:'Flexible study · not started',
+      privateNotes:[{type:'add',text:'Named tasks.'},{type:'add',text:'Yellow Forecast.'}],
+      publicNotes:[{type:'add',text:'One daily total.'},{type:'add',text:'Blue dotted Forecast.'},{type:'remove',text:'Task names.'}],
+      event:events.find(e=>e.d==='2026-12-22' && e.timing==='forecast'),
+      status:'planned'
+    },
+    {
+      title:'Fixed assessment · not started',
+      privateNotes:[{type:'add',text:'Course + A marker.'},{type:'add',text:'Detailed class title.'}],
+      publicNotes:[{type:'add',text:'Exact time + broad label.'},{type:'add',text:'Red assessed tint.'},{type:'remove',text:'Course + A + task detail.'}],
+      event:events.find(e=>e.d==='2026-12-18' && e.k==='A' && e.fixed),
+      status:'planned'
+    }
+  ];
+  scenarios.filter(x=>x.event).forEach(scenario => {
+    const pair=document.createElement('div'); pair.className='review-pair';
+    const title=document.createElement('h3'); title.textContent=scenario.title; pair.appendChild(title);
+    ['private','public'].forEach(mode => {
+      const column=document.createElement('section'); column.className='review-column';
+      const heading=document.createElement('h4'); heading.textContent=mode;
+      column.append(heading, reviewSample(mode, scenario.event, scenario.status));
+      appendReviewDifferences(column, mode==='private'?scenario.privateNotes:scenario.publicNotes);
+      pair.appendChild(column);
+    });
+    pairs.appendChild(pair);
+  });
+  host.append(intro, pairs);
+}
+
+const privateModeBtn=document.getElementById('privateModeBtn'), publicModeBtn=document.getElementById('publicModeBtn');
+function applyPlannerMode(mode) {
+  plannerMode=mode;
+  const isPublic=mode==='public';
+  document.getElementById('plannerModeSwitch').hidden=isPublishedPage;
+  privateModeBtn.classList.toggle('active', !isPublic);
+  publicModeBtn.classList.toggle('active', isPublic);
+  privateModeBtn.setAttribute('aria-pressed', String(!isPublic));
+  publicModeBtn.setAttribute('aria-pressed', String(isPublic));
+  document.querySelectorAll('.private-only-legend').forEach(el => el.hidden=isPublic);
+  document.getElementById('blankLegend').hidden=!isPublic;
+  document.getElementById('estimateLegend').hidden=isPublic;
+  document.querySelectorAll('#plannerLegend [data-private-text]').forEach(el => {
+    el.textContent=isPublic?el.dataset.publicText:el.dataset.privateText;
+  });
+  document.querySelectorAll('#plannerLegend [data-public-style]').forEach(el => {
+    const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
+    if (style==='study') {
+      el.style.background='#183a55';
+      el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed #72bdf2':'5px double #72bdf2';
+    } else if (style==='quiet-complete') {
+      el.style.background='#2a3139';
+      el.style.borderColor='#697681';
+    } else if (style==='complete') {
+      el.style.background='var(--done)';
+      el.style.borderColor='#718090';
+    } else if (style==='allocated') {
+      el.style.background='var(--allocated)';
+      el.style.borderLeft='5px double #63b4ef';
+    } else if (style==='forecast') {
+      el.style.background='var(--forecast)';
+      el.style.borderLeft='5px dashed #e1b958';
+    }
+  });
+  document.getElementById('publicPreviewNote').hidden=!isPublic || isPublishedPage;
+  document.getElementById('plannerDetailNote').hidden=isPublic;
+  document.getElementById('plannerWorkflowNote').hidden=isPublic;
+  document.getElementById('plannerSummary').hidden=isPublic;
+  topicsBtn.hidden=isPublic;
+  document.getElementById('visualReviewBtn').hidden=isPublic;
+  if (isPublic) {
+    document.getElementById('calendarView').classList.add('active');
+    document.getElementById('topicsView').classList.remove('active');
+    calendarBtn.classList.add('active');
+    topicsBtn.classList.remove('active');
+  }
+  renderCalendar();
+  renderUnreadState();
+}
+privateModeBtn.onclick=()=>applyPlannerMode('private');
+publicModeBtn.onclick=()=>applyPlannerMode('public');
+const visualReviewDialog=document.getElementById('visualReviewDialog');
+document.getElementById('visualReviewBtn').onclick=()=>{renderVisualReview(); visualReviewDialog.showModal();};
+document.getElementById('closeVisualReview').onclick=()=>visualReviewDialog.close();
+visualReviewDialog.addEventListener('click', event => { if (event.target===visualReviewDialog) visualReviewDialog.close(); });
+applyPlannerMode(plannerMode);
 </script>
 </body>
 </html>
