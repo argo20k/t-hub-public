@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.2.0">
-<meta name="study-planner-updated-at" content="2026-12-17 10:38 Brisbane">
+<meta name="study-planner-version" content="1.2.1">
+<meta name="study-planner-updated-at" content="2026-12-17 10:48 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -32,6 +32,7 @@
   .freshness-label { font-weight: 900; color: #e5edf4; }
   .freshness-value { font-variant-numeric: tabular-nums; }
   .freshness-delta { grid-column: 2 / 4; color: #d8cffc; }
+  .freshness-relative { grid-column: 2 / 4; color: #9fb0be; font-size: 10px; }
   .update-banner { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px clamp(14px, 2.5vw, 30px); border-bottom: 1px solid #4f7297; background: #213753; color: #edf7ff; }
   .update-banner button { margin-left: auto; padding: 5px 9px; }
   main { width: 100%; padding: 10px clamp(8px, 1.5vw, 22px) 26px; }
@@ -152,6 +153,7 @@
     <span class="freshness-label">Private</span><span id="privateFreshness" class="freshness-value"></span><span id="privateVersion"></span>
     <span class="freshness-label">Public</span><span id="publicFreshness" class="freshness-value"></span><span id="publicVersion"></span>
     <span id="publicationDelta" class="freshness-delta"></span>
+    <span id="relativeFreshness" class="freshness-relative"></span>
   </div>
 </header>
 <div id="updateBanner" class="update-banner" hidden>
@@ -231,13 +233,21 @@
   </div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"publishedAt":"2026-12-17 10:44 Brisbane","fingerprint":"4befafde294fd36a3b899aa8e9a879bbc3100a1c5f0a69e9df3d4afbc71f7091","context":"public","version":"1.2.0","legacy":false};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.2.1","latestPrivateUpdatedAt":"2026-12-17 10:48 Brisbane","publishedAt":"2026-12-17 10:56 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"eccd3d9e7013b7ae3932a699fd3deeb2f5be8e7c14d91e41f8162848769dd0c1","latestPrivateVersion":"1.2.1"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.2.1',
+      date: '17 Dec 2026',
+      changes: [
+        'Condense publication status to an explicit pending-change count.',
+        'Add relative Last updated timing and support a public metadata-only announcement.'
+      ]
+    },
     {
       version: '1.2.0',
       date: '17 Dec 2026',
@@ -474,17 +484,58 @@ const releasedAfter = version => {
   return index;
 };
 const publicDelta = () => {
-  if (publicState.context === 'public') return 'Published snapshot v'+plannerMeta.version+' · private drift is not live on this public page.';
-  if (!publicState.version) return 'Public snapshot is an unversioned legacy release; publish v'+plannerMeta.version+' to establish the baseline.';
-  const behind = releasedAfter(publicState.version);
-  return behind === 0 ? 'Public snapshot is up to date with the private planner.' : 'Public snapshot is '+behind+' version'+(behind===1?'':'s')+' behind the private planner.';
+  const latestPrivate = publicState.context === 'public'
+    ? (publicState.latestPrivateVersion || publicState.version || plannerMeta.version)
+    : plannerMeta.version;
+  if (!publicState.version) return 'Legacy public snapshot · 1 version not published';
+  if (publicState.context === 'public' && Number.isInteger(publicState.pendingVersions)) {
+    const pending = publicState.pendingVersions;
+    return pending === 0 ? '0 changes pending' : pending+' version'+(pending===1?'':'s')+' not published';
+  }
+  const announcedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === latestPrivate);
+  const publishedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === publicState.version);
+  const pending = announcedIndex >= 0 && publishedIndex >= 0
+    ? Math.max(0, publishedIndex - announcedIndex)
+    : 0;
+  if (publicState.context === 'public' && !publicState.latestPrivateVersion && plannerMeta.version !== publicState.version) {
+    return '0 changes pending · private drift is not live until a metadata update';
+  }
+  return pending === 0 ? '0 changes pending' : pending+' version'+(pending===1?'':'s')+' not published';
+};
+const parseBrisbaneTime = value => {
+  const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}) Brisbane$/.exec(value);
+  if (!match) return null;
+  return new Date(Date.UTC(+match[1], +match[2]-1, +match[3], +match[4]-10, +match[5]));
+};
+const relativeTime = value => {
+  const time = parseBrisbaneTime(value);
+  if (!time) return '';
+  const minutes = Math.max(0, Math.floor((Date.now()-time.getTime())/60000));
+  if (minutes < 1) return 'just now';
+  if (minutes < 60) return minutes+' minute'+(minutes===1?'':'s')+' ago';
+  const hours = Math.floor(minutes/60);
+  if (hours < 24) return hours+' hour'+(hours===1?'':'s')+' ago';
+  const days = Math.floor(hours/24);
+  return days+' day'+(days===1?'':'s')+' ago';
 };
 
-document.getElementById('privateFreshness').textContent=plannerMeta.updatedAt;
-document.getElementById('privateVersion').textContent='v'+plannerMeta.version;
+const privateDisplayVersion = publicState.context === 'public'
+  ? (publicState.latestPrivateVersion || plannerMeta.version)
+  : plannerMeta.version;
+const privateDisplayUpdatedAt = publicState.context === 'public'
+  ? (publicState.latestPrivateUpdatedAt || plannerMeta.updatedAt)
+  : plannerMeta.updatedAt;
+document.getElementById('privateFreshness').textContent=privateDisplayUpdatedAt;
+document.getElementById('privateVersion').textContent='v'+privateDisplayVersion;
 document.getElementById('publicFreshness').textContent=publicState.publishedAt || 'Date unavailable';
 document.getElementById('publicVersion').textContent=publicState.version ? 'v'+publicState.version : 'unversioned';
 document.getElementById('publicationDelta').textContent=publicDelta();
+const relativeSource = privateDisplayUpdatedAt;
+const updateRelativeFreshness = () => {
+  document.getElementById('relativeFreshness').textContent='Last updated '+relativeTime(relativeSource);
+};
+updateRelativeFreshness();
+window.setInterval(updateRelativeFreshness, 60000);
 
 const releaseList = document.getElementById('releaseList');
 const releaseNotes = document.getElementById('releaseNotes');
