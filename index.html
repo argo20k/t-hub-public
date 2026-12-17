@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.13.2">
-<meta name="study-planner-updated-at" content="2026-12-17 23:42 Brisbane">
+<meta name="study-planner-version" content="1.13.3">
+<meta name="study-planner-updated-at" content="2026-12-17 23:50 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -369,13 +369,21 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.13.2","latestPrivateUpdatedAt":"2026-12-17 23:50 Brisbane","publishedAt":"2026-12-17 23:32 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"1697481217eb49512f040ebf19689505bb1933d237f3c1a5a376231b8a4852e2","latestPrivateVersion":"1.13.3"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.13.3","latestPrivateUpdatedAt":"2026-12-17 23:50 Brisbane","publishedAt":"2026-12-17 23:49 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"6540cb5b7d9d964af187be49e35759a6db61ea500b063e24f1038f2b079cf66b","latestPrivateVersion":"1.13.3"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.13.3',
+      date: '17 Dec 2026',
+      changes: [
+        'Retire finalized version-wording experiments from Visual review.',
+        'Hide Visual review on the deployed public page and explain disabled private-only public controls on hover.'
+      ]
+    },
     {
       version: '1.13.2',
       date: '17 Dec 2026',
@@ -1324,27 +1332,7 @@ function renderVisualReview() {
     });
     pairs.appendChild(pair);
   });
-  const wording=document.createElement('section'); wording.className='wording-options';
-  const wordingTitle=document.createElement('h3'); wordingTitle.textContent='Version status wording options';
-  wording.appendChild(wordingTitle);
-  [
-    ['V.1','3 versions ahead','Up to date'],
-    ['V.2','3 versions unpublished','No unpublished versions'],
-    ['V.3','3 planner updates pending','0 planner updates pending'],
-    ['V.4','Public is 3 versions behind','Public is current'],
-    ['V.5','Public planner: 3 versions behind','Public planner: current']
-  ].forEach(([id,behind,current]) => {
-    const row=document.createElement('div'); row.className='wording-option';
-    const label=document.createElement('span'); label.className='wording-id'; label.textContent=id;
-    const drift=document.createElement('div'); drift.className='wording-example';
-    const driftHelp=document.createElement('small'); driftHelp.textContent='When private is newer';
-    drift.append(driftHelp,document.createTextNode(behind));
-    const matched=document.createElement('div'); matched.className='wording-example';
-    const matchedHelp=document.createElement('small'); matchedHelp.textContent='When versions match';
-    matched.append(matchedHelp,document.createTextNode(current));
-    row.append(label,drift,matched); wording.appendChild(row);
-  });
-  host.append(wording,intro,pairs);
+  host.append(intro,pairs);
 }
 
 const privateModeBtn=document.getElementById('privateModeBtn');
@@ -1407,7 +1395,18 @@ function applyPlannerMode(mode) {
   document.getElementById('plannerSummary').hidden=isPublic;
   calendarBtn.disabled=isPublic;
   topicsBtn.disabled=isPublic;
-  document.getElementById('visualReviewBtn').disabled=isPublic;
+  calendarBtn.title=isPublic
+    ? 'Not available publicly · private planning views are omitted from the public planner'
+    : 'Show the semester calendar';
+  topicsBtn.title=isPublic
+    ? 'Not available publicly · topic detail is retained in the private planner'
+    : 'Show private learning outcomes and detailed progress';
+  const visualReviewBtn=document.getElementById('visualReviewBtn');
+  visualReviewBtn.disabled=isPublic;
+  visualReviewBtn.hidden=isPublishedPage;
+  visualReviewBtn.title=isPublic && !isPublishedPage
+    ? 'Not available publicly · visual review is a private comparison tool'
+    : 'Compare private and public presentation';
   document.getElementById('livePlannerAction').hidden=isPublishedPage;
   if (isPublic) {
     document.getElementById('calendarView').classList.add('active');
