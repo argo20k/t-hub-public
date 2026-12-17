@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="study-planner-version" content="1.1.0">
+<meta name="study-planner-updated-at" content="2026-12-17 10:05 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -12,42 +14,58 @@
     --done: #12402a; --done-ink: #a5f3bc; --open: #604306; --open-ink: #ffe2a0;
     --planned: #133b61; --planned-ink: #b6dcff; --waiting: #3a424c; --waiting-ink: #e1e7ec;
     --break: #4b2868; --break-ink: #ead3ff; --fixed: #b8324f; --fixed-ink: #fff5f7;
-    --today: #ff4d4d; --past-open: #581f26; --past-open-ink: #ffb3ba;
+    --allocated: #133b61; --allocated-ink: #b6dcff; --forecast: #4b3d1c; --forecast-ink: #ffe4a8;
+    --today: #76b7ff; --today-bg: #26334b; --past-open: #581f26; --past-open-ink: #ffb3ba;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.35 system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
-  header { min-height: 74px; padding: 13px 24px; display: flex; gap: 18px; align-items: center; background: #111c28; color: white; border-bottom: 3px solid #7f5af0; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font: 15px/1.38 system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
+  header { min-height: 78px; padding: 14px clamp(14px, 2.5vw, 30px); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; background: #111c28; color: white; border-bottom: 3px solid #7f5af0; }
   h1 { margin: 0; font-size: clamp(20px, 2.4vw, 29px); }
   .subtitle { color: #b8c6d2; font-size: 12px; margin-top: 2px; }
   .controls { display: flex; gap: 8px; align-items: center; margin-left: auto; }
   button { border: 1px solid #647586; background: #1a2733; color: var(--ink); border-radius: 999px; padding: 7px 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   button.active { background: #6d4ed1; border-color: #9b87f5; }
-  .asof { color: #b8c6d2; font-size: 11px; margin-left: 4px; white-space: nowrap; }
-  main { padding: 10px 18px 26px; max-width: 1800px; margin: auto; }
+  button:hover, button:focus-visible { outline: 2px solid #b7a6ff; outline-offset: 2px; }
+  .count { display: inline-grid; place-items: center; min-width: 19px; height: 19px; margin-left: 5px; padding: 0 5px; border-radius: 999px; background: #d84f70; color: white; font-size: 11px; }
+  .freshness { display: grid; grid-template-columns: 52px auto auto; gap: 3px 8px; width: max-content; max-width: 100%; margin-left: auto; color: #b8c6d2; font-size: 11px; }
+  .freshness-label { font-weight: 900; color: #e5edf4; }
+  .freshness-value { font-variant-numeric: tabular-nums; }
+  .freshness-delta { grid-column: 2 / 4; color: #d8cffc; }
+  .update-banner { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px clamp(14px, 2.5vw, 30px); border-bottom: 1px solid #4f7297; background: #213753; color: #edf7ff; }
+  .update-banner button { margin-left: auto; padding: 5px 9px; }
+  main { width: 100%; padding: 10px clamp(8px, 1.5vw, 22px) 26px; }
   .summary { display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 8px; margin-top: 16px; }
   .metric { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
   .metric strong { display: block; font-size: 22px; }
   .metric span { color: var(--muted); font-size: 12px; }
   .legend-wrap { margin: 0 0 8px; }
-  .legend { width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .legend { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .legend-sections { display: grid; grid-template-columns: repeat(3, minmax(210px, 1fr)); gap: 10px; }
+  .legend-section { border-left: 1px solid #455466; padding-left: 10px; }
+  .legend-section:first-child { border-left: 0; padding-left: 0; }
   .legend-title { font-weight: 800; color: #dce5ec; margin-bottom: 5px; font-size: 12px; }
-  .legend-grid { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)); gap: 5px 12px; }
+  .legend-grid { display: grid; gap: 5px; }
+  .legend-note { margin-top: 5px; color: var(--muted); font-size: 11px; }
   .swatch { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 12px; }
   .dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #718090; flex: 0 0 auto; }
-  .today-key { width: 16px; height: 16px; border: 3px solid var(--today); border-radius: 4px; background: var(--panel); }
+  .today-key { width: 16px; height: 16px; border: 0; border-left: 5px solid var(--today); border-radius: 3px; background: var(--today-bg); }
   .type-key { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 900; color: white; background: #090f15; border: 1px solid #9ba8b4; }
-  .month { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 5px 16px rgba(0,0,0,.28); }
-  .month h2 { margin: 0; padding: 8px 12px; font-size: 17px; background: var(--panel-2); }
+  .calendar-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 5px 16px rgba(0,0,0,.28); }
+  .month { background: var(--panel); border-bottom: 1px solid #617184; }
+  .month:last-child { border-bottom: 0; }
+  .month h2 { margin: 0; padding: 6px 10px; font-size: 14px; background: var(--panel-2); }
   .weekdays, .days { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)) minmax(68px, .52fr) minmax(68px, .52fr); }
   .weekday { padding: 7px; text-align: center; font-weight: 800; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #101923; color: #cdd7df; }
-  .day { min-height: 112px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
+  .day { min-height: 120px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
   .day:nth-child(7n) { border-right: 0; }
   .day.outside { color: #64717e; background: #10171f; }
-  .day.today { outline: 4px solid var(--today); outline-offset: -4px; }
+  .day.today { background: var(--today-bg); border-left: 5px solid var(--today); }
   .date { font-weight: 900; margin-bottom: 5px; }
   .month-marker { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #fff; background: #6d4ed1; border-radius: 4px; padding: 2px 5px; margin-left: 5px; vertical-align: 2px; }
   .outside .date { opacity: .55; }
-  .event { border-radius: 5px; padding: 3px 5px; margin: 3px 0; font-size: 11px; border: 1px solid rgba(255,255,255,.12); }
+  .event { border-radius: 5px; padding: 4px 5px; margin: 3px 0; font-size: 11.5px; border: 1px solid rgba(255,255,255,.12); }
+  .event small { display: block; margin-top: 2px; }
   .event .course { font-weight: 900; display: inline-block; margin-right: 3px; }
   .type { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; margin-right: 4px; font-size: 10px; font-weight: 1000; color: white; background: #0a0f14; border: 1px solid currentColor; vertical-align: -3px; }
   .done { background: var(--done); color: var(--done-ink); }
@@ -56,11 +74,17 @@
   .waiting { background: var(--waiting); color: var(--waiting-ink); }
   .break { background: var(--break); color: var(--break-ink); }
   .past-open { background: var(--past-open); color: var(--past-open-ink); font-weight: 700; }
-  .event.fixed { background: var(--fixed); color: var(--fixed-ink); border: 2px solid #ff829e; padding: 5px 6px; box-shadow: 0 0 0 1px #25070f; }
-  .event.fixed.done { background: var(--done); color: var(--done-ink); border-color: #62d893; box-shadow: 0 0 0 1px #092317; }
-  .event.fixed .fixed-label { display: block; font-size: 9px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; font-weight: 1000; color: #ffe0e6; }
-  .event.fixed.done .fixed-label { color: #b9f5cc; }
+  .event.fixed { border: 2px solid #a28ee8; padding: 5px 6px; box-shadow: 0 0 0 1px #211b35; }
+  .event.assessed { border-color: #ff829e; box-shadow: 0 0 0 1px #25070f; }
+  .event.assessed.done { background: var(--done); color: var(--done-ink); border-color: #62d893; box-shadow: 0 0 0 1px #092317; }
+  .event.fixed .fixed-label { display: block; font-size: 9px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; font-weight: 1000; color: #ded5ff; }
+  .event.assessed .fixed-label { color: #ffe0e6; }
+  .event.assessed.done .fixed-label { color: #b9f5cc; }
   .event.fixed .fixed-time { font-weight: 1000; font-size: 12px; }
+  .event.allocated { background: var(--allocated); color: var(--allocated-ink); border: 2px solid #559bd5; }
+  .event.forecast { background: var(--forecast); color: var(--forecast-ink); border: 2px dashed #d6b15a; }
+  .timing-label { font-size: 9px; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; font-weight: 1000; }
+  .type.assessed { background: var(--fixed); border-color: #ff9caf; }
   .break-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; padding: 5px 7px; min-height: 31px; }
   .break-span.start { margin-left: 0; border-radius: 5px 0 0 5px; }
   .break-span.end { margin-right: 0; border-radius: 0 5px 5px 0; }
@@ -80,12 +104,25 @@
   .topic small { color: var(--muted); }
   .note { margin-top: 14px; padding: 12px; border-left: 5px solid #8b6ee8; background: var(--panel); color: var(--ink); }
   a { color: #8fc7ff; }
+  dialog { width: min(680px, calc(100vw - 28px)); padding: 0; border: 1px solid #647386; border-radius: 14px; color: var(--ink); background: #111821; box-shadow: 0 24px 90px #000; }
+  dialog::backdrop { background: rgba(0,0,0,.72); }
+  .release-head,.release-actions { display: flex; align-items: center; gap: 10px; padding: 13px 17px; }
+  .release-head { border-bottom: 1px solid var(--line); }
+  .release-head h2 { margin: 0 auto 0 0; }
+  .release-actions { justify-content: flex-end; border-top: 1px solid var(--line); }
+  .release-body { display: grid; grid-template-columns: 145px 1fr; gap: 18px; max-height: 65vh; overflow: auto; padding: 17px; }
+  .release-list { border-right: 1px solid var(--line); padding-right: 12px; }
+  .release-list div { margin-bottom: 9px; font-weight: 850; }
+  .release-list small { display: block; color: var(--muted); font-weight: 500; }
+  .release-notes li { margin: 7px 0; }
   @media (max-width: 900px) {
     header { align-items: flex-start; }
     .controls { flex-wrap: wrap; justify-content: flex-end; }
-    .asof { width: 100%; text-align: right; }
+    .freshness { width: 100%; margin-left: 0; }
     .summary { grid-template-columns: 1fr 1fr; }
-    .legend-grid { grid-template-columns: repeat(2, minmax(145px, 1fr)); }
+    .legend-sections { grid-template-columns: 1fr; }
+    .legend-section { border-left: 0; border-top: 1px solid #455466; padding: 7px 0 0; }
+    .legend-section:first-child { border-top: 0; padding-top: 0; }
     .weekdays, .days { grid-template-columns: repeat(5, minmax(110px, 1fr)) minmax(62px, .5fr) minmax(62px, .5fr); }
     .calendar-scroll { overflow-x: auto; }
   }
@@ -107,29 +144,54 @@
     <div class="subtitle">STAT1201 + ECON1020</div>
   </div>
   <div class="controls">
-    <button id="calendarBtn" class="active" type="button">Calendar: commitments</button>
+    <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
     <button id="topicsBtn" type="button">Topics: learning outcomes</button>
-    <span class="asof">Indexed 16 Dec · Brisbane date</span>
-    <span class="asof" data-publication-timestamp>Published 2026-12-16 12:00 Brisbane</span>
+    <button id="updatesBtn" type="button">What’s new <span id="updateCount" class="count" hidden>0</span></button>
+  </div>
+  <div class="freshness" aria-label="Planner freshness">
+    <span class="freshness-label">Private</span><span id="privateFreshness" class="freshness-value"></span><span id="privateVersion"></span>
+    <span class="freshness-label">Public</span><span id="publicFreshness" class="freshness-value"></span><span id="publicVersion"></span>
+    <span id="publicationDelta" class="freshness-delta"></span>
   </div>
 </header>
+<div id="updateBanner" class="update-banner" hidden>
+  <span id="updateBannerText"></span>
+  <button id="dismissUpdates" type="button">Mark read and dismiss</button>
+</div>
 <main>
   <div class="legend-wrap">
     <div class="legend">
-      <div class="legend-title">Legend</div>
-      <div class="legend-grid">
-        <span class="swatch"><span class="today-key"></span>Today</span>
-        <span class="swatch"><span class="dot" style="background:var(--past-open)"></span>Overdue or incomplete</span>
-        <span class="swatch"><span class="dot" style="background:var(--open)"></span>Open / in progress</span>
-        <span class="swatch"><span class="dot" style="background:var(--done)"></span>Complete</span>
-        <span class="swatch"><span class="dot" style="background:var(--planned)"></span>Scheduled</span>
-        <span class="swatch"><span class="dot" style="background:var(--waiting)"></span>Details not released</span>
-        <span class="swatch"><span class="dot" style="background:var(--break)"></span>Break / holiday</span>
-        <span class="swatch"><span class="type-key">A</span>Assessment or compulsory assessed class</span>
-        <span class="swatch"><span class="dot" style="background:var(--fixed)"></span>Upcoming fixed-time STAT class</span>
-        <span class="swatch"><span class="dot" style="background:var(--done)"></span>Completed fixed-time STAT class</span>
+      <div class="legend-sections">
+        <section class="legend-section">
+          <div class="legend-title">Completion / work state</div>
+          <div class="legend-grid">
+            <span class="swatch"><span class="dot" style="background:var(--past-open)"></span>Overdue · derived from an incomplete deadline</span>
+            <span class="swatch"><span class="dot" style="background:var(--open)"></span>Open / in progress</span>
+            <span class="swatch"><span class="dot" style="background:var(--done)"></span>Complete</span>
+            <span class="swatch"><span class="dot" style="background:var(--planned)"></span>Not started</span>
+            <span class="swatch"><span class="dot" style="background:var(--waiting)"></span>Waiting for source/details</span>
+          </div>
+        </section>
+        <section class="legend-section">
+          <div class="legend-title">Timing authority</div>
+          <div class="legend-grid">
+            <span class="swatch"><span class="dot" style="background:transparent;border:2px solid #a28ee8"></span>Fixed · official date/time</span>
+            <span class="swatch"><span class="dot" style="background:var(--allocated);border:2px solid #559bd5"></span>Allocated · T-Hub approved</span>
+            <span class="swatch"><span class="dot" style="background:var(--forecast);border:2px dashed #d6b15a"></span>Forecast only · unallocated</span>
+          </div>
+          <div class="legend-note">Forecast placement shows likely ordering, not a reservation. Only T-Hub can allocate a flexible task.</div>
+        </section>
+        <section class="legend-section">
+          <div class="legend-title">Event type and navigation</div>
+          <div class="legend-grid">
+            <span class="swatch"><span class="type-key" style="background:var(--fixed);border-color:#ff829e">A</span>Assessment or compulsory assessed class</span>
+            <span class="swatch"><span class="dot" style="background:var(--planned)"></span>No A badge means learning / flexible preparation</span>
+            <span class="swatch"><span class="dot" style="background:var(--break)"></span>Break / holiday</span>
+            <span class="swatch"><span class="today-key"></span>Today</span>
+          </div>
+          <div class="legend-note">Use <strong>est. 45m</strong> for estimates and <strong>45m</strong> after a confirmed or reported duration.</div>
+        </section>
       </div>
-      <div style="margin-top:5px;color:var(--muted);font-size:11px">No A = learning or flexible preparation. Pink/red classes are fixed commitments; other study blocks can be rescheduled.</div>
     </div>
   </div>
 
@@ -145,18 +207,59 @@
     </div>
   </section>
   <div class="note">
-    Exact January personal allocations and examination sittings remain unconfirmed. This visual uses the
-    course's published weekly pattern until a personal export is supplied. Update events from the owning
-    weekly schedule after each study day.
+    Exact January personal allocations and examination sittings remain unconfirmed. Dashed forecast cards do
+    not allocate time; they show a possible order only. T-Hub is the authority for allocated flexible work.
+    Official class/deadline changes and confirmed outcomes must be updated in Studies first.
   </div>
   <div class="summary">
     <div class="metric"><strong id="completedCount">-</strong><span>completed evidence items</span></div>
     <div class="metric"><strong id="openCount">-</strong><span>open or overdue items</span></div>
     <div class="metric"><strong id="assessmentCount">-</strong><span>graded deadlines ahead</span></div>
-    <div class="metric"><strong id="nextItem">-</strong><span>next dated item (may be a proposal)</span></div>
+    <div class="metric"><strong id="nextItem">-</strong><span>next dated item · forecast is not allocation</span></div>
   </div>
 </main>
+<dialog id="releaseDialog" aria-labelledby="releaseTitle">
+  <div class="release-head">
+    <h2 id="releaseTitle">What’s new</h2>
+    <button id="closeRelease" type="button">Close</button>
+  </div>
+  <div class="release-body">
+    <nav id="releaseList" class="release-list" aria-label="Planner versions"></nav>
+    <div id="releaseNotes" class="release-notes"></div>
+  </div>
+  <div class="release-actions">
+    <button id="markUpdatesRead" type="button">Mark all as read</button>
+  </div>
+</dialog>
+<!-- PUBLICATION_STATE_START -->
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"publishedAt":"2026-12-17 10:13 Brisbane","fingerprint":"01dd43103fe2f5c4240982c4d274b6f4a726544bfc962b576db38c855709a0c7","version":"1.1.0","legacy":false};</script>
+<!-- PUBLICATION_STATE_END -->
 <script>
+const plannerMeta = {
+  version: document.querySelector('meta[name="study-planner-version"]').content,
+  updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
+  releaseNotes: [
+    {
+      version: '1.1.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Separate the legend into completion, timing authority and event type.',
+        'Keep optional live classes visually quieter than assessed/compulsory events.',
+        'Tighten freshness alignment and make read update counts disappear completely.'
+      ]
+    },
+    {
+      version: '1.0.0',
+      date: '17 Dec 2026',
+      changes: [
+        'Separate Fixed, Allocated and Forecast-only timing from completion status.',
+        'Add private/public freshness, semantic versioning and publication drift.',
+        'Add browser-local What’s new notes, current-day edge treatment and forecast safeguards.'
+      ]
+    }
+  ]
+};
+
 const events = [
   // STAT1201 weeks 1-3 and assessments
   {d:'2026-12-01', c:'STAT', k:'L', t:'Lecture · course introduction / Module 1', s:'done'},
@@ -167,8 +270,8 @@ const events = [
   {d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Paper Review + Quizzes 2/3 individual deadlines', s:'done', a:true},
   {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
   {d:'2026-12-15', c:'STAT', k:'A', t:'Quiz 4 individual complete', s:'done'},
-  {d:'2026-12-16', c:'STAT', k:'L', t:'Normal distribution preparation', s:'open'},
-  {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'planned'},
+  {d:'2026-12-16', c:'STAT', k:'L', t:'Normal distribution preparation', s:'open', timing:'forecast', estimate:'est. 45m'},
+  {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'planned', timing:'forecast', estimate:'est. 75m'},
   {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 5 + collaborative Quiz 5', s:'open'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'2:00 pm · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'open', a:true},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
@@ -178,7 +281,7 @@ const events = [
   {d:'2027-01-15', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 9 + collaborative Quiz 9', s:'planned'},
   {d:'2027-01-18', c:'STAT', k:'A', t:'2:00 pm · Quizzes 8/9 individual deadlines', s:'planned', a:true},
   {d:'2027-01-19', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 10 + collaborative Quiz 10', s:'planned'},
-  {d:'2027-01-22', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied class pattern · allocation to verify', s:'waiting'},
+  {d:'2027-01-22', c:'STAT', k:'A', timing:'forecast', estimate:'est. 90m', t:'Applied class pattern · allocation to verify', s:'waiting'},
   {d:'2027-01-25', c:'STAT', k:'A', t:'2:00 pm · Quiz 10 individual deadline', s:'planned', a:true},
   {d:'2027-01-27', c:'STAT', k:'A', t:'2:00 pm · Research Project due', s:'open', a:true},
 
@@ -190,20 +293,20 @@ const events = [
   {d:'2026-12-08', c:'ECON', k:'L', t:'Topic 2 Growth tutorial', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
-  {d:'2026-12-15', c:'ECON', k:'L', t:'Lecture 5 AD-AS · source complete, learning open', s:'open'},
-  {d:'2026-12-15', c:'ECON', k:'L', t:'Topic 4 Inflation tutorial · uncompleted', s:'past-open'},
-  {d:'2026-12-17', c:'ECON', k:'L', t:'1:00-3:00 pm · Fiscal Policy lecture', s:'planned'},
-  {d:'2026-12-17', c:'ECON', k:'L', t:'3:00-5:00 pm · AD-AS tutorial', s:'planned'},
-  {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'open'},
-  {d:'2026-12-22', c:'ECON', k:'L', t:'Money & Banking lecture + Fiscal Policy tutorial', s:'planned'},
-  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet catch-up proposal', s:'open'},
-  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning proposal', s:'open'},
+  {d:'2026-12-15', c:'ECON', k:'L', t:'Lecture 5 AD-AS · source complete, learning open', s:'open', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-15', c:'ECON', k:'L', t:'Topic 4 Inflation tutorial · uncompleted', s:'past-open', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-17', c:'ECON', k:'L', fixed:true, time:'1:00-3:00 pm', t:'Fiscal Policy lecture', s:'planned'},
+  {d:'2026-12-17', c:'ECON', k:'L', fixed:true, time:'3:00-5:00 pm', t:'AD-AS tutorial', s:'planned'},
+  {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'open', timing:'forecast', estimate:'est. 45m'},
+  {d:'2026-12-22', c:'ECON', k:'L', fixed:true, time:'Official timetable · 1:00-5:00 pm', t:'Money & Banking lecture + Fiscal Policy tutorial', s:'planned'},
+  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet catch-up', s:'open', timing:'forecast', estimate:'est. 60m'},
+  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'open', timing:'forecast', estimate:'est. 75m'},
   {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 9 am', s:'planned', a:true},
   {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 4 pm', s:'open', a:true},
-  {d:'2027-01-12', c:'ECON', k:'L', t:'Monetary Policy + Money/Banking tutorial', s:'planned'},
-  {d:'2027-01-14', c:'ECON', k:'L', t:'Open Macroeconomy + Monetary Policy tutorial', s:'planned'},
-  {d:'2027-01-19', c:'ECON', k:'L', t:'International Finance + Open Economy tutorial', s:'planned'},
-  {d:'2027-01-21', c:'ECON', k:'L', t:'Course review + International Finance tutorial', s:'planned'},
+  {d:'2027-01-12', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'Monetary Policy + Money/Banking tutorial', s:'planned'},
+  {d:'2027-01-14', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'Open Macroeconomy + Monetary Policy tutorial', s:'planned'},
+  {d:'2027-01-19', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'International Finance + Open Economy tutorial', s:'planned'},
+  {d:'2027-01-21', c:'ECON', k:'L', fixed:true, time:'Official timetable', t:'Course review + International Finance tutorial', s:'planned'},
   {d:'2027-01-29', c:'ECON', k:'A', t:'Impact Report due 4 pm', s:'open', a:true},
 ];
 
@@ -245,8 +348,11 @@ events.forEach(e => (eventMap[e.d] ||= []).push(e));
 function renderCalendar() {
   const host = document.getElementById('calendar');
   host.innerHTML = '';
+  host.className = 'calendar-scroll calendar-frame';
   const ranges = [
-    {title:'December 2026 — February 2027', start, end}
+    {title:'December 2026', start:new Date(2026, 11, 1, 12), end:new Date(2026, 11, 31, 12)},
+    {title:'January 2027', start:new Date(2027, 0, 1, 12), end:new Date(2027, 0, 31, 12)},
+    {title:'February 2027', start:new Date(2027, 1, 1, 12), end:new Date(2027, 1, 13, 12)}
   ];
   ranges.forEach(range => {
     const gridOrigin = new Date(range.start.getFullYear(), range.start.getMonth(), 1);
@@ -275,9 +381,6 @@ function renderCalendar() {
       cell.className = 'day' + (outsideRange?' outside':'') + (key===brisbaneToday?' today':'');
       if (key === brisbaneToday) cell.setAttribute('aria-label','Today '+pretty(d));
       const date = document.createElement('div'); date.className='date'; date.textContent=d.getDate(); cell.appendChild(date);
-      if (!outsideRange && d.getDate() === 1) {
-        const marker = document.createElement('span'); marker.className='month-marker'; marker.textContent=d.toLocaleDateString('en-AU',{month:'long', year:'numeric'}); date.appendChild(marker);
-      }
       if (!outsideRange) breakSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
         const band = document.createElement('div');
         band.className='event break break-span';
@@ -296,22 +399,33 @@ function renderCalendar() {
       });
       if (!outsideRange) (eventMap[key]||[]).forEach(e => {
         const item = document.createElement('div');
+        const timing = e.timing || (e.fixed ? 'fixed' : (e.a ? 'fixed' : ''));
+        const assessed = e.a || e.k === 'A';
         let status = e.s;
         if (status === 'progress') status = 'open';
-        if (key < brisbaneToday && e.s === 'open') status = 'past-open';
-        item.className = 'event '+status+(e.fixed?' fixed':'');
+        if (timing === 'forecast' && status === 'past-open') status = 'open';
+        if (timing !== 'forecast' && key < brisbaneToday && e.s === 'open') status = 'past-open';
+        item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'');
+        item.setAttribute('aria-label', [e.c, e.t, timing === 'forecast' ? 'Forecast only, unallocated' : timing === 'allocated' ? 'Allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         const type = document.createElement('span');
-        if (e.k === 'A' || e.a) {
-          type.className='type';
+        if (assessed) {
+          type.className='type assessed';
           type.textContent='A';
         }
         const course = document.createElement('span'); course.className='course'; course.textContent=e.c+':';
         if (type.textContent) item.append(type);
         item.append(course);
-        if (e.fixed) {
-          const label = document.createElement('span'); label.className='fixed-label'; label.textContent=(e.s==='done'?'Completed':'Compulsory')+' · fixed time';
+        if (timing === 'fixed' && e.time) {
+          const label = document.createElement('span'); label.className='fixed-label';
+          label.textContent=(e.s==='done'?'Completed ':'')+(assessed?'assessed':'optional live')+' · fixed time';
           const fixedTime = document.createElement('span'); fixedTime.className='fixed-time'; fixedTime.textContent=e.time;
           item.append(label, fixedTime, document.createElement('br'), document.createTextNode(e.t));
+        } else if (timing === 'allocated') {
+          const label = document.createElement('span'); label.className='timing-label'; label.textContent='Allocated · T-Hub '+e.approvedAt;
+          item.append(label, document.createElement('br'), document.createTextNode(e.time+' · '+e.t));
+        } else if (timing === 'forecast') {
+          const label = document.createElement('span'); label.className='timing-label'; label.textContent='Forecast only · unallocated';
+          item.append(label, document.createElement('br'), document.createTextNode(e.t+' · '+(e.estimate || 'estimate pending')));
         } else {
           item.append(document.createTextNode(' '+e.t));
         }
@@ -341,7 +455,75 @@ document.getElementById('completedCount').textContent=events.filter(e=>e.s==='do
 document.getElementById('openCount').textContent=events.filter(e=>e.s==='open'||e.s==='past-open'||e.s==='progress').length;
 document.getElementById('assessmentCount').textContent=events.filter(e=>e.a && e.d>=brisbaneToday && e.s!=='done').length;
 const next = events.filter(e=>e.d>=brisbaneToday && ['progress','open','planned'].includes(e.s)).sort((a,b)=>a.d.localeCompare(b.d))[0];
-document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00+10:00'))+' · '+next.t : 'No known item';
+document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00+10:00'))+' · '+next.t+(next.timing==='forecast'?' · forecast only':'') : 'No known item';
+
+const publicState = window.STUDY_PLANNER_PUBLIC_STATE || {version:null, publishedAt:null, legacyLabel:'No publication record'};
+const versionIndex = version => plannerMeta.releaseNotes.findIndex(note => note.version === version);
+const releasedAfter = version => {
+  const index = versionIndex(version);
+  if (index === -1) return plannerMeta.releaseNotes.length;
+  return index;
+};
+const publicDelta = () => {
+  if (!publicState.version) return 'Public snapshot is an unversioned legacy release; publish v'+plannerMeta.version+' to establish the baseline.';
+  const behind = releasedAfter(publicState.version);
+  return behind === 0 ? 'Public snapshot is up to date with the private planner.' : 'Public snapshot is '+behind+' version'+(behind===1?'':'s')+' behind the private planner.';
+};
+
+document.getElementById('privateFreshness').textContent=plannerMeta.updatedAt;
+document.getElementById('privateVersion').textContent='v'+plannerMeta.version;
+document.getElementById('publicFreshness').textContent=publicState.publishedAt || 'Date unavailable';
+document.getElementById('publicVersion').textContent=publicState.version ? 'v'+publicState.version : 'unversioned';
+document.getElementById('publicationDelta').textContent=publicDelta();
+
+const releaseList = document.getElementById('releaseList');
+const releaseNotes = document.getElementById('releaseNotes');
+plannerMeta.releaseNotes.forEach(note => {
+  const entry = document.createElement('div');
+  entry.textContent=note.version+' · ';
+  const date = document.createElement('small');
+  date.textContent=note.date;
+  entry.appendChild(date);
+  releaseList.appendChild(entry);
+
+  const section = document.createElement('section');
+  const title = document.createElement('h3');
+  title.textContent='Version '+note.version+' · '+note.date;
+  const items = document.createElement('ul');
+  note.changes.forEach(change => {
+    const item = document.createElement('li');
+    item.textContent=change;
+    items.appendChild(item);
+  });
+  section.append(title, items);
+  releaseNotes.appendChild(section);
+});
+
+const seenKey='study-planner-last-seen-version';
+const updateCount=document.getElementById('updateCount');
+const updateBanner=document.getElementById('updateBanner');
+const updateBannerText=document.getElementById('updateBannerText');
+const lastSeen=()=>localStorage.getItem(seenKey);
+const unreadCount=()=>releasedAfter(lastSeen());
+function renderUnreadState() {
+  const unread=unreadCount();
+  updateCount.hidden=unread===0;
+  updateCount.textContent=String(unread);
+  updateBanner.hidden=unread===0;
+  updateBannerText.textContent=unread+' update'+(unread===1?'':'s')+' since your last visit';
+}
+function markUpdatesRead() {
+  localStorage.setItem(seenKey, plannerMeta.version);
+  renderUnreadState();
+}
+
+renderUnreadState();
+const releaseDialog=document.getElementById('releaseDialog');
+document.getElementById('updatesBtn').onclick=()=>releaseDialog.showModal();
+document.getElementById('dismissUpdates').onclick=markUpdatesRead;
+document.getElementById('markUpdatesRead').onclick=()=>{ markUpdatesRead(); releaseDialog.close(); };
+document.getElementById('closeRelease').onclick=()=>releaseDialog.close();
+releaseDialog.addEventListener('click', event => { if (event.target===releaseDialog) releaseDialog.close(); });
 
 const calendarBtn=document.getElementById('calendarBtn'), topicsBtn=document.getElementById('topicsBtn');
 calendarBtn.onclick=()=>{document.getElementById('calendarView').classList.add('active'); document.getElementById('topicsView').classList.remove('active'); calendarBtn.classList.add('active'); topicsBtn.classList.remove('active');};
