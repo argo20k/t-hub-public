@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.13.3">
-<meta name="study-planner-updated-at" content="2026-12-17 23:50 Brisbane">
+<meta name="study-planner-version" content="1.14.1">
+<meta name="study-planner-updated-at" content="2026-12-18 00:11 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -152,6 +152,10 @@
   .release-head { border-bottom: 1px solid var(--line); }
   .release-head h2 { margin: 0 auto 0 0; }
   .release-actions { justify-content: flex-end; border-top: 1px solid var(--line); }
+  .release-categories { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 17px 0; }
+  #releaseDialog[open] { display: flex; flex-direction: column; height: min(600px, calc(100vh - 28px)); }
+  #releaseDialog .release-head, #releaseDialog .release-categories, #releaseDialog .release-actions { flex: 0 0 auto; }
+  #releaseDialog .release-body { flex: 1 1 0; min-height: 0; max-height: none; }
   .release-body { display: grid; grid-template-columns: 145px 1fr; gap: 18px; max-height: 65vh; overflow: auto; padding: 17px; }
   .release-list { border-right: 1px solid var(--line); padding-right: 12px; }
   .release-list div { margin-bottom: 9px; font-weight: 850; }
@@ -353,12 +357,28 @@
     <h2 id="releaseTitle">What’s new</h2>
     <button id="closeRelease" type="button">Close</button>
   </div>
-  <div class="release-body">
+  <div class="release-categories">
+    <div class="view-switch" role="group" aria-label="Update categories">
+      <button id="scheduleUpdatesBtn" class="active" type="button" aria-pressed="true" aria-controls="scheduleUpdates">Schedule changes</button>
+      <button id="featureUpdatesBtn" type="button" aria-pressed="false" aria-controls="featureUpdates">Planner features</button>
+    </div>
+  </div>
+  <div id="scheduleUpdates" class="release-body">
+    <div class="release-list">
+      <div>Schedule <span id="scheduleRevision"></span></div>
+      <small>Changes recorded from this baseline onward.</small>
+    </div>
+    <div id="scheduleNotes" class="release-notes"></div>
+  </div>
+  <div id="featureUpdates" class="release-body" hidden>
     <nav id="releaseList" class="release-list" aria-label="Planner versions"></nav>
-    <div id="releaseNotes" class="release-notes"></div>
+    <div class="release-notes">
+      <p class="legend-note">Earlier release notes may also mention schedule changes.</p>
+      <div id="releaseNotes"></div>
+    </div>
   </div>
   <div class="release-actions">
-    <button id="markUpdatesRead" type="button">Mark all as read</button>
+    <button id="markUpdatesRead" type="button">Mark schedule changes as read</button>
   </div>
 </dialog>
 <dialog id="visualReviewDialog" class="visual-review-dialog" aria-labelledby="visualReviewTitle">
@@ -369,13 +389,28 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.13.3","latestPrivateUpdatedAt":"2026-12-18 00:11 Brisbane","publishedAt":"2026-12-17 23:49 Brisbane","legacy":false,"context":"public","pendingVersions":2,"fingerprint":"6540cb5b7d9d964af187be49e35759a6db61ea500b063e24f1038f2b079cf66b","latestPrivateVersion":"1.14.1"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.14.1","latestPrivateUpdatedAt":"2026-12-18 00:11 Brisbane","publishedAt":"2026-12-18 00:15 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"f9f0c9fb86afe61610c340c45bc3732b1585dde1ddee7935e2b73ba1c104d4c6","latestPrivateVersion":"1.14.1"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.14.1',
+      date: '18 Dec 2026',
+      changes: [
+        'Group What’s new categories into a single toggle and keep the dialog and controls anchored when switching.'
+      ]
+    },
+    {
+      version: '1.14.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Separate schedule changes from planner release history in What’s new.',
+        'Show unread badges and banners only for recorded schedule changes.'
+      ]
+    },
     {
       version: '1.13.3',
       date: '17 Dec 2026',
@@ -565,6 +600,13 @@ const plannerMeta = {
     }
   ]
 };
+
+// Add a new numbered revision for each batch of schedule changes; descriptions must be public-safe.
+const scheduleChanges = [];
+const visibleScheduleChanges = () => plannerMode==='published'
+  ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
+  : scheduleChanges;
+const currentScheduleRevision = () => visibleScheduleChanges().reduce((latest, change) => Math.max(latest, change.revision), 0);
 
 const privatePlannerData = {
   // PLANNER_DATA_START
@@ -962,12 +1004,6 @@ document.getElementById('assessmentCount').textContent=events.filter(e=>e.a && e
 const next = events.filter(e=>e.d>=brisbaneToday && ['progress','open','planned'].includes(e.s)).sort((a,b)=>a.d.localeCompare(b.d))[0];
 document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00+10:00'))+' · '+next.t+(next.timing==='forecast'?' · forecast only':'') : 'No known item';
 
-const versionIndex = version => plannerMeta.releaseNotes.findIndex(note => note.version === version);
-const releasedAfter = version => {
-  const index = versionIndex(version);
-  if (index === -1) return plannerMeta.releaseNotes.length;
-  return index;
-};
 const publicDelta = () => {
   const latestPrivate = publicState.context === 'public'
     ? (publicState.latestPrivateVersion || publicState.version || plannerMeta.version)
@@ -1045,27 +1081,69 @@ plannerMeta.releaseNotes.forEach(note => {
   releaseNotes.appendChild(section);
 });
 
-const seenKey='study-planner-last-seen-version';
+const scheduleNotes=document.getElementById('scheduleNotes');
+function renderScheduleChanges() {
+  const changes=visibleScheduleChanges();
+  document.getElementById('scheduleRevision').textContent='revision '+currentScheduleRevision();
+  scheduleNotes.replaceChildren();
+  if (changes.length===0) {
+    const empty=document.createElement('p');
+    empty.textContent='No schedule changes recorded yet. Earlier release notes remain under Planner features.';
+    scheduleNotes.appendChild(empty);
+    return;
+  }
+  [...changes].sort((a,b)=>b.revision-a.revision).forEach(change => {
+    const section=document.createElement('section');
+    const title=document.createElement('h3');
+    title.textContent='Revision '+change.revision+' · '+change.date+' · planner v'+change.plannerVersion;
+    const items=document.createElement('ul');
+    change.changes.forEach(text => {
+      const item=document.createElement('li');
+      item.textContent=text;
+      items.appendChild(item);
+    });
+    section.append(title,items);
+    scheduleNotes.appendChild(section);
+  });
+}
+renderScheduleChanges();
+
+const seenKey='study-planner-last-seen-schedule-revision';
 const updateCount=document.getElementById('updateCount');
 const updateBanner=document.getElementById('updateBanner');
 const updateBannerText=document.getElementById('updateBannerText');
-const lastSeen=()=>localStorage.getItem(seenKey);
-const unreadCount=()=>releasedAfter(lastSeen());
+const lastSeen=()=>{
+  const stored=localStorage.getItem(seenKey);
+  return stored && /^\d+$/.test(stored) ? Number(stored) : 0;
+};
+const unreadCount=()=>visibleScheduleChanges().filter(change=>change.revision>lastSeen()).length;
 function renderUnreadState() {
   const unread=unreadCount();
   updateCount.hidden=unread===0;
   updateCount.textContent=String(unread);
   updateBanner.hidden=unread===0;
-  updateBannerText.textContent=unread+' update'+(unread===1?'':'s')+' since your last visit';
+  updateBannerText.textContent=unread+' schedule update'+(unread===1?'':'s')+' since your last visit';
 }
 function markUpdatesRead() {
-  localStorage.setItem(seenKey, plannerMeta.version);
+  localStorage.setItem(seenKey, String(Math.max(lastSeen(),currentScheduleRevision())));
   renderUnreadState();
 }
 
 renderUnreadState();
 const releaseDialog=document.getElementById('releaseDialog');
-document.getElementById('updatesBtn').onclick=()=>releaseDialog.showModal();
+const scheduleUpdatesBtn=document.getElementById('scheduleUpdatesBtn');
+const featureUpdatesBtn=document.getElementById('featureUpdatesBtn');
+function showUpdateCategory(schedule) {
+  document.getElementById('scheduleUpdates').hidden=!schedule;
+  document.getElementById('featureUpdates').hidden=schedule;
+  scheduleUpdatesBtn.classList.toggle('active',schedule);
+  featureUpdatesBtn.classList.toggle('active',!schedule);
+  scheduleUpdatesBtn.setAttribute('aria-pressed',String(schedule));
+  featureUpdatesBtn.setAttribute('aria-pressed',String(!schedule));
+}
+scheduleUpdatesBtn.onclick=()=>showUpdateCategory(true);
+featureUpdatesBtn.onclick=()=>showUpdateCategory(false);
+document.getElementById('updatesBtn').onclick=()=>{showUpdateCategory(true); releaseDialog.showModal();};
 document.getElementById('dismissUpdates').onclick=markUpdatesRead;
 document.getElementById('markUpdatesRead').onclick=()=>{ markUpdatesRead(); releaseDialog.close(); };
 document.getElementById('closeRelease').onclick=()=>releaseDialog.close();
@@ -1415,6 +1493,7 @@ function applyPlannerMode(mode) {
     topicsBtn.classList.remove('active');
   }
   renderCalendar();
+  renderScheduleChanges();
   renderUnreadState();
 }
 privateModeBtn.onclick=()=>applyPlannerMode('private');
