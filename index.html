@@ -3,19 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.14.1">
-<meta name="study-planner-updated-at" content="2026-12-18 00:11 Brisbane">
+<meta name="study-planner-version" content="1.15.7">
+<meta name="study-planner-updated-at" content="2026-12-18 01:43 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
     color-scheme: dark;
-    --bg: #0b1118; --ink: #e8edf2; --muted: #9aa8b5; --line: #344250;
-    --panel: #141d27; --panel-2: #1b2733;
-    --done: #12402a; --done-ink: #a5f3bc; --open: #604306; --open-ink: #ffe2a0;
-    --planned: #133b61; --planned-ink: #b6dcff; --waiting: #3a424c; --waiting-ink: #e1e7ec;
-    --break: #4b2868; --break-ink: #ead3ff; --fixed: #b8324f; --fixed-ink: #fff5f7;
-    --allocated: #133b61; --allocated-ink: #b6dcff; --forecast: #4b3d1c; --forecast-ink: #ffe4a8;
-    --today: #76b7ff; --today-bg: #26334b; --past-open: #581f26; --past-open-ink: #ffb3ba;
+    --bg: #0e0c15; --surface: #191624; --surface-2: #242031; --border: #3e3850;
+    --text: #f7f5ff; --muted: #bdb7cc; --link: #84caff; --focus: #fec84b;
+    --error: #fda29b; --error-soft: #55160c; --on-error: #000;
+    --warning: #fdb022; --warning-soft: #4e1d09; --on-warning: #000;
+    --highlight: #fec84b; --highlight-soft: #423507; --on-highlight: #000;
+    --success: #6ce9a6; --success-soft: #074d31; --on-success: #000;
+    --info: #84caff; --info-soft: #102a56; --on-info: #000;
+    --brand: #b692f6; --brand-soft: #341b59; --on-brand: #000;
+    --creative: #faa7e0; --creative-soft: #500e30; --on-creative: #000;
+    --fixed: #f97066; --fixed-soft: #55160c; --on-fixed: #000;
+    --ink: var(--text); --line: var(--border); --panel: var(--surface); --panel-2: var(--surface-2);
+    --done: var(--success-soft); --done-ink: var(--success);
+    --open: var(--warning-soft); --open-ink: var(--warning);
+    --planned: var(--surface-2); --planned-ink: var(--text);
+    --waiting: var(--surface-2); --waiting-ink: var(--muted);
+    --break: var(--surface-2); --break-ink: var(--text);
+    --fixed-ink: var(--on-fixed);
+    --allocated: var(--info-soft); --allocated-ink: var(--info);
+    --forecast: var(--highlight-soft); --forecast-ink: var(--highlight);
+    --today: var(--info); --today-bg: var(--info-soft);
+    --past-open: var(--error-soft); --past-open-ink: var(--error);
+    --shadow: 0 16px 42px rgb(0 0 0 / .28);
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f5f4fa; --surface: #fff; --surface-2: #f0eef5; --border: #dedbe9;
+    --text: #202034; --muted: #555064; --link: #175cd3; --focus: #b54708;
+    --error: #b42318; --error-soft: #fee4e2; --on-error: #fff;
+    --warning: #b54708; --warning-soft: #fef0c7; --on-warning: #fff;
+    --highlight: #854a0e; --highlight-soft: #fef7c3; --on-highlight: #fff;
+    --success: #067647; --success-soft: #d1fadf; --on-success: #fff;
+    --info: #175cd3; --info-soft: #d1e9ff; --on-info: #fff;
+    --brand: #6941c6; --brand-soft: #e9d7fe; --on-brand: #fff;
+    --creative: #c11574; --creative-soft: #fce7f6; --on-creative: #fff;
+    --fixed: #b42318; --fixed-soft: #fee4e2; --on-fixed: #fff;
+    --shadow: 0 16px 42px rgb(32 32 52 / .12);
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -70,14 +99,20 @@
   .month { background: var(--panel); border-bottom: 1px solid #617184; }
   .month:last-child { border-bottom: 0; }
   .month h2 { margin: 0; padding: 6px 10px; font-size: 14px; background: var(--panel-2); }
-  .weekdays, .days { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)) minmax(68px, .52fr) minmax(68px, .52fr); }
-  .month.full-weekend .weekdays, .month.full-weekend .days { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
+  .month-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .month-heading h2 { flex: 1 1 auto; padding: 0; border: 0; }
+  .month-history-toggle { flex: 0 0 auto; padding: 4px 9px; font-size: 11px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)) minmax(68px, .52fr) minmax(68px, .52fr); }
+  .month.full-weekend .days { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
   .weekday { padding: 7px; text-align: center; font-weight: 800; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #101923; color: #cdd7df; }
   .day { min-height: 120px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
   .day:nth-child(7n) { border-right: 0; }
   .day.outside { color: #64717e; background: #10171f; }
   .day.today { background: var(--today-bg); border-left: 5px solid var(--today); }
-  .date { font-weight: 900; margin-bottom: 5px; }
+  .date { display: flex; align-items: center; min-height: 21px; padding-right: 52px; font-weight: 900; margin-bottom: 5px; }
+  .day-weekday { position: absolute; top: 9px; left: 50%; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .02em; opacity: .68; transform: translateX(-50%); }
+  .today .date { display: inline-flex; align-items: center; gap: 5px; color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 2px 7px 2px 8px; box-shadow: 0 0 0 3px var(--brand-soft); }
+  .today .date::after { content: "Today"; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
   .month-marker { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #fff; background: #6d4ed1; border-radius: 4px; padding: 2px 5px; margin-left: 5px; vertical-align: 2px; }
   .outside .date { opacity: .55; }
   .event { border-radius: 5px; padding: 4px 5px; margin: 3px 0; font-size: 11.5px; border: 1px solid rgba(255,255,255,.12); }
@@ -92,7 +127,7 @@
   .event-title { display: block; flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
   .event-detail { display: inline; line-height: 1.2; }
   .event-kind { font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-  .public-event .event-kind.fixed-badge { padding: 2px 6px; border: 1px solid #ff9caf; border-radius: 999px; background: #a62f4a; color: #fff7f9; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+  .public-event .event-kind.fixed-badge { padding: 2px 6px; border: 0; border-radius: 999px; background: var(--fixed); color: var(--on-fixed); box-shadow: none; }
   .event-state { display: inline-flex; flex: 0 0 auto; max-width: 100%; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(0,0,0,.18); font-size: 9px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
   .event-state-icon { width: 13px; text-align: center; font-size: 12px; line-height: 1; }
   .preview-note { margin-bottom: 8px; padding: 8px 10px; border: 1px solid #52657a; border-radius: 8px; background: #172431; color: #cad5de; font-size: 12px; }
@@ -103,35 +138,35 @@
   .waiting { background: var(--waiting); color: var(--waiting-ink); }
   .break { background: var(--break); color: var(--break-ink); }
   .past-open { background: var(--past-open); color: var(--past-open-ink); font-weight: 700; }
-  .event.fixed { border-left: 6px solid #ff8498; padding-left: 8px; }
-  .event.assessed { border-left-color: #ff8498; box-shadow: 0 0 0 1px #25070f; }
-  .event.assessed.done { background: var(--done); color: var(--done-ink); border-left-color: #62d893; box-shadow: 0 0 0 1px #092317; }
+  .event.fixed { border-left: 6px solid var(--warning); padding-left: 8px; }
+  .event.assessed { border-left-color: var(--warning); box-shadow: 0 0 0 1px var(--warning-soft); }
+  .event.assessed.done { background: var(--done); color: var(--done-ink); border-left-color: var(--success); box-shadow: 0 0 0 1px var(--success-soft); }
   .event.fixed .fixed-label { display: block; font-size: 9px; line-height: 1.1; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; font-weight: 1000; color: #ffd8df; }
   .event.assessed .fixed-label { color: #ffe0e6; }
   .event.assessed.done .fixed-label { color: #b9f5cc; }
   .event.fixed .fixed-time { font-weight: 1000; font-size: 12px; }
-  .event.allocated { background: var(--allocated); color: var(--allocated-ink); border-left: 8px double #63b4ef; }
-  .event.allocated.done { background: var(--done); color: var(--done-ink); border-left-color: #62d893; box-shadow: 0 0 0 1px #092317; }
+  .event.allocated { background: var(--allocated); color: var(--allocated-ink); border-left: 8px double var(--info); }
+  .event.allocated.done { background: var(--done); color: var(--done-ink); border-left-color: var(--success); box-shadow: 0 0 0 1px var(--success-soft); }
   .event.forecast { position: relative; background: var(--forecast); color: var(--forecast-ink); border-left: 0; padding-left: 10px; }
-  .event.forecast::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; border-radius: inherit; background: repeating-linear-gradient(to bottom, #e1b958 0 7px, transparent 7px 12px); }
-  .public-event.allocated, .public-event.forecast { background: #183a55; color: #d4eaff; border-color: rgba(255,255,255,.18); }
-  .public-event.allocated { border-left: 8px double #72bdf2; }
+  .event.forecast::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; border-radius: inherit; background: repeating-linear-gradient(to bottom, var(--highlight) 0 7px, transparent 7px 12px); }
+  .public-event.allocated, .public-event.forecast { background: var(--allocated); color: var(--allocated-ink); border-color: var(--border); }
+  .public-event.allocated { border-left: 8px double var(--info); }
   .public-event.forecast { border-left: 0; padding-left: 10px; }
-  .public-event.forecast::before { background: repeating-linear-gradient(to bottom, #72bdf2 0 7px, transparent 7px 12px); }
-  .public-event.fixed.assessed:not(.done) { background: #5d2432; color: #fff2f5; border-left-color: #ff8498; box-shadow: 0 0 0 1px #6f2b3a; }
-  .public-event.done, .public-event.assessed.done, .public-event.allocated.done, .public-event.forecast.done { background: #2a3139; color: #b8c0c8; border-color: rgba(255,255,255,.12); border-left-color: #697681; box-shadow: none; }
-  .public-event.allocated.done { border-left-color: #697681; }
-  .public-event.forecast.done::before { background: repeating-linear-gradient(to bottom, #697681 0 7px, transparent 7px 12px); }
-  .public-event.past-open { background: #5d2730; color: #ffdce1; border-left-color: #ff8498; }
-  .public-event .event-state { background: rgba(0,0,0,.16); border-color: rgba(255,255,255,.22); }
+  .public-event.forecast::before { background: repeating-linear-gradient(to bottom, var(--highlight) 0 7px, transparent 7px 12px); }
+  .public-event.fixed.assessed:not(.done) { background: var(--warning-soft); color: var(--warning); border-left-color: var(--warning); box-shadow: 0 0 0 1px var(--warning-soft); }
+  .public-event.done, .public-event.assessed.done, .public-event.allocated.done, .public-event.forecast.done { background: var(--done); color: var(--done-ink); border-color: var(--success-soft); border-left-color: var(--success); box-shadow: 0 0 0 1px var(--success-soft); }
+  .public-event.allocated.done { border-left-color: var(--success); }
+  .public-event.forecast.done::before { background: repeating-linear-gradient(to bottom, var(--success) 0 7px, transparent 7px 12px); }
+  .public-event.past-open { background: var(--past-open); color: var(--past-open-ink); border-left-color: var(--error); }
+  .public-event .event-state { background: color-mix(in srgb, var(--surface) 78%, transparent); border: 0; box-shadow: none; }
   .timing-label { font-size: 9px; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; font-weight: 1000; }
-  .type.assessed { background: var(--fixed); border-color: #ff9caf; }
+  .type.assessed { background: var(--fixed); border-color: var(--warning); }
   .break-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; padding: 5px 7px; min-height: 31px; }
   .break-span.start { margin-left: 0; border-radius: 5px 0 0 5px; }
   .break-span.end { margin-right: 0; border-radius: 0 5px 5px 0; }
-  .exam-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; border-top: 2px solid #bd6d82; border-bottom: 2px solid #bd6d82; padding: 5px 7px; background: #4a3540; color: #ffe2e8; min-height: 31px; }
-  .exam-span.start { margin-left: 0; border-radius: 5px 0 0 5px; border-left: 2px solid #bd6d82; }
-  .exam-span.end { margin-right: 0; border-radius: 0 5px 5px 0; border-right: 2px solid #bd6d82; }
+  .exam-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); padding: 5px 7px; background: var(--surface-2); color: var(--muted); min-height: 31px; }
+  .exam-span.start { margin-left: 0; border-radius: 5px 0 0 5px; border-left: 2px solid var(--border); }
+  .exam-span.end { margin-right: 0; border-radius: 0 5px 5px 0; border-right: 2px solid var(--border); }
   .view { display: none; }
   .view.active { display: block; }
   .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
@@ -183,7 +218,7 @@
   .format-sample .event { margin: 0; }
   .option-a-head, .option-b-head { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
   .option-time { font-size: 13px; font-weight: 1000; }
-  .option-fixed { padding: 2px 6px; border: 1px solid #ff9caf; border-radius: 999px; background: #a62f4a; color: #fff7f9; font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; }
+  .option-fixed { padding: 2px 6px; border: 0; border-radius: 999px; background: var(--fixed); color: var(--on-fixed); font-size: 9px; font-weight: 1000; letter-spacing: .06em; text-transform: uppercase; box-shadow: none; }
   .option-description { margin-top: 5px; overflow-wrap: anywhere; line-height: 1.25; }
   .option-private-course { font-weight: 1000; }
   .option-footer, .option-b-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-top: 6px; color: #d3dde5; font-size: 10px; }
@@ -210,6 +245,120 @@
   .legend-review .review-column h4 { display: block; grid-column: 1 / -1; margin-bottom: -6px; }
   .legend-review .review-column .legend { min-width: 0; }
   .legend-review .review-differences { align-content: start; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: #0e161f; }
+  body { color: var(--text); background: var(--bg); }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  header { min-height: 84px; padding-block: 16px; background: linear-gradient(115deg, var(--brand-soft), var(--surface)); color: var(--text); border-bottom: 4px solid var(--brand); box-shadow: 0 4px 22px rgb(0 0 0 / .14); }
+  h1 { letter-spacing: -.035em; }
+  .subtitle, .freshness, .freshness-relative, .legend-note, .metric span { color: var(--muted); }
+  .freshness-label, .legend-title { color: var(--text); }
+  .freshness-delta { color: var(--brand); font-weight: 800; }
+  .mode-switch, .view-switch, .theme-switch { display: inline-grid; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); }
+  .mode-switch, .theme-switch { grid-template-columns: repeat(3, 1fr); }
+  .mode-switch button, .view-switch button, .theme-switch button { border: 0; background: transparent; color: var(--text); }
+  .mode-switch button.active, .view-switch button.active, .theme-switch button.active { background: var(--brand); color: var(--on-brand); }
+  button { border-color: var(--border); background: var(--surface-2); color: var(--text); border-radius: 9px; transition: border-color .15s, background .15s, transform .15s; }
+  button:hover:not(:disabled) { border-color: var(--brand); transform: translateY(-1px); }
+  button.active, #livePlannerAction { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+  button:focus-visible, button:hover:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .count { background: var(--error); color: var(--on-error); }
+  .update-banner { background: var(--info-soft); color: var(--info); border-color: var(--info); }
+  .metric { padding: 14px; border-color: var(--border); border-top: 4px solid var(--brand); border-radius: 12px; box-shadow: var(--shadow); }
+  .legend { padding: 10px 12px; border-color: var(--border); border-radius: 12px; box-shadow: 0 6px 18px rgb(0 0 0 / .12); }
+  .legend-section { border-color: var(--border); }
+  .swatch, .topic h3 { color: var(--text); }
+  .dot { border-color: var(--border); border-radius: 5px; }
+  .today-key { border-left-color: var(--today); background: var(--today-bg); }
+  .type-key { color: var(--on-warning); background: var(--warning); border-color: var(--warning); }
+  .calendar-frame { border-color: var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+  .month, .month h2, .weekday { border-color: var(--border); }
+  .month h2, .weekday { background: var(--surface-2); }
+  .weekday { color: var(--muted); }
+  .day { padding: 7px; border-color: var(--border); min-height: 122px; }
+  .day.outside { color: var(--muted); background: color-mix(in srgb, var(--surface-2) 60%, var(--bg)); }
+  .day.today { background: var(--today-bg); border-left: 0; box-shadow: inset 5px 0 0 var(--today); }
+  .month-marker { color: var(--on-brand); background: var(--brand); border-radius: 5px; }
+  .event { border-color: var(--border); border-radius: 7px; padding: 6px 7px; box-shadow: 0 3px 10px rgb(0 0 0 / .09); }
+  .event-kind.fixed-badge, .option-fixed, .public-event .event-kind.fixed-badge { border: 0; background: var(--fixed); color: var(--on-fixed); box-shadow: none; }
+  .event-state, .public-event .event-state { border: 0; background: color-mix(in srgb, var(--surface) 78%, transparent); box-shadow: none; }
+  .preview-note { border-color: var(--info); background: var(--info-soft); color: var(--info); }
+  .type { color: var(--text); background: var(--surface); }
+  .event.fixed { background: var(--fixed-soft); color: var(--fixed); border-left-color: var(--fixed); }
+  .event.assessed { border-left-color: var(--fixed); box-shadow: 0 0 0 1px var(--fixed); }
+  .event.done, .event.assessed.done { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+  .event.fixed, .event.fixed.done, .event.fixed.assessed.done { background: var(--fixed-soft); color: var(--fixed); border-left-color: var(--fixed); }
+  .event.assessed:not(.fixed) { box-shadow: none; }
+  .event.allocated, .event.allocated.done { background: var(--allocated); color: var(--allocated-ink); border-left-color: var(--info); }
+  .event.forecast, .event.forecast.done { background: var(--forecast); color: var(--forecast-ink); }
+  .event.past-open { background: var(--surface-2); color: var(--text); border-left-color: var(--error); }
+  .event.fixed.past-open { background: var(--fixed-soft); color: var(--fixed); border-left-color: var(--error); }
+  .public-event.done, .public-event.assessed.done, .public-event.allocated.done, .public-event.forecast.done { background: var(--surface-2); color: var(--muted); border-color: var(--border); border-left-color: var(--border); box-shadow: none; }
+  .event.done, .event.assessed.done, .event.allocated.done, .event.forecast.done { background: var(--surface-2); color: var(--muted); border-color: var(--border); border-left-color: var(--border); box-shadow: none; }
+  .event.allocated.done::before, .event.forecast.done::before { background: var(--border); }
+  .event.allocated.done { border-left: 1px solid var(--border); }
+  .event.forecast.done::before { background: var(--border); }
+  .public-event.allocated, .public-event.forecast { background: var(--allocated); color: var(--allocated-ink); border-left-color: var(--info); }
+  .event.forecast::before { background: repeating-linear-gradient(to bottom, var(--highlight) 0 7px, transparent 7px 12px); }
+  .public-event.forecast::before { background: repeating-linear-gradient(to bottom, var(--info) 0 7px, transparent 7px 12px); }
+  .event.forecast.done::before { background: repeating-linear-gradient(to bottom, var(--highlight) 0 7px, transparent 7px 12px); }
+  .public-event.forecast.done::before { background: repeating-linear-gradient(to bottom, var(--border) 0 7px, transparent 7px 12px); }
+  .public-event.fixed.assessed:not(.done) { background: var(--fixed-soft); color: var(--fixed); border-left-color: var(--fixed); box-shadow: 0 0 0 1px var(--fixed-soft); }
+  .public-event.past-open { background: var(--past-open); color: var(--past-open-ink); border-left-color: var(--error); box-shadow: 0 0 0 1px var(--error-soft); }
+  .public-event.done, .public-event.assessed.done, .public-event.allocated.done, .public-event.forecast.done { background: var(--surface-2); color: var(--muted); border-color: var(--border); border-left-color: var(--border); box-shadow: none; }
+  .event-state.state-complete { border: 0; background: var(--success-soft); color: var(--success); }
+  .event-state.state-past-open { border: 0; background: var(--error-soft); color: var(--error); }
+  .event-state.state-open { border: 0; background: var(--surface); color: var(--muted); }
+  .public-event .event-state.state-complete { border: 0; background: var(--surface); color: var(--muted); }
+  .event.fixed:not(.done), .public-event.fixed:not(.done) { background: var(--fixed-soft); color: var(--fixed); border-left-color: var(--fixed); box-shadow: 0 0 0 1px var(--fixed-soft); }
+  .event.done,
+  .event.assessed.done,
+  .event.fixed.done,
+  .event.fixed.assessed.done,
+  .event.allocated.done,
+  .event.forecast.done,
+  .public-event.done,
+  .public-event.assessed.done,
+  .public-event.fixed.done,
+  .public-event.fixed.assessed.done,
+  .public-event.allocated.done,
+  .public-event.forecast.done {
+    background: var(--surface-2);
+    color: var(--muted);
+    border-color: var(--border);
+    border-left-color: var(--border);
+    box-shadow: none;
+  }
+  .event.forecast.done::before, .public-event.forecast.done::before { background: var(--border); }
+  .event.done .option-fixed,
+  .event.done .event-kind,
+  .event.done .fixed-label,
+  .public-event.done .option-fixed,
+  .public-event.done .event-kind {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  .public-event .event-state { background: color-mix(in srgb, var(--surface) 78%, transparent); border: 0; }
+  .type.assessed { color: var(--on-warning); background: var(--warning); border-color: var(--warning); }
+  .exam-span { border-color: var(--border); background: var(--surface-2); color: var(--muted); }
+  .exam-span.start, .exam-span.end { border-color: var(--border); }
+  .topic { background: var(--surface); border-color: var(--border); border-radius: 13px; border-top-color: var(--muted); box-shadow: 0 8px 22px rgb(0 0 0 / .08); }
+  .topic.done { border-top-color: var(--success); }
+  .topic.open, .topic.past-open { border-top-color: var(--warning); }
+  .topic.waiting { border-top-color: var(--muted); }
+  .note { border: 1px solid var(--brand); border-left: 5px solid var(--brand); border-radius: 0 10px 10px 0; background: var(--brand-soft); color: var(--text); }
+  a { color: var(--link); }
+  dialog { border-color: var(--border); border-radius: 15px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+  dialog::backdrop { background: rgb(0 0 0 / .72); backdrop-filter: blur(4px); }
+  .release-head, .release-actions, .release-list { border-color: var(--border); }
+  .review-pair, .format-option, .wording-option { border-color: var(--border); background: var(--surface-2); border-radius: 11px; }
+  .format-sample, .legend-review .review-differences, .wording-example { border-color: var(--border); background: var(--surface); }
+  .review-column h4, .review-difference, .format-option-intro, .option-footer, .option-b-meta, .event-private-footer, .option-ids { color: var(--muted); }
+  .review-difference.add .symbol { color: var(--success); }
+  .option-timing, .event-private-timing { color: var(--info); }
+  .option-ids strong { color: var(--text); }
+  .wording-option .wording-id { color: var(--brand); }
   @media (max-width: 900px) {
     header { align-items: flex-start; }
     .planner-title { flex-basis: 100%; }
@@ -218,10 +367,10 @@
     .freshness { width: 100%; margin-left: 0; }
     .summary { grid-template-columns: 1fr 1fr; }
     .legend-sections { grid-template-columns: 1fr; }
-    .legend-section { border-left: 0; border-top: 1px solid #455466; padding: 7px 0 0; }
+    .legend-section { border-left: 0; border-top: 1px solid var(--border); padding: 7px 0 0; }
     .legend-section:first-child { border-top: 0; padding-top: 0; }
-    .weekdays, .days { grid-template-columns: repeat(5, minmax(110px, 1fr)) minmax(62px, .5fr) minmax(62px, .5fr); }
-    .month.full-weekend .weekdays, .month.full-weekend .days { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
+    .days { grid-template-columns: repeat(5, minmax(110px, 1fr)) minmax(62px, .5fr) minmax(62px, .5fr); }
+    .month.full-weekend .days { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
     .calendar-scroll { overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
     .month { min-width: 900px; }
     .month.full-weekend { min-width: 1050px; }
@@ -271,6 +420,11 @@
       <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
       <button id="topicsBtn" type="button">Topics: learning outcomes</button>
     </div>
+    <div id="themeSwitch" class="theme-switch" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-choice="dark" class="active" aria-pressed="true">Dark</button>
+      <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-choice="system" aria-pressed="false">System</button>
+    </div>
     <div class="secondary-controls" role="group" aria-label="Planner actions">
       <button id="visualReviewBtn" type="button">Visual review</button>
       <button id="updatesBtn" type="button">What’s new <span id="updateCount" class="count" hidden>0</span></button>
@@ -298,27 +452,26 @@
         <section class="legend-section">
           <div class="legend-title">Completion / work state</div>
           <div class="legend-grid">
-            <span class="swatch"><span class="dot" style="background:var(--past-open)"></span>Overdue · derived from an incomplete deadline</span>
-            <span class="swatch"><span class="dot" data-private-style="complete" data-public-style="quiet-complete" style="background:var(--done)"></span><span data-private-text="Complete" data-public-text="Complete · deliberately subdued">Complete</span></span>
-            <span class="swatch"><span class="dot" style="background:var(--planned)"></span>Not started</span>
+            <span class="swatch"><span class="event-state state-past-open">! Overdue</span>Derived from an incomplete deadline</span>
+            <span class="swatch"><span class="event-state state-complete" data-private-style="complete" data-public-style="neutral-complete">✓ Complete</span><span data-private-text="Evidence recorded" data-public-text="Complete">Evidence recorded</span></span>
+            <span class="swatch"><span class="event-state state-open">□ Not started</span>Named work is unfinished</span>
           </div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Timing flexibility</div>
           <div class="legend-grid">
-            <span class="swatch"><span class="dot" style="background:#283747;border-left:5px solid #ff8498"></span>Fixed · official date/time</span>
-            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="study" style="background:var(--allocated);border-left:5px double #63b4ef"></span><span data-private-text="Flexible · confirmed · allocated time" data-public-text="Flexible · confirmed study time" data-public-legacy-text="Allocated · confirmed time">Flexible · confirmed · allocated time</span></span>
-            <span class="swatch"><span class="dot" data-private-style="forecast" data-public-style="study" style="background:var(--forecast);border-left:5px dashed #e1b958"></span><span data-private-text="Flexible · forecast · unallocated" data-public-text="Flexible · forecast study time" data-public-legacy-text="Forecast · flexible study">Flexible · forecast · unallocated</span></span>
+            <span class="swatch"><span class="dot" style="background:var(--fixed-soft);border-left:5px solid var(--fixed)"></span>Fixed · official date/time</span>
+            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="allocated" style="background:var(--allocated);border-left:5px double var(--info)"></span><span data-private-text="Flexible · confirmed · allocated time" data-public-text="Flexible · confirmed · allocated time" data-public-legacy-text="Flexible · confirmed · allocated time">Flexible · confirmed · allocated time</span></span>
+            <span class="swatch"><span class="dot" data-private-style="forecast" data-public-style="allocated" style="background:var(--forecast);border-left:5px dashed var(--highlight)"></span><span data-private-text="Flexible · forecast · unallocated" data-public-text="Flexible · forecast · unallocated" data-public-legacy-text="Flexible · forecast · unallocated">Flexible · forecast · unallocated</span></span>
           </div>
-          <div class="legend-note"><span data-private-text="Only Fixed is immovable. Confirmed flexible time may be reallocated; forecast placement is unconfirmed and may move." data-public-text="Only Fixed cannot move. Confirmed flexible study may be reallocated; forecast study may move." data-public-legacy-text="Flexible forecast placement may move and is not a reservation.">Only Fixed is immovable. Confirmed flexible time may be reallocated; forecast placement is unconfirmed and may move.</span></div>
+          <div class="legend-note"><span data-private-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move." data-public-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move." data-public-legacy-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move.">Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move.</span></div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Event type and navigation</div>
           <div class="legend-grid">
-            <span class="swatch private-only-legend"><span class="type-key" style="background:var(--fixed);border-color:#ff829e">A</span>Assessment or compulsory assessed class</span>
-            <span class="swatch private-only-legend"><span class="dot" style="background:var(--planned)"></span>No A badge means learning / flexible preparation</span>
+            <span class="swatch private-only-legend"><span class="event-kind fixed-badge">Fixed</span>Official date or time cannot move</span>
             <span class="swatch"><span class="dot" style="background:var(--break)"></span>Teaching break</span>
-            <span class="swatch"><span class="dot" style="background:#4a3540;border:2px solid #bd6d82"></span>Fixed exam window · sitting TBA</span>
+            <span class="swatch"><span class="dot" style="background:var(--surface-2);border:2px solid var(--border)"></span>Exam window · exact sitting TBA</span>
             <span class="swatch"><span class="today-key"></span>Today</span>
             <span id="blankLegend" class="swatch" hidden>Blank = no commitment shown</span>
           </div>
@@ -389,13 +542,104 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.14.1","latestPrivateUpdatedAt":"2026-12-18 01:43 Brisbane","publishedAt":"2026-12-18 00:15 Brisbane","legacy":false,"context":"public","pendingVersions":8,"fingerprint":"f9f0c9fb86afe61610c340c45bc3732b1585dde1ddee7935e2b73ba1c104d4c6","latestPrivateVersion":"1.15.7"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.15.7","latestPrivateUpdatedAt":"2026-12-18 01:43 Brisbane","publishedAt":"2026-12-18 01:51 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"93cc0040d409696f1492023e5ef9f56b2279a7ab02b0d875d3054f68626e9e31","latestPrivateVersion":"1.15.7"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
+const themeKey = 'study-planner-theme';
+const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+const storedTheme = localStorage.getItem(themeKey);
+let themeChoice = ['dark', 'light', 'system'].includes(storedTheme) ? storedTheme : 'dark';
+function resolvedTheme() {
+  return themeChoice === 'system' ? (systemTheme.matches ? 'light' : 'dark') : themeChoice;
+}
+function applyTheme(choice) {
+  themeChoice = choice;
+  document.documentElement.dataset.theme = resolvedTheme();
+  localStorage.setItem(themeKey, choice);
+  document.querySelectorAll('[data-theme-choice]').forEach(button => {
+    const active = button.dataset.themeChoice === choice;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+document.querySelectorAll('[data-theme-choice]').forEach(button => {
+  button.addEventListener('click', () => applyTheme(button.dataset.themeChoice));
+});
+systemTheme.addEventListener('change', () => {
+  if (themeChoice === 'system') applyTheme('system');
+});
+applyTheme(themeChoice);
+
 const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.15.7',
+      date: '18 Dec 2026',
+      changes: [
+        'Simplify the private legend Fixed entry to a short badge and concise meaning.'
+      ]
+    },
+    {
+      version: '1.15.6',
+      date: '18 Dec 2026',
+      changes: [
+        'Center each in-cell weekday label at the top of its calendar cell.'
+      ]
+    },
+    {
+      version: '1.15.5',
+      date: '18 Dec 2026',
+      changes: [
+        'Remove public-only label borders and text overrides so Fixed and completion labels match the private style.',
+        'Move weekday names into the first visible calendar-week cells and remove the separate weekday header row.',
+        'Retain and verify the February exam-window dates in private and public rendering.'
+      ]
+    },
+    {
+      version: '1.15.4',
+      date: '18 Dec 2026',
+      changes: [
+        'Use one urgent red Fixed treatment and identical timing wording in private and public planner modes.',
+        'Keep estimate labels and the estimate legend consistent in every mode.',
+        'Render each month-boundary week once and mark the first day of the new month on the shared row.'
+      ]
+    },
+    {
+      version: '1.15.3',
+      date: '18 Dec 2026',
+      changes: [
+        'Mute completed timing surfaces after every other status rule, including completed fixed classes.',
+        'Use one Warning semantic treatment for unfinished fixed classes in private and public views.'
+      ]
+    },
+    {
+      version: '1.15.2',
+      date: '18 Dec 2026',
+      changes: [
+        'Hide fully completed historical weeks by default in every planner mode, with a per-month completed-week toggle.',
+        'Make today a labelled circular date marker and mute timing surfaces consistently once work is complete.'
+      ]
+    },
+    {
+      version: '1.15.1',
+      date: '18 Dec 2026',
+      changes: [
+        'Keep work-state labels separate from timing surfaces and replace the single-letter assessment marker with named Fixed labels.',
+        'Use neutral public completion cards and one Information tint for public confirmed and forecast study, while retaining non-colour timing cues.',
+        'Use neutral teaching-break and unresolved exam-window treatments.'
+      ]
+    },
+    {
+      version: '1.15.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Apply the shared T-Hub semantic design system across planner controls, states, calendar cards and dialogs.',
+        'Add dark, light and system-following theme choices, with dark as the default.',
+        'Use consistent completion, overdue, fixed, allocated and forecast colours in private and public views.'
+      ]
+    },
     {
       version: '1.14.1',
       date: '18 Dec 2026',
@@ -728,14 +972,6 @@ const mondayOf = date => {
   result.setDate(result.getDate() - ((result.getDay()+6)%7));
   return result;
 };
-const publicRangeStart = () => {
-  const overdue = events
-    .filter(e => e.s !== 'done' && eventTiming(e) !== 'forecast' && e.d < brisbaneToday)
-    .map(e => e.d)
-    .sort()[0];
-  const basis = overdue ? new Date(overdue+'T12:00:00+10:00') : new Date(brisbaneToday+'T12:00:00+10:00');
-  return iso(mondayOf(basis));
-};
 const publicEventTime = e => {
   if (e.time) return e.time.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, '');
   const match = /\b(\d{1,2}(?::\d{2})? (?:am|pm))\b/i.exec(e.t);
@@ -757,8 +993,8 @@ const publicEventTitle = e => {
     if (/due|deadline|Quiz|Paper Review|Project|Report/i.test(e.t) && (e.a || /due|deadline/i.test(e.t))) return 'University assignment';
     return 'University commitment';
   }
-  if (eventTiming(e) === 'forecast') return 'Flexible university study · may move';
-  if (eventTiming(e) === 'allocated') return 'University study · confirmed flexible time';
+  if (eventTiming(e) === 'forecast') return 'Flexible · forecast · unallocated';
+  if (eventTiming(e) === 'allocated') return 'Flexible · confirmed · allocated time';
   if (/Applied Class/i.test(e.t)) return 'Zoom class · class time';
   if (/\bexam\b/i.test(e.t)) return 'University exam · exam period';
   if (/releases/i.test(e.t)) return 'University assessment release';
@@ -786,9 +1022,9 @@ const publicDayEvents = dayEvents => {
   return fixed.concat(combined);
 };
 const completionState = (event, status) => {
-  if (status === 'past-open') return {icon:'!', label:'Overdue'};
-  if (event.s === 'done') return {icon:'✓', label:'Complete'};
-  return {icon:'□', label:'Not started'};
+  if (status === 'past-open') return {icon:'!', label:'Overdue', className:'state-past-open'};
+  if (event.s === 'done') return {icon:'✓', label:'Complete', className:'state-complete'};
+  return {icon:'□', label:'Not started', className:'state-open'};
 };
 const appendEventPart = (item, className, value) => {
   if (!value) return;
@@ -801,9 +1037,17 @@ const appendEventPart = (item, className, value) => {
 const eventMainText = (event, timing) => {
   const time = publicEventTime(event);
   if (isPublicRendering() && timing === 'forecast') {
-    return (event.estimate || 'estimate pending').replace(/^est\. /,'~');
+    return event.estimate || 'estimate pending';
   }
   return time || (event.estimate || '');
+};
+const fixedEventLabel = event => {
+  if (/Applied Class|class time|lecture|live class/i.test(event.t) || (!event.a && event.fixed && event.k === 'L')) return 'Fixed class';
+  if (/deadline|due/i.test(event.t)) return 'Fixed deadline';
+  if (/\bexam\b/i.test(event.t)) return 'Fixed exam';
+  if (/releases/i.test(event.t)) return 'Fixed release';
+  if (event.a) return 'Fixed assessment';
+  return 'Fixed commitment';
 };
 const eventTimingLabel = (event, timing) => {
   if (isPublicRendering()) {
@@ -812,11 +1056,13 @@ const eventTimingLabel = (event, timing) => {
       if (timing === 'allocated') return 'Allocated';
       return publicEventKind(event);
     }
-    return timing === 'fixed' ? 'Fixed' : '';
+    if (timing === 'fixed') return fixedEventLabel(event);
+    return event.a || event.k === 'A' ? 'Assessment' : '';
   }
   if (timing === 'forecast') return 'Flexible · forecast';
   if (timing === 'allocated') return 'Flexible · confirmed';
-  if (timing === 'fixed') return 'Fixed';
+  if (timing === 'fixed') return fixedEventLabel(event);
+  if (event.a || event.k === 'A') return 'Assessment';
   return publicEventKind(event);
 };
 const eventTitle = (event, timing) => {
@@ -832,22 +1078,18 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
   if (!isPublicRendering()) {
     const header=document.createElement('div'); header.className='event-private-head';
     const main=document.createElement('strong'); main.textContent=eventMainText(event,timing); header.appendChild(main);
-    if (timing==='fixed') {
-      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent='Fixed'; header.appendChild(fixed);
+    if (timing==='fixed' || event.a || event.k==='A') {
+      const fixed=document.createElement('span'); fixed.className=timing==='fixed'?'option-fixed':'event-kind'; fixed.textContent=eventTimingLabel(event,timing); header.appendChild(fixed);
     }
     const description=document.createElement('div'); description.className='event-private-description';
     const identity=document.createElement('span');
-    if (assessed) {
-      const type=document.createElement('span'); type.className='type assessed'; type.textContent='A';
-      identity.appendChild(type);
-    }
     appendEventPart(identity,'course',event.c+' ·');
     description.append(identity,document.createTextNode(eventTitle(event,timing)));
     const footer=document.createElement('div'); footer.className='event-private-footer';
     if (timing==='allocated' || timing==='forecast') {
       appendEventPart(footer,'event-private-timing',timing==='allocated'?'Flexible · confirmed':'Flexible · forecast');
     }
-    const state=document.createElement('span'); state.className='event-state';
+    const state=document.createElement('span'); state.className='event-state '+completion.className;
     const stateIcon=document.createElement('span'); stateIcon.className='event-state-icon'; stateIcon.textContent=completion.icon;
     state.append(stateIcon,document.createTextNode(completion.label)); footer.appendChild(state);
     item.append(header,description,footer);
@@ -875,13 +1117,14 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
     title.append(document.createTextNode(' · '));
     appendEventPart(title, 'event-detail', 'allocated time');
   }
-  const state = document.createElement('span'); state.className='event-state';
+  const state = document.createElement('span'); state.className='event-state '+completion.className;
   const stateIcon = document.createElement('span'); stateIcon.className='event-state-icon'; stateIcon.textContent=completion.icon;
   state.append(stateIcon, document.createTextNode(completion.label));
   content.append(title, state);
   item.appendChild(content);
 };
 let eventMap = {};
+const expandedHistoryMonths = new Set();
 function rebuildEventMap() {
   eventMap = {};
   events.forEach(e => (eventMap[e.d] ||= []).push(e));
@@ -896,17 +1139,11 @@ function renderCalendar() {
     {title:'December 2026', start:new Date(2026, 11, 1, 12), end:new Date(2026, 11, 31, 12)},
     {title:'January 2027', start:new Date(2027, 0, 1, 12), end:new Date(2027, 0, 31, 12)},
     {title:'February 2027', start:new Date(2027, 1, 1, 12), end:new Date(2027, 1, 13, 12)}
-  ].map(range => {
-    if (isPublicRendering()) {
-      const publicStart = new Date(publicRangeStart()+'T12:00:00+10:00');
-      if (publicStart > range.start) range.start = publicStart;
-    }
-    return range;
-  }).filter(range => range.start <= range.end);
-  ranges.forEach(range => {
-    const gridOrigin = isPublicRendering()
-      ? mondayOf(range.start)
-      : new Date(range.start.getFullYear(), range.start.getMonth(), 1);
+  ];
+  ranges.forEach((range, rangeIndex) => {
+    const monthStart = new Date(range.start.getFullYear(), range.start.getMonth(), 1);
+    const gridOrigin = mondayOf(monthStart);
+    if (rangeIndex>0 && iso(gridOrigin)<iso(range.start)) gridOrigin.setDate(gridOrigin.getDate()+7);
     const month = document.createElement('section');
     month.className = 'month';
     const rangeStartKey=iso(range.start), rangeEndKey=iso(range.end);
@@ -916,31 +1153,68 @@ function renderCalendar() {
       return weekday===0 || weekday===6;
     });
     if (hasWeekendEvent) month.classList.add('full-weekend');
+    const heading = document.createElement('div'); heading.className='month-heading';
     const title = document.createElement('h2');
     title.textContent = range.title;
-    month.appendChild(title);
-    const weekdays = document.createElement('div');
-    weekdays.className = 'weekdays';
-    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(x => {
-      const el = document.createElement('div'); el.className='weekday'; el.textContent=x; weekdays.appendChild(el);
-    });
-    month.appendChild(weekdays);
+    heading.appendChild(title);
+    month.appendChild(heading);
     const grid = document.createElement('div'); grid.className='days';
-    const firstDay = (gridOrigin.getDay()+6)%7;
     const gridStart = new Date(gridOrigin);
-    if (!isPublicRendering()) gridStart.setDate(1-firstDay);
     const lastVisible = new Date(range.end);
     const calendarDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     const visibleDays = Math.ceil(((calendarDay(lastVisible)-calendarDay(gridStart))/86400000+1)/7)*7;
+    const relevantWeeks = new Map();
+    for (let index=0; index<visibleDays; index+=7) {
+      const weekStart = new Date(gridStart); weekStart.setDate(gridStart.getDate()+index);
+      const weekEnd = new Date(weekStart); weekEnd.setDate(weekStart.getDate()+6);
+      const weekStartKey=iso(weekStart), weekEndKey=iso(weekEnd);
+      const hasOverdue=events.some(event =>
+        event.d>=weekStartKey && event.d<=weekEndKey &&
+        event.d<brisbaneToday && event.s!=='done' &&
+        eventTiming(event)!=='forecast'
+      );
+      relevantWeeks.set(index / 7, weekEndKey>=brisbaneToday || hasOverdue);
+    }
+    const hiddenWeekCount=[...relevantWeeks.values()].filter(relevant=>!relevant).length;
+    const expanded=expandedHistoryMonths.has(range.title);
+    const firstVisibleWeek=expanded ? 0 : [...relevantWeeks].find(([, relevant])=>relevant)?.[0] ?? 0;
+    if (hiddenWeekCount>0) {
+      const historyToggle=document.createElement('button');
+      historyToggle.type='button';
+      historyToggle.className='month-history-toggle';
+      historyToggle.textContent=expanded?'Hide completed weeks':'Show completed weeks';
+      historyToggle.setAttribute('aria-pressed',String(expanded));
+      historyToggle.addEventListener('click',()=>{
+        expanded ? expandedHistoryMonths.delete(range.title) : expandedHistoryMonths.add(range.title);
+        renderCalendar();
+      });
+      heading.appendChild(historyToggle);
+    }
     for (let i=0; i<visibleDays; i++) {
       const d = new Date(gridStart); d.setDate(gridStart.getDate()+i);
       const key = iso(d);
       const cell = document.createElement('div');
       const outsideRange = key < iso(range.start) || key > iso(range.end);
+      const trailingNextMonth = key>iso(range.end) && rangeIndex<ranges.length-1;
+      const showCellContent = !outsideRange || trailingNextMonth;
       cell.className = 'day' + (outsideRange?' outside':'') + (key===brisbaneToday?' today':'');
+      if (!expanded && !relevantWeeks.get(Math.floor(i/7))) cell.hidden=true;
       if (key === brisbaneToday) cell.setAttribute('aria-label','Today '+pretty(d));
-      const date = document.createElement('div'); date.className='date'; date.textContent=d.getDate(); cell.appendChild(date);
-      if (!outsideRange) breakSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
+      const date = document.createElement('div'); date.className='date'; date.textContent=d.getDate();
+      if (trailingNextMonth && d.getDate()===1) {
+        const marker=document.createElement('span');
+        marker.className='month-marker';
+        marker.textContent=d.toLocaleDateString('en-AU',{month:'short'});
+        date.appendChild(marker);
+      }
+      cell.appendChild(date);
+      if (Math.floor(i/7)===firstVisibleWeek) {
+        const weekday=document.createElement('span');
+        weekday.className='day-weekday';
+        weekday.textContent=d.toLocaleDateString('en-AU',{weekday:'short'});
+        cell.appendChild(weekday);
+      }
+      if (showCellContent) breakSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
         const band = document.createElement('div');
         band.className='event break break-span';
         if (key===span.from) band.classList.add('start');
@@ -950,7 +1224,7 @@ function renderCalendar() {
           : (key===span.from?span.label:'Break');
         cell.appendChild(band);
       });
-      if (!outsideRange) examSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
+      if (showCellContent) examSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
         const band = document.createElement('div');
         band.className='event exam-span';
         if (key===span.from) band.classList.add('start');
@@ -962,7 +1236,7 @@ function renderCalendar() {
       });
       const dayEvents = eventMap[key] || [];
       const visibleDayEvents = isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents;
-      if (!outsideRange) visibleDayEvents.forEach(e => {
+      if (showCellContent) visibleDayEvents.forEach(e => {
         const item = document.createElement('div');
         const timing = eventTiming(e);
         const assessed = e.a || e.k === 'A';
@@ -972,8 +1246,8 @@ function renderCalendar() {
         if (timing !== 'forecast' && key < brisbaneToday && e.s !== 'done') status = 'past-open';
         item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'')+(isPublicRendering()?' public-event':'');
         item.setAttribute('aria-label', isPublicRendering()
-          ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? 'Fixed' : timing === 'allocated' ? 'Flexible confirmed' : 'Flexible forecast', completionState(e, status).label].filter(Boolean).join(' · ')
-          : [e.c, e.t, timing === 'forecast' ? 'Flexible forecast, unallocated' : timing === 'allocated' ? 'Flexible confirmed time, allocated by T-Hub Dayframe' : timing === 'fixed' ? 'Fixed official timing' : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
+          ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? fixedEventLabel(e) : timing === 'allocated' ? 'Flexible · confirmed · allocated time' : timing === 'forecast' ? 'Flexible · forecast · unallocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
+          : [e.c, e.t, timing === 'forecast' ? 'Flexible · forecast · unallocated' : timing === 'allocated' ? 'Flexible · confirmed · allocated time' : timing === 'fixed' ? fixedEventLabel(e) : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         renderEventContent(item, e, timing, assessed, completionState(e, status));
         cell.appendChild(item);
       });
@@ -1182,19 +1456,26 @@ function reviewLegend(mode) {
   clone.querySelectorAll('[data-public-style]').forEach(el => {
     const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
     if (style==='study') {
-      el.style.background='#183a55';
-      el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed #72bdf2':'5px double #72bdf2';
+      el.style.background=el.dataset.privateStyle==='forecast'?'var(--forecast)':'var(--allocated)';
+      el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed var(--highlight)':'5px double var(--info)';
     } else if (style==='quiet-complete') {
-      el.style.background='#2a3139';
-      el.style.borderColor='#697681';
+      el.style.background='var(--done)';
+      el.style.borderColor='var(--success-soft)';
+      el.style.color='var(--success)';
+    } else if (style==='neutral-complete') {
+      el.style.background='var(--surface)';
+      el.style.borderColor='var(--border)';
+      el.style.color='var(--muted)';
     } else if (style==='complete') {
       el.style.background='var(--done)';
+      el.style.borderColor='var(--success-soft)';
+      el.style.color='var(--success)';
     } else if (style==='allocated') {
       el.style.background='var(--allocated)';
-      el.style.borderLeft='5px double #63b4ef';
+      el.style.borderLeft='5px double var(--info)';
     } else if (style==='forecast') {
       el.style.background='var(--forecast)';
-      el.style.borderLeft='5px dashed #e1b958';
+      el.style.borderLeft='5px dashed var(--highlight)';
     }
   });
   clone.querySelectorAll('[data-private-text]').forEach(el => {
@@ -1211,12 +1492,6 @@ function reviewLegend(mode) {
       el.style.display=isPublic?'':'none';
     }
   });
-  clone.querySelectorAll('.legend-note').forEach(el => {
-    if (el.textContent.includes('est. 45m')) {
-      el.hidden=isPublic;
-      el.style.display=isPublic?'none':'';
-    }
-  });
   return clone;
 }
 function privateOptionSample(option, event, status) {
@@ -1226,7 +1501,7 @@ function privateOptionSample(option, event, status) {
   card.className='event '+status+(timing?' '+timing:'')+((event.a || event.k==='A')?' assessed':'');
   const time=publicEventTime(event) || event.estimate || '';
   const completion=completionState(event,status);
-  const state=document.createElement('span'); state.className='event-state';
+  const state=document.createElement('span'); state.className='event-state '+completion.className;
   state.append(document.createTextNode(completion.icon+' '+completion.label));
   const flexibleLabel=timing==='allocated'
     ? 'Flexible · confirmed'
@@ -1238,15 +1513,12 @@ function privateOptionSample(option, event, status) {
     const timeLabel=document.createElement('span'); timeLabel.className='option-time'; timeLabel.textContent=time;
     head.appendChild(timeLabel);
     if (timing==='fixed') {
-      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent='Fixed'; head.appendChild(fixed);
+      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent=fixedEventLabel(event); head.appendChild(fixed);
     }
     const description=document.createElement('div'); description.className='option-description';
     const course=document.createElement('span'); course.className='option-private-course';
     course.textContent=event.c+' · ';
     description.append(course);
-    if (event.a || event.k==='A') {
-      const type=document.createElement('span'); type.className='type assessed'; type.textContent='A'; description.append(type);
-    }
     description.append(document.createTextNode(event.t.replace(new RegExp('^'+time.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*·\\s*','i'),'') ));
     const footer=document.createElement('div'); footer.className='option-footer';
     if (flexibleLabel) {
@@ -1260,13 +1532,10 @@ function privateOptionSample(option, event, status) {
   } else {
     const head=document.createElement('div'); head.className='option-b-head';
     const identity=document.createElement('span'); identity.className='option-b-identity';
-    if (event.a || event.k==='A') {
-      const type=document.createElement('span'); type.className='type assessed'; type.textContent='A'; identity.appendChild(type);
-    }
     identity.append(document.createTextNode(event.c+':'));
     head.appendChild(identity);
     if (timing==='fixed') {
-      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent='Fixed'; head.appendChild(fixed);
+      const fixed=document.createElement('span'); fixed.className='option-fixed'; fixed.textContent=fixedEventLabel(event); head.appendChild(fixed);
     }
     const description=document.createElement('div'); description.className='option-description';
     description.textContent=event.t.replace(new RegExp('^'+time.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*·\\s*','i'),'');
@@ -1290,25 +1559,25 @@ function privateFormatOptions() {
     {
       option:'a',
       title:'Option A · compact public-inspired private card',
-      intro:'Time leads. Course and A marker move into the description. Fixed is the only strong timing badge; flexible detail moves to a quiet footer.',
+      intro:'Time leads and the course moves into the description. A named Fixed badge is the only strong timing label; flexible detail moves to a quiet footer.',
       ids:[
-        ['A.1','Header: exact time leads, with the public-style red Fixed badge when applicable.'],
-        ['A.2','Description: course and A marker precede the full private task title.'],
+        ['A.1','Header: exact time leads, with the named red Fixed badge when applicable.'],
+        ['A.2','Description: course and timing-authority label precede the full private task title.'],
         ['A.3','Footer: Flexible · confirmed or Flexible · forecast appears in muted text.'],
         ['A.4','State: Complete / Not started remains visible at the lower right.'],
-        ['A.5','Information kept: exact title, estimate, course, assessment marker and timing authority.']
+        ['A.5','Information kept: exact title, estimate, course and timing authority.']
       ]
     },
     {
       option:'b',
       title:'Option B · hybrid private card',
-      intro:'Course and A marker keep their familiar position. The new red Fixed badge is adopted, while time and flexible state stay below the full task description.',
+      intro:'Course and task keep their familiar position. The named red Fixed badge is adopted, while time and flexible state stay below the full task description.',
       ids:[
-        ['B.1','Header: course and A marker retain the current leading position.'],
-        ['B.2','Header badge: only fixed events receive the new red Fixed badge.'],
+        ['B.1','Header: course retains the current leading position.'],
+        ['B.2','Header badge: only fixed events receive the red Fixed badge.'],
         ['B.3','Description: full private task title remains on its own line.'],
         ['B.4','Meta row: exact time, flexible state and completion sit together below.'],
-        ['B.5','Information kept: exact title, estimate, course, assessment marker and timing authority.']
+        ['B.5','Information kept: exact title, estimate, course and timing authority.']
       ]
     }
   ];
@@ -1343,12 +1612,12 @@ function renderVisualReview() {
     const title=document.createElement('h4'); title.textContent=mode;
     column.append(title, reviewLegend(mode));
     appendReviewDifferences(column, mode==='private'
-      ? [{type:'add',text:'Assessment markers.'},{type:'add',text:'Estimate guidance.'}]
+      ? [{type:'add',text:'Named Fixed labels.'},{type:'add',text:'Estimate guidance.'}]
       : [
           {type:'add',text:'Blank-day meaning.'},
-          {type:'add',text:'Only Fixed receives a badge.'},
+          {type:'add',text:'Only Fixed receives a strong badge.'},
           {type:'add',text:'Flexible status appears in the description.'},
-          {type:'add',text:'Solid/dotted rails retained for detail.'}
+          {type:'add',text:'Solid, double and dashed rails retained for detail.'}
         ]);
     legendPair.appendChild(column);
   });
@@ -1357,21 +1626,21 @@ function renderVisualReview() {
   const scenarios=[
     {
       title:'Fixed commitment · complete',
-      privateNotes:[{type:'add',text:'Course + A marker.'},{type:'add',text:'Detailed title.'},{type:'add',text:'Green Complete tint.'}],
-      publicNotes:[{type:'add',text:'Broad Zoom label.'},{type:'add',text:'Gray Complete tint.'},{type:'remove',text:'Course + A + task detail.'}],
+      privateNotes:[{type:'add',text:'Course + detailed title.'},{type:'add',text:'Timing tint with a Success Complete label.'}],
+      publicNotes:[{type:'add',text:'Broad Zoom label.'},{type:'add',text:'Neutral Complete card.'},{type:'remove',text:'Course + task detail.'}],
       event:events.find(e=>e.d==='2026-12-04' && e.c==='STAT'),
       status:'done'
     },
     {
       title:'Fixed commitment · not started',
-      privateNotes:[{type:'add',text:'Course + A marker.'},{type:'add',text:'Detailed deadline.'}],
-      publicNotes:[{type:'add',text:'Exact time + red Fixed.'},{type:'remove',text:'Course + A + task detail.'}],
+      privateNotes:[{type:'add',text:'Course + detailed deadline.'},{type:'add',text:'Named Fixed deadline label.'}],
+      publicNotes:[{type:'add',text:'Exact time + named red Fixed label.'},{type:'remove',text:'Course + task detail.'}],
       event:events.find(e=>e.d==='2027-01-25' && e.c==='STAT'),
       status:'planned'
     },
     {
       title:'Deadline · overdue',
-      privateNotes:[{type:'add',text:'Detailed assignment.'},{type:'add',text:'A marker.'}],
+      privateNotes:[{type:'add',text:'Detailed assignment.'},{type:'add',text:'Named Fixed label + Overdue badge.'}],
       publicNotes:[{type:'add',text:'Overdue + red emphasis.'},{type:'remove',text:'Detailed title.'}],
       event:{d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Example assignment deadline', s:'planned', a:true},
       status:'past-open'
@@ -1386,14 +1655,14 @@ function renderVisualReview() {
     {
       title:'Flexible study · forecast',
       privateNotes:[{type:'add',text:'Named tasks.'},{type:'add',text:'Yellow forecast rail.'}],
-      publicNotes:[{type:'add',text:'One daily total · may move.'},{type:'add',text:'No extra top-right label.'},{type:'remove',text:'Task names.'}],
+      publicNotes:[{type:'add',text:'One daily total · may move.'},{type:'add',text:'Information tint shared with confirmed study.'},{type:'add',text:'No extra top-right label.'},{type:'remove',text:'Task names.'}],
       event:events.find(e=>e.d==='2026-12-22' && e.timing==='forecast'),
       status:'planned'
     },
     {
       title:'Fixed assessment · not started',
-      privateNotes:[{type:'add',text:'Course + A marker.'},{type:'add',text:'Detailed class title.'}],
-      publicNotes:[{type:'add',text:'Exact time + broad label.'},{type:'add',text:'Red assessed tint.'},{type:'remove',text:'Course + A + task detail.'}],
+      privateNotes:[{type:'add',text:'Course + detailed class title.'},{type:'add',text:'Named Fixed class label.'}],
+      publicNotes:[{type:'add',text:'Exact time + broad label.'},{type:'add',text:'Named red Fixed class label.'},{type:'remove',text:'Course + task detail.'}],
       event:events.find(e=>e.d==='2026-12-18' && e.k==='A' && e.fixed),
       status:'planned'
     }
@@ -1443,7 +1712,7 @@ function applyPlannerMode(mode) {
       : 'Compare published v'+publicState.version+' with preview v'+plannerMeta.version);
   document.querySelectorAll('.private-only-legend').forEach(el => el.hidden=isPublic);
   document.getElementById('blankLegend').hidden=!isPublic;
-  document.getElementById('estimateLegend').hidden=isPublic;
+  document.getElementById('estimateLegend').hidden=false;
   document.querySelectorAll('#plannerLegend [data-private-text]').forEach(el => {
     el.textContent=!isPublic
       ? el.dataset.privateText
@@ -1452,20 +1721,26 @@ function applyPlannerMode(mode) {
   document.querySelectorAll('#plannerLegend [data-public-style]').forEach(el => {
     const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
     if (style==='study') {
-      el.style.background='#183a55';
-      el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed #72bdf2':'5px double #72bdf2';
+      el.style.background=el.dataset.privateStyle==='forecast'?'var(--forecast)':'var(--allocated)';
+      el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed var(--highlight)':'5px double var(--info)';
     } else if (style==='quiet-complete') {
-      el.style.background='#2a3139';
-      el.style.borderColor='#697681';
+      el.style.background='var(--done)';
+      el.style.borderColor='var(--success-soft)';
+      el.style.color='var(--success)';
+    } else if (style==='neutral-complete') {
+      el.style.background='var(--surface)';
+      el.style.borderColor='var(--border)';
+      el.style.color='var(--muted)';
     } else if (style==='complete') {
       el.style.background='var(--done)';
-      el.style.borderColor='#718090';
+      el.style.borderColor='var(--success-soft)';
+      el.style.color='var(--success)';
     } else if (style==='allocated') {
       el.style.background='var(--allocated)';
-      el.style.borderLeft='5px double #63b4ef';
+      el.style.borderLeft='5px double var(--info)';
     } else if (style==='forecast') {
       el.style.background='var(--forecast)';
-      el.style.borderLeft='5px dashed #e1b958';
+      el.style.borderLeft='5px dashed var(--highlight)';
     }
   });
   document.getElementById('plannerDetailNote').hidden=isPublic;
