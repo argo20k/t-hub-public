@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.15.7">
-<meta name="study-planner-updated-at" content="2026-12-18 01:43 Brisbane">
+<meta name="study-planner-version" content="1.15.8">
+<meta name="study-planner-updated-at" content="2026-12-18 01:56 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -542,7 +542,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.15.7","latestPrivateUpdatedAt":"2026-12-18 01:56 Brisbane","publishedAt":"2026-12-18 01:51 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"93cc0040d409696f1492023e5ef9f56b2279a7ab02b0d875d3054f68626e9e31","latestPrivateVersion":"1.15.8"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.15.8","latestPrivateUpdatedAt":"2026-12-18 01:56 Brisbane","publishedAt":"2026-12-18 01:58 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"239d0b5f928ab0cbac9684c95729e93525a4ec4e2ec341b51a617161c206f86d","latestPrivateVersion":"1.15.8"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -574,6 +574,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.15.8',
+      date: '18 Dec 2026',
+      changes: [
+        'Use 24-hour time throughout planner cards, deadlines and release times.'
+      ]
+    },
     {
       version: '1.15.7',
       date: '18 Dec 2026',
@@ -779,7 +786,7 @@ const plannerMeta = {
       version: '1.4.2',
       date: '17 Dec 2026',
       changes: [
-        'Reschedule the missed 16 December Normal distributions block to Friday 18 December at 7:45-9:00 am.',
+        'Reschedule the missed 16 December Normal distributions block to Friday 18 December at 07:45-09:00.',
         'Add the remaining timed Week 3 work as visible Forecast cards and correct completed Allocated cards to the Complete tint.'
       ]
     },
@@ -857,18 +864,18 @@ const privatePlannerData = {
   events: [
   // STAT1201 weeks 1-3 and assessments
   {d:'2026-12-01', c:'STAT', k:'L', t:'Lecture · course introduction / Module 1', s:'done'},
-  {d:'2026-12-04', c:'STAT', k:'A', fixed:true, time:'Fri 6:00-7:30 pm', t:'Applied Class 1 + collaborative Quiz 1', s:'done'},
-  {d:'2026-12-07', c:'STAT', k:'A', t:'2:00 pm · Quiz 1 individual deadline', s:'done', a:true},
-  {d:'2026-12-08', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 2', s:'done'},
-  {d:'2026-12-11', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 3 + collaborative Quiz 3', s:'done'},
-  {d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Paper Review + Quizzes 2/3 individual deadlines', s:'done', a:true},
-  {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
+  {d:'2026-12-04', c:'STAT', k:'A', fixed:true, time:'Fri 18:00-19:30', t:'Applied Class 1 + collaborative Quiz 1', s:'done'},
+  {d:'2026-12-07', c:'STAT', k:'A', t:'14:00 · Quiz 1 individual deadline', s:'done', a:true},
+  {d:'2026-12-08', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 2', s:'done'},
+  {d:'2026-12-11', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 3 + collaborative Quiz 3', s:'done'},
+  {d:'2026-12-14', c:'STAT', k:'A', t:'14:00 · Paper Review + Quizzes 2/3 individual deadlines', s:'done', a:true},
+  {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
   {d:'2026-12-15', c:'STAT', k:'A', t:'Quiz 4 individual complete', s:'done'},
   {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'done', timing:'allocated', time:'09:10-11:55', approvedAt:'17 Dec'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Normal distributions', s:'planned', timing:'allocated', time:'07:45-09:00', estimate:'1h15m', approvedAt:'17 Dec'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'t decisions and power', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Applied Class 5 exercise pre-flight', s:'planned', timing:'forecast', time:'10:15-10:35', estimate:'est. 20m'},
-  {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 5 + collaborative Quiz 5', s:'planned'},
+  {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 5 + collaborative Quiz 5', s:'planned'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff, retention and source capture', s:'planned', timing:'forecast', time:'15:00-15:10', estimate:'est. 10m'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1-Q5 first pass', s:'planned', timing:'forecast', time:'09:00-10:30', estimate:'est. 90m'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Named-gap retries', s:'planned', timing:'forecast', time:'10:45-11:45', estimate:'est. 60m'},
@@ -877,17 +884,17 @@ const privatePlannerData = {
   {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check', s:'planned', timing:'forecast', time:'10:15-11:45', estimate:'est. 90m'},
   {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'Final Blackboard verification', s:'planned', timing:'forecast', time:'10:00-10:30', estimate:'est. 30m'},
-  {d:'2026-12-21', c:'STAT', k:'A', t:'2:00 pm · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'planned', a:true},
-  {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
-  {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
-  {d:'2027-01-11', c:'STAT', k:'A', t:'2:00 pm · Quizzes 6/7 individual deadlines', s:'planned', a:true},
-  {d:'2027-01-12', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 8 + collaborative Quiz 8', s:'planned'},
-  {d:'2027-01-15', c:'STAT', k:'A', fixed:true, time:'Fri 1:30-3:00 pm', t:'Applied Class 9 + collaborative Quiz 9', s:'planned'},
-  {d:'2027-01-18', c:'STAT', k:'A', t:'2:00 pm · Quizzes 8/9 individual deadlines', s:'planned', a:true},
-  {d:'2027-01-19', c:'STAT', k:'A', fixed:true, time:'Tue 6:00-7:30 pm', t:'Applied Class 10 + collaborative Quiz 10', s:'planned'},
+  {d:'2026-12-21', c:'STAT', k:'A', t:'14:00 · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'planned', a:true},
+  {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
+  {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
+  {d:'2027-01-11', c:'STAT', k:'A', t:'14:00 · Quizzes 6/7 individual deadlines', s:'planned', a:true},
+  {d:'2027-01-12', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 8 + collaborative Quiz 8', s:'planned'},
+  {d:'2027-01-15', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 9 + collaborative Quiz 9', s:'planned'},
+  {d:'2027-01-18', c:'STAT', k:'A', t:'14:00 · Quizzes 8/9 individual deadlines', s:'planned', a:true},
+  {d:'2027-01-19', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 10 + collaborative Quiz 10', s:'planned'},
   {d:'2027-01-22', c:'STAT', k:'A', timing:'forecast', estimate:'est. 90m', t:'Applied class pattern · allocation to verify', s:'planned'},
-  {d:'2027-01-25', c:'STAT', k:'A', t:'2:00 pm · Quiz 10 individual deadline', s:'planned', a:true},
-  {d:'2027-01-27', c:'STAT', k:'A', t:'2:00 pm · Research Project due', s:'planned', a:true},
+  {d:'2027-01-25', c:'STAT', k:'A', t:'14:00 · Quiz 10 individual deadline', s:'planned', a:true},
+  {d:'2027-01-27', c:'STAT', k:'A', t:'14:00 · Research Project due', s:'planned', a:true},
 
   // ECON1020 teaching and graded work
   {d:'2026-12-01', c:'ECON', k:'L', t:'Lecture · GDP / introduction', s:'done'},
@@ -904,13 +911,13 @@ const privatePlannerData = {
   {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'planned', timing:'forecast', estimate:'est. 45m'},
   {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet first pass', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
   {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
-  {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 9 am', s:'planned', a:true},
-  {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 4 pm', s:'planned', a:true},
+  {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 09:00', s:'planned', a:true},
+  {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 16:00', s:'planned', a:true},
   {d:'2027-01-12', c:'ECON', k:'L', t:'Monetary Policy + Money/Banking self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
   {d:'2027-01-14', c:'ECON', k:'L', t:'Open Macroeconomy + Monetary Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
   {d:'2027-01-19', c:'ECON', k:'L', t:'International Finance + Open Economy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
   {d:'2027-01-21', c:'ECON', k:'L', t:'Course review + International Finance self-paced learning', s:'planned', timing:'forecast', estimate:'est. 90m'},
-  {d:'2027-01-29', c:'ECON', k:'A', t:'Impact Report due 4 pm', s:'planned', a:true},
+  {d:'2027-01-29', c:'ECON', k:'A', t:'Impact Report due 16:00', s:'planned', a:true},
   ],
   breakSpans: [
   {from:'2026-12-24', to:'2027-01-10', label:'ECON teaching break · 24 Dec-10 Jan (STAT classes still run as shown)'}
@@ -929,7 +936,7 @@ const topics = [
   {course:'STAT1201', name:'Continuous data, visualisation and R', status:'done', period:'Week 2', detail:'Quiz 2 individual and collaborative work complete. Retained class and source routes are available.'},
   {course:'STAT1201', name:'Probability, conditional probability and expectation', status:'done', period:'Week 2', detail:'Quiz 3 individual and collaborative work complete and verified.'},
   {course:'STAT1201', name:'Binomial distributions and sample proportions', status:'done', period:'Week 3', detail:'Applied Class 4 and Quiz 4 complete; exact outcomes were verified.'},
-  {course:'STAT1201', name:'Normal distributions', status:'open', period:'Week 3', detail:'The missed Wednesday block is rescheduled and allocated for Friday 18 December, 7:45-9:00 am; learning evidence is still open.'},
+  {course:'STAT1201', name:'Normal distributions', status:'open', period:'Week 3', detail:'The missed Wednesday block is rescheduled and allocated for Friday 18 December, 07:45-09:00; learning evidence is still open.'},
   {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'done', period:'Week 3', detail:'Sampling distribution, confidence intervals and sample-size learning completed on 17 December; t decisions and power remain in the separate next topic.'},
   {course:'STAT1201', name:'t decisions and power', status:'open', period:'Week 3', detail:'Required for Applied Class 5 and Quiz 5; not yet completed.'},
   {course:'STAT1201', name:'Quiz 5 individual Q1-Q5', status:'open', period:'Due 21 Dec', detail:'Exact prompts and R/data routes indexed; work remains incomplete.'},
@@ -974,7 +981,7 @@ const mondayOf = date => {
 };
 const publicEventTime = e => {
   if (e.time) return e.time.replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, '');
-  const match = /\b(\d{1,2}(?::\d{2})? (?:am|pm))\b/i.exec(e.t);
+  const match = /\b((?:[01]\d|2[0-3]):[0-5]\d)\b/.exec(e.t);
   return match ? match[1] : '';
 };
 const publicEventKind = e => {
@@ -1642,7 +1649,7 @@ function renderVisualReview() {
       title:'Deadline · overdue',
       privateNotes:[{type:'add',text:'Detailed assignment.'},{type:'add',text:'Named Fixed label + Overdue badge.'}],
       publicNotes:[{type:'add',text:'Overdue + red emphasis.'},{type:'remove',text:'Detailed title.'}],
-      event:{d:'2026-12-14', c:'STAT', k:'A', t:'2:00 pm · Example assignment deadline', s:'planned', a:true},
+      event:{d:'2026-12-14', c:'STAT', k:'A', t:'14:00 · Example assignment deadline', s:'planned', a:true},
       status:'past-open'
     },
     {
