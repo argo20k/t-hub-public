@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.20.1">
-<meta name="study-planner-updated-at" content="2026-12-18 15:04 Brisbane">
+<meta name="study-planner-version" content="1.20.2">
+<meta name="study-planner-updated-at" content="2026-12-18 19:39 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -562,7 +562,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.20.1","latestPrivateUpdatedAt":"2026-12-18 19:39 Brisbane","publishedAt":"2026-12-18 15:07 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"e7ed6b623e336cd1a127225a68ed2b6da16c390f0a5bab8a733a179037787511","latestPrivateVersion":"1.20.2"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.20.2","latestPrivateUpdatedAt":"2026-12-18 19:39 Brisbane","publishedAt":"2026-12-18 19:41 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"d8f72e888dfb01387f34ba11c04a7b488bfc871ee2c3869ca852ab5450446ab3","latestPrivateVersion":"1.20.2"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -594,6 +594,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.20.2',
+      date: '18 Dec 2026',
+      changes: [
+        'Mark the post-class mixed retention review complete.'
+      ]
+    },
     {
       version: '1.20.1',
       date: '18 Dec 2026',
@@ -936,7 +943,8 @@ const scheduleChanges = [
   {revision:2, date:'18 Dec 2026', plannerVersion:'1.17.1', changes:['Moved the Friday STAT preparation chain to the confirmed 10:00-13:30 allocation.']},
   {revision:3, date:'18 Dec 2026', plannerVersion:'1.18.0', changes:['Adjusted the displayed holiday period and restored continuous period bands.']},
   {revision:4, date:'18 Dec 2026', plannerVersion:'1.20.0', changes:['Completed the Friday Normal/inference preparation, moved into class setup, and added a confirmed two-hour personal commitment after class.']},
-  {revision:5, date:'18 Dec 2026', plannerVersion:'1.20.1', changes:['Marked Applied Class 5 and collaborative Quiz 5 complete, relabelled the social commitment, and added a post-social retention review.']}
+  {revision:5, date:'18 Dec 2026', plannerVersion:'1.20.1', changes:['Marked Applied Class 5 and collaborative Quiz 5 complete, relabelled the social commitment, and added a post-social retention review.']},
+  {revision:6, date:'18 Dec 2026', plannerVersion:'1.20.2', changes:['Completed the post-class mixed retention review.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -963,7 +971,7 @@ const privatePlannerData = {
   {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 5 + collaborative Quiz 5', s:'done'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff and source capture', s:'done', timing:'allocated', time:'15:00-15:10', estimate:'10m', approvedAt:'18 Dec 09:45'},
   {d:'2026-12-18', c:'PERSONAL', k:'L', t:'Catching up with friends', publicTitle:'Catching up with friends', s:'planned', timing:'allocated', time:'15:10-17:10', estimate:'2h', approvedAt:'18 Dec 13:20'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Post-social mixed retention review', s:'planned', timing:'allocated', time:'17:10-17:20', estimate:'10m', approvedAt:'18 Dec 15:04'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Post-social mixed retention review', s:'done', timing:'allocated', time:'19:00-19:10', estimate:'10m', approvedAt:'18 Dec 15:04'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1-Q5 first pass', s:'planned', timing:'forecast', time:'09:00-10:30', estimate:'est. 90m'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Named-gap retries', s:'planned', timing:'forecast', time:'10:45-11:45', estimate:'est. 60m'},
   {d:'2026-12-19', c:'STAT', k:'L', t:'Recovery decision', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
