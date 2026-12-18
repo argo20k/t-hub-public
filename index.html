@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.19.0">
-<meta name="study-planner-updated-at" content="2026-12-18 11:17 Brisbane">
+<meta name="study-planner-version" content="1.20.0">
+<meta name="study-planner-updated-at" content="2026-12-18 13:20 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -562,7 +562,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.19.0","latestPrivateUpdatedAt":"2026-12-18 13:20 Brisbane","publishedAt":"2026-12-18 11:22 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"701618f36c1963d538eeaad936d24633d93a25e7e65ab6d4c3ef8c37bdac4858","latestPrivateVersion":"1.20.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.20.0","latestPrivateUpdatedAt":"2026-12-18 13:20 Brisbane","publishedAt":"2026-12-18 13:23 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"8fd4ddbcd736fefe19e4c2ead5c5d2c698deb8fb7a55ceef601c49f4f81f1c8b","latestPrivateVersion":"1.20.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -594,6 +594,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.20.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Complete the Friday Normal and inference preparation, update Applied Class 5 setup, and show a confirmed two-hour personal commitment after class.'
+      ]
+    },
     {
       version: '1.19.0',
       date: '18 Dec 2026',
@@ -919,7 +926,8 @@ const plannerMeta = {
 const scheduleChanges = [
   {revision:1, date:'18 Dec 2026', plannerVersion:'1.16.0', changes:['Added informational reminders in the private view.']},
   {revision:2, date:'18 Dec 2026', plannerVersion:'1.17.1', changes:['Moved the Friday STAT preparation chain to the confirmed 10:00-13:30 allocation.']},
-  {revision:3, date:'18 Dec 2026', plannerVersion:'1.18.0', changes:['Adjusted the displayed holiday period and restored continuous period bands.']}
+  {revision:3, date:'18 Dec 2026', plannerVersion:'1.18.0', changes:['Adjusted the displayed holiday period and restored continuous period bands.']},
+  {revision:4, date:'18 Dec 2026', plannerVersion:'1.20.0', changes:['Completed the Friday Normal/inference preparation, moved into class setup, and added a confirmed two-hour personal commitment after class.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -939,12 +947,13 @@ const privatePlannerData = {
   {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
   {d:'2026-12-15', c:'STAT', k:'A', t:'Quiz 4 individual complete', s:'done'},
   {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'done', timing:'allocated', time:'09:10-11:55', approvedAt:'17 Dec'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Normal distributions', s:'planned', timing:'allocated', time:'10:00-11:15', estimate:'1h15m', approvedAt:'18 Dec 09:45'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'t decisions and power', s:'planned', timing:'allocated', time:'11:25-12:25', estimate:'60m', approvedAt:'18 Dec 09:45'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Applied Class 5 exercise pre-flight', s:'planned', timing:'allocated', time:'12:45-13:05', estimate:'20m', approvedAt:'18 Dec 09:45'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Zoom, RStudio and class setup', s:'planned', timing:'allocated', time:'13:05-13:30', estimate:'25m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Normal distributions', s:'done', timing:'allocated', time:'10:00-11:15', estimate:'1h15m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'t decisions and power', s:'done', timing:'allocated', time:'11:25-12:25', estimate:'60m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Applied Class 5 exercise pre-flight', s:'done', timing:'allocated', time:'12:45-13:05', estimate:'20m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Zoom, RStudio and class setup', s:'progress', timing:'allocated', time:'13:05-13:30', estimate:'25m', approvedAt:'18 Dec 09:45'},
   {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 5 + collaborative Quiz 5', s:'planned'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff, retention and source capture', s:'planned', timing:'allocated', time:'15:00-15:10', estimate:'10m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'PERSONAL', k:'L', t:'Time with a friend', publicTitle:'Time with a friend', s:'planned', timing:'allocated', time:'15:10-17:10', estimate:'2h', approvedAt:'18 Dec 13:20'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1-Q5 first pass', s:'planned', timing:'forecast', time:'09:00-10:30', estimate:'est. 90m'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Named-gap retries', s:'planned', timing:'forecast', time:'10:45-11:45', estimate:'est. 60m'},
   {d:'2026-12-19', c:'STAT', k:'L', t:'Recovery decision', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
@@ -1004,9 +1013,9 @@ const topics = [
   {course:'STAT1201', name:'Continuous data, visualisation and R', status:'done', period:'Week 2', detail:'Quiz 2 individual and collaborative work complete. Retained class and source routes are available.'},
   {course:'STAT1201', name:'Probability, conditional probability and expectation', status:'done', period:'Week 2', detail:'Quiz 3 individual and collaborative work complete and verified.'},
   {course:'STAT1201', name:'Binomial distributions and sample proportions', status:'done', period:'Week 3', detail:'Applied Class 4 and Quiz 4 complete; exact outcomes were verified.'},
-  {course:'STAT1201', name:'Normal distributions', status:'open', period:'Week 3', detail:'The missed Wednesday block is rescheduled and allocated for Friday 18 December, 07:45-09:00; learning evidence is still open.'},
+  {course:'STAT1201', name:'Normal distributions', status:'done', period:'Week 3', detail:'Interactive Friday learning completed through z-scores, pnorm right/left/between probabilities, and qnorm percentiles; the Applied Class 5 transfer route remains live.'},
   {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'done', period:'Week 3', detail:'Sampling distribution, confidence intervals and sample-size learning completed on 17 December; t decisions and power remain in the separate next topic.'},
-  {course:'STAT1201', name:'t decisions and power', status:'open', period:'Week 3', detail:'Required for Applied Class 5 and Quiz 5; not yet completed.'},
+  {course:'STAT1201', name:'t decisions and power', status:'done', period:'Week 3', detail:'Interactive learning covered P-value decisions, Type I/II errors, power factors, t-statistic direction and one-sided alternatives; class consolidation remains pending.'},
   {course:'STAT1201', name:'Quiz 5 individual Q1-Q5', status:'open', period:'Due 21 Dec', detail:'Exact prompts and R/data routes indexed; work remains incomplete.'},
   {course:'STAT1201', name:'Later weekly material and Research Project', status:'waiting', period:'January', detail:'Future Blackboard topics/resources and project instructions need acquisition as released.'},
   {course:'ECON1020', name:'GDP and course foundations', status:'done', period:'Week 1', detail:'Lecture 1 note, slides and transcript complete; Topic 1 tutorial indexed.'},
@@ -1094,6 +1103,7 @@ const publicEventKind = e => {
   return e.a || /deadline|due/i.test(e.t) ? 'Deadline' : 'Duration';
 };
 const publicEventTitle = e => {
+  if (e.publicTitle) return e.publicTitle;
   if (!usesFixedOnlyBadge()) {
     if (eventTiming(e) === 'forecast') return 'Flexible university study';
     if (eventTiming(e) === 'allocated') return 'University study';
