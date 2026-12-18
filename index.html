@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.20.2">
-<meta name="study-planner-updated-at" content="2026-12-18 19:39 Brisbane">
+<meta name="study-planner-version" content="1.21.0">
+<meta name="study-planner-updated-at" content="2026-12-19 09:27 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -127,7 +127,7 @@
   .period-band.exam { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
   .date { display: flex; align-items: center; min-height: 21px; padding-right: 52px; font-weight: 900; margin-bottom: 5px; }
   .day-weekday { position: absolute; top: 9px; left: 50%; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .02em; opacity: .68; transform: translateX(-50%); }
-  .today .date { display: inline-flex; align-items: center; gap: 5px; color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 2px 7px 2px 8px; box-shadow: 0 0 0 3px var(--brand-soft); }
+  .today .date { display: inline-flex; align-items: center; gap: 5px; color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 2px 7px 2px 8px; }
   .today .date::after { content: "Today"; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
   .month-marker { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #fff; background: #6d4ed1; border-radius: 4px; padding: 2px 5px; margin-left: 5px; vertical-align: 2px; }
   .outside .date { opacity: .55; }
@@ -482,10 +482,10 @@
           <div class="legend-title">Timing flexibility</div>
           <div class="legend-grid">
             <span class="swatch"><span class="dot" style="background:var(--fixed-soft);border-left:5px solid var(--fixed)"></span><span class="option-fixed">Fixed</span>Official date/time cannot move</span>
-            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="allocated" style="background:var(--allocated);border-left:5px double var(--info)"></span><span data-private-text="Flexible · confirmed · allocated time" data-public-text="Flexible · confirmed · allocated time" data-public-legacy-text="Flexible · confirmed · allocated time">Flexible · confirmed · allocated time</span></span>
-            <span class="swatch"><span class="dot forecast-key" data-private-style="forecast" data-public-style="forecast" style="background:var(--forecast);--legend-rail:var(--highlight)"></span><span data-private-text="Flexible · forecast · unallocated" data-public-text="Flexible · forecast · unallocated" data-public-legacy-text="Flexible · forecast · unallocated">Flexible · forecast · unallocated</span></span>
+            <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="allocated" style="background:var(--allocated);border-left:5px double var(--info)"></span><span data-private-text="Flexible · allocated" data-public-text="Flexible · allocated" data-public-legacy-text="Flexible · allocated">Flexible · allocated</span></span>
+            <span class="swatch"><span class="dot forecast-key" data-private-style="forecast" data-public-style="forecast" style="background:var(--forecast);--legend-rail:var(--highlight)"></span><span data-private-text="Flexible · unallocated" data-public-text="Flexible · unallocated" data-public-legacy-text="Flexible · unallocated">Flexible · unallocated</span></span>
           </div>
-          <div class="legend-note"><span data-private-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move." data-public-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move." data-public-legacy-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move.">Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move.</span></div>
+          <div class="legend-note"><span data-private-text="Fixed is immovable — flexible work can and often does move." data-public-text="Fixed is immovable — flexible work can and often does move." data-public-legacy-text="Fixed is immovable — flexible work can and often does move.">Fixed is immovable — flexible work can and often does move.</span></div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Event type and navigation</div>
@@ -495,7 +495,7 @@
             <span class="swatch"><span class="today-key"></span>Today</span>
             <span id="blankLegend" class="swatch" hidden>Blank = no commitment shown</span>
           </div>
-          <div id="estimateLegend" class="legend-note">Use <strong>est. 45m</strong> for estimates and <strong>45m</strong> after a confirmed or reported duration.</div>
+          <div id="estimateLegend" class="legend-note"><strong>est. 45m</strong> for estimates<br><strong>45m</strong> confirmed / reported duration</div>
         </section>
       </div>
     </div>
@@ -562,7 +562,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.20.2","latestPrivateUpdatedAt":"2026-12-19 09:27 Brisbane","publishedAt":"2026-12-18 19:41 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"d8f72e888dfb01387f34ba11c04a7b488bfc871ee2c3869ca852ab5450446ab3","latestPrivateVersion":"1.21.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.0","latestPrivateUpdatedAt":"2026-12-19 09:27 Brisbane","publishedAt":"2026-12-19 09:32 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"c009b75b95a88088ce9dbb404835683596790bc00cbfd6dfdcb3f282db341330","latestPrivateVersion":"1.21.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -594,6 +594,14 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.21.0',
+      date: '19 Dec 2026',
+      changes: [
+        'Hide completed flexible tasks by default in calendar months, with a separate visibility toggle beside completed-week history.',
+        'Simplify flexible-timing and duration legend wording and remove the Today label outline.'
+      ]
+    },
     {
       version: '1.20.2',
       date: '18 Dec 2026',
@@ -1131,8 +1139,8 @@ const publicEventTitle = e => {
     if (/due|deadline|Quiz|Paper Review|Project|Report/i.test(e.t) && (e.a || /due|deadline/i.test(e.t))) return 'University assignment';
     return 'University commitment';
   }
-  if (eventTiming(e) === 'forecast') return 'Flexible · forecast · unallocated';
-  if (eventTiming(e) === 'allocated') return 'Flexible · confirmed · allocated time';
+  if (eventTiming(e) === 'forecast') return 'Flexible · unallocated';
+  if (eventTiming(e) === 'allocated') return 'Flexible · allocated';
   if (/Applied Class/i.test(e.t)) return 'Zoom class · class time';
   if (/\bexam\b/i.test(e.t)) return 'University exam · exam period';
   if (/releases/i.test(e.t)) return 'University assessment release';
@@ -1198,8 +1206,8 @@ const eventTimingLabel = (event, timing) => {
     if (timing === 'fixed') return fixedEventLabel(event);
     return event.a || event.k === 'A' ? 'Assessment' : '';
   }
-  if (timing === 'forecast') return 'Flexible · forecast';
-  if (timing === 'allocated') return 'Flexible · confirmed';
+  if (timing === 'forecast') return 'Flexible · unallocated';
+  if (timing === 'allocated') return 'Flexible · allocated';
   if (timing === 'fixed') return fixedEventLabel(event);
   if (event.a || event.k === 'A') return 'Assessment';
   return publicEventKind(event);
@@ -1226,7 +1234,7 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
     description.append(identity,document.createTextNode(eventTitle(event,timing)));
     const footer=document.createElement('div'); footer.className='event-private-footer';
     if (timing==='allocated' || timing==='forecast') {
-      appendEventPart(footer,'event-private-timing',timing==='allocated'?'Flexible · confirmed':'Flexible · forecast');
+      appendEventPart(footer,'event-private-timing',timing==='allocated'?'Flexible · allocated':'Flexible · unallocated');
     }
     const state=document.createElement('span'); state.className='event-state '+completion.className;
     const stateIcon=document.createElement('span'); stateIcon.className='event-state-icon'; stateIcon.textContent=completion.icon;
@@ -1264,6 +1272,9 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
 };
 let eventMap = {};
 const expandedHistoryMonths = new Set();
+const expandedCompletedTaskMonths = new Set();
+const isCompletedFlexibleTask = event =>
+  event.s === 'done' && ['allocated','forecast'].includes(eventTiming(event));
 let calendarScale=1;
 let periodSegments=[];
 function rebuildEventMap() {
@@ -1341,6 +1352,26 @@ function renderCalendar() {
       });
       headingContext.appendChild(historyToggle);
     }
+    const completedFlexibleTaskCount=events.filter(event =>
+      event.d>=rangeStartKey && event.d<=rangeEndKey && isCompletedFlexibleTask(event)
+    ).length;
+    const completedTasksExpanded=expandedCompletedTaskMonths.has(range.title);
+    if (completedFlexibleTaskCount>0) {
+      const completedTaskToggle=document.createElement('button');
+      completedTaskToggle.type='button';
+      completedTaskToggle.className='month-history-toggle';
+      completedTaskToggle.textContent=completedTasksExpanded
+        ? 'Hide completed flexible tasks'
+        : 'Show completed flexible tasks';
+      completedTaskToggle.setAttribute('aria-pressed',String(completedTasksExpanded));
+      completedTaskToggle.addEventListener('click',()=>{
+        completedTasksExpanded
+          ? expandedCompletedTaskMonths.delete(range.title)
+          : expandedCompletedTaskMonths.add(range.title);
+        renderCalendar();
+      });
+      headingContext.appendChild(completedTaskToggle);
+    }
     for (let i=0; i<visibleDays; i++) {
       const d = new Date(gridStart); d.setDate(gridStart.getDate()+i);
       const key = iso(d);
@@ -1383,7 +1414,10 @@ function renderCalendar() {
         cell.appendChild(weekday);
       }
       const dayEvents = eventMap[key] || [];
-      const visibleDayEvents = isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents;
+      const renderedDayEvents = isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents;
+      const visibleDayEvents = completedTasksExpanded
+        ? renderedDayEvents
+        : renderedDayEvents.filter(event=>!isCompletedFlexibleTask(event));
       if (showCellContent) visibleDayEvents.forEach(e => {
         const item = document.createElement('div');
         const timing = eventTiming(e);
@@ -1396,8 +1430,8 @@ function renderCalendar() {
           item.dataset.end=String(interval.end);
         }
         item.setAttribute('aria-label', isPublicRendering()
-          ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? fixedEventLabel(e) : timing === 'allocated' ? 'Flexible · confirmed · allocated time' : timing === 'forecast' ? 'Flexible · forecast · unallocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
-          : [e.c, e.t, timing === 'forecast' ? 'Flexible · forecast · unallocated' : timing === 'allocated' ? 'Flexible · confirmed · allocated time' : timing === 'fixed' ? fixedEventLabel(e) : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
+          ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? fixedEventLabel(e) : timing === 'allocated' ? 'Flexible · allocated' : timing === 'forecast' ? 'Flexible · unallocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
+          : [e.c, e.t, timing === 'forecast' ? 'Flexible · unallocated' : timing === 'allocated' ? 'Flexible · allocated' : timing === 'fixed' ? fixedEventLabel(e) : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         renderEventContent(item, e, timing, assessed, completionState(e, status));
         cell.appendChild(item);
       });
@@ -1731,9 +1765,9 @@ function privateOptionSample(option, event, status) {
   const state=document.createElement('span'); state.className='event-state '+completion.className;
   state.append(document.createTextNode(completion.icon+' '+completion.label));
   const flexibleLabel=timing==='allocated'
-    ? 'Flexible · confirmed'
+    ? 'Flexible · allocated'
     : timing==='forecast'
-      ? 'Flexible · forecast'
+      ? 'Flexible · unallocated'
       : '';
   if (option==='a') {
     const head=document.createElement('div'); head.className='option-a-head';
@@ -1790,7 +1824,7 @@ function privateFormatOptions() {
       ids:[
         ['A.1','Header: exact time leads, with the named red Fixed badge when applicable.'],
         ['A.2','Description: course and timing-authority label precede the full private task title.'],
-        ['A.3','Footer: Flexible · confirmed or Flexible · forecast appears in muted text.'],
+        ['A.3','Footer: Flexible · allocated or Flexible · unallocated appears in muted text.'],
         ['A.4','State: Complete / Not started remains visible at the lower right.'],
         ['A.5','Information kept: exact title, estimate, course and timing authority.']
       ]
