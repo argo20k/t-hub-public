@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.18.1">
-<meta name="study-planner-updated-at" content="2026-12-18 10:17 Brisbane">
+<meta name="study-planner-version" content="1.19.0">
+<meta name="study-planner-updated-at" content="2026-12-18 11:17 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -102,6 +102,7 @@
   .month:last-child { border-bottom: 0; }
   .month h2 { margin: 0; padding: 6px 10px; font-size: 14px; background: var(--panel-2); }
   .month-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .month-heading-context { display: contents; }
   .month-heading h2 { flex: 1 1 auto; padding: 0; border: 0; }
   .month-history-toggle { flex: 0 0 auto; padding: 4px 9px; font-size: 11px; }
   .days { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)) minmax(68px, .52fr) minmax(68px, .52fr); }
@@ -381,6 +382,19 @@
     .calendar-scroll { overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
     .month { min-width: 900px; }
     .month.full-weekend { min-width: 1050px; }
+    .month-heading-context {
+      position: sticky;
+      left: 8px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: max-content;
+      max-width: calc(100vw - 28px);
+      background: var(--panel-2);
+    }
+    .month-heading h2 { flex: 0 0 auto; }
+    .month-history-toggle { flex: 0 1 auto; }
   }
   @media (max-width: 560px) {
     header { gap: 10px; }
@@ -548,7 +562,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.18.1","latestPrivateUpdatedAt":"2026-12-18 11:17 Brisbane","publishedAt":"2026-12-18 10:20 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"0175da1ff4c14a847b83bf451e9a4497dc4527c22daba6a88141dc5a546e23b0","latestPrivateVersion":"1.19.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.19.0","latestPrivateUpdatedAt":"2026-12-18 11:17 Brisbane","publishedAt":"2026-12-18 11:22 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"701618f36c1963d538eeaad936d24633d93a25e7e65ab6d4c3ef8c37bdac4858","latestPrivateVersion":"1.19.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -580,6 +594,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.19.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Open phone-sized planner views at today and keep the month label and history control visible while scrolling sideways.'
+      ]
+    },
     {
       version: '1.18.1',
       date: '18 Dec 2026',
@@ -1249,9 +1270,11 @@ function renderCalendar() {
     });
     if (hasWeekendEvent) month.classList.add('full-weekend');
     const heading = document.createElement('div'); heading.className='month-heading';
+    const headingContext = document.createElement('div'); headingContext.className='month-heading-context';
     const title = document.createElement('h2');
     title.textContent = range.title;
-    heading.appendChild(title);
+    headingContext.appendChild(title);
+    heading.appendChild(headingContext);
     month.appendChild(heading);
     const grid = document.createElement('div'); grid.className='days';
     const gridStart = new Date(gridOrigin);
@@ -1288,7 +1311,7 @@ function renderCalendar() {
         expanded ? expandedHistoryMonths.delete(range.title) : expandedHistoryMonths.add(range.title);
         renderCalendar();
       });
-      heading.appendChild(historyToggle);
+      headingContext.appendChild(historyToggle);
     }
     for (let i=0; i<visibleDays; i++) {
       const d = new Date(gridStart); d.setDate(gridStart.getDate()+i);
@@ -1961,6 +1984,25 @@ document.getElementById('closeVisualReview').onclick=()=>visualReviewDialog.clos
 visualReviewDialog.addEventListener('click', event => { if (event.target===visualReviewDialog) visualReviewDialog.close(); });
 applyPlannerMode(plannerMode);
 const calendarHost=document.getElementById('calendar');
+let mobileTodayFocusPending=true;
+function focusTodayOnMobile() {
+  if (!mobileTodayFocusPending || !window.matchMedia('(max-width: 900px)').matches) return;
+  mobileTodayFocusPending=false;
+  const today=document.querySelector('#calendar .day.today:not([hidden])');
+  if (!today) return;
+  const month=today.closest('.month');
+  const heading=month?.querySelector('.month-heading');
+  const hostRect=calendarHost.getBoundingClientRect();
+  const todayRect=today.getBoundingClientRect();
+  const headingRect=heading?.getBoundingClientRect();
+  calendarHost.scrollLeft += todayRect.left-hostRect.left-8;
+  const verticalOffset=headingRect ? Math.max(0, headingRect.height-4) : 0;
+  window.scrollTo({top:Math.max(0, window.scrollY+todayRect.top-verticalOffset-8), behavior:'auto'});
+}
+window.addEventListener('load',()=>{
+  if ('scrollRestoration' in window.history) window.history.scrollRestoration='manual';
+  window.requestAnimationFrame(()=>window.requestAnimationFrame(focusTodayOnMobile));
+});
 let pinchStart=null;
 const touchDistance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
 calendarHost.addEventListener('touchstart',event=>{
