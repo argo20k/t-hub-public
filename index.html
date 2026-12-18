@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="study-planner-version" content="1.15.8">
-<meta name="study-planner-updated-at" content="2026-12-18 01:56 Brisbane">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
+<meta name="study-planner-version" content="1.18.1">
+<meta name="study-planner-updated-at" content="2026-12-18 10:17 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -93,6 +93,8 @@
   .legend-note { margin-top: 5px; color: var(--muted); font-size: 11px; }
   .swatch { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 12px; }
   .dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #718090; flex: 0 0 auto; }
+  .forecast-key { position: relative; border-left: 0; }
+  .forecast-key::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; border-radius: 3px; background: repeating-linear-gradient(to bottom, var(--legend-rail) 0 3px, transparent 3px 6px); }
   .today-key { width: 16px; height: 16px; border: 0; border-left: 5px solid var(--today); border-radius: 3px; background: var(--today-bg); }
   .type-key { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 900; color: white; background: #090f15; border: 1px solid #9ba8b4; }
   .calendar-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 5px 16px rgba(0,0,0,.28); }
@@ -109,6 +111,19 @@
   .day:nth-child(7n) { border-right: 0; }
   .day.outside { color: #64717e; background: #10171f; }
   .day.today { background: var(--today-bg); border-left: 5px solid var(--today); }
+  .day-clock { position: absolute; top: 8px; right: 7px; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+  .current-time-line { position: absolute; left: 0; right: 0; height: 2px; z-index: 1; background: var(--fixed); pointer-events: none; }
+  .current-time-line::before { content: ""; position: absolute; left: 0; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--fixed); }
+  .day .event-private-head, .day .event-private-description, .day .event-private-footer,
+  .day .event-line, .day .event-content-line { position: relative; z-index: 2; }
+  .calendar-info { display: flex; align-items: baseline; gap: 5px; margin: 6px 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+  .calendar-info input { flex: 0 0 auto; margin: 0; accent-color: var(--info); }
+  .calendar-info-icon { color: var(--info); font-weight: 800; }
+  .period-band { position: absolute; top: 34px; left: 0; z-index: 3; height: 25px; padding: 4px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--brand-soft); color: var(--text); border-top: 1px solid var(--brand); border-bottom: 1px solid var(--brand); font-size: 11px; pointer-events: none; }
+  .period-band.start { left: 5px; border-left: 1px solid var(--brand); border-radius: 6px 0 0 6px; }
+  .period-band.end { border-right: 1px solid var(--brand); border-radius: 0 6px 6px 0; }
+  .period-band.start.end { border-radius: 6px; }
+  .period-band.exam { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
   .date { display: flex; align-items: center; min-height: 21px; padding-right: 52px; font-weight: 900; margin-bottom: 5px; }
   .day-weekday { position: absolute; top: 9px; left: 50%; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .02em; opacity: .68; transform: translateX(-50%); }
   .today .date { display: inline-flex; align-items: center; gap: 5px; color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 2px 7px 2px 8px; box-shadow: 0 0 0 3px var(--brand-soft); }
@@ -161,12 +176,6 @@
   .public-event .event-state { background: color-mix(in srgb, var(--surface) 78%, transparent); border: 0; box-shadow: none; }
   .timing-label { font-size: 9px; line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; font-weight: 1000; }
   .type.assessed { background: var(--fixed); border-color: var(--warning); }
-  .break-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; padding: 5px 7px; min-height: 31px; }
-  .break-span.start { margin-left: 0; border-radius: 5px 0 0 5px; }
-  .break-span.end { margin-right: 0; border-radius: 0 5px 5px 0; }
-  .exam-span { margin-left: -7px; margin-right: -7px; border-radius: 0; border-left: 0; border-right: 0; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); padding: 5px 7px; background: var(--surface-2); color: var(--muted); min-height: 31px; }
-  .exam-span.start { margin-left: 0; border-radius: 5px 0 0 5px; border-left: 2px solid var(--border); }
-  .exam-span.end { margin-right: 0; border-radius: 0 5px 5px 0; border-right: 2px solid var(--border); }
   .view { display: none; }
   .view.active { display: block; }
   .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
@@ -341,8 +350,6 @@
   }
   .public-event .event-state { background: color-mix(in srgb, var(--surface) 78%, transparent); border: 0; }
   .type.assessed { color: var(--on-warning); background: var(--warning); border-color: var(--warning); }
-  .exam-span { border-color: var(--border); background: var(--surface-2); color: var(--muted); }
-  .exam-span.start, .exam-span.end { border-color: var(--border); }
   .topic { background: var(--surface); border-color: var(--border); border-radius: 13px; border-top-color: var(--muted); box-shadow: 0 8px 22px rgb(0 0 0 / .08); }
   .topic.done { border-top-color: var(--success); }
   .topic.open, .topic.past-open { border-top-color: var(--warning); }
@@ -408,7 +415,7 @@
 <header>
   <div class="planner-title">
     <h1>Summer Semester 2026 planner</h1>
-    <div class="subtitle">STAT1201 + ECON1020</div>
+    <div class="subtitle">STAT1201 + ECON1020 · All times: Brisbane AEST (UTC+10)</div>
   </div>
   <div class="controls">
     <div id="plannerModeSwitch" class="mode-switch" role="group" aria-label="Planner display mode">
@@ -452,7 +459,7 @@
         <section class="legend-section">
           <div class="legend-title">Completion / work state</div>
           <div class="legend-grid">
-            <span class="swatch"><span class="event-state state-past-open">! Overdue</span>Derived from an incomplete deadline</span>
+            <span class="swatch"><span class="event-state state-past-open">! Overdue</span>Incomplete timed commitment or deadline has passed</span>
             <span class="swatch"><span class="event-state state-complete" data-private-style="complete" data-public-style="neutral-complete">✓ Complete</span><span data-private-text="Evidence recorded" data-public-text="Complete">Evidence recorded</span></span>
             <span class="swatch"><span class="event-state state-open">□ Not started</span>Named work is unfinished</span>
           </div>
@@ -460,17 +467,16 @@
         <section class="legend-section">
           <div class="legend-title">Timing flexibility</div>
           <div class="legend-grid">
-            <span class="swatch"><span class="dot" style="background:var(--fixed-soft);border-left:5px solid var(--fixed)"></span>Fixed · official date/time</span>
+            <span class="swatch"><span class="dot" style="background:var(--fixed-soft);border-left:5px solid var(--fixed)"></span><span class="option-fixed">Fixed</span>Official date/time cannot move</span>
             <span class="swatch"><span class="dot" data-private-style="allocated" data-public-style="allocated" style="background:var(--allocated);border-left:5px double var(--info)"></span><span data-private-text="Flexible · confirmed · allocated time" data-public-text="Flexible · confirmed · allocated time" data-public-legacy-text="Flexible · confirmed · allocated time">Flexible · confirmed · allocated time</span></span>
-            <span class="swatch"><span class="dot" data-private-style="forecast" data-public-style="allocated" style="background:var(--forecast);border-left:5px dashed var(--highlight)"></span><span data-private-text="Flexible · forecast · unallocated" data-public-text="Flexible · forecast · unallocated" data-public-legacy-text="Flexible · forecast · unallocated">Flexible · forecast · unallocated</span></span>
+            <span class="swatch"><span class="dot forecast-key" data-private-style="forecast" data-public-style="forecast" style="background:var(--forecast);--legend-rail:var(--highlight)"></span><span data-private-text="Flexible · forecast · unallocated" data-public-text="Flexible · forecast · unallocated" data-public-legacy-text="Flexible · forecast · unallocated">Flexible · forecast · unallocated</span></span>
           </div>
           <div class="legend-note"><span data-private-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move." data-public-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move." data-public-legacy-text="Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move.">Only Fixed is immovable. Flexible · confirmed · allocated time may be reallocated; Flexible · forecast · unallocated may move.</span></div>
         </section>
         <section class="legend-section">
           <div class="legend-title">Event type and navigation</div>
           <div class="legend-grid">
-            <span class="swatch private-only-legend"><span class="event-kind fixed-badge">Fixed</span>Official date or time cannot move</span>
-            <span class="swatch"><span class="dot" style="background:var(--break)"></span>Teaching break</span>
+            <span class="swatch"><span class="dot" style="background:var(--brand-soft);border-color:var(--brand)"></span>Holiday / teaching break</span>
             <span class="swatch"><span class="dot" style="background:var(--surface-2);border:2px solid var(--border)"></span>Exam window · exact sitting TBA</span>
             <span class="swatch"><span class="today-key"></span>Today</span>
             <span id="blankLegend" class="swatch" hidden>Blank = no commitment shown</span>
@@ -542,7 +548,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.15.8","latestPrivateUpdatedAt":"2026-12-18 10:17 Brisbane","publishedAt":"2026-12-18 01:58 Brisbane","legacy":false,"context":"public","pendingVersions":5,"fingerprint":"239d0b5f928ab0cbac9684c95729e93525a4ec4e2ec341b51a617161c206f86d","latestPrivateVersion":"1.18.1"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.18.1","latestPrivateUpdatedAt":"2026-12-18 10:17 Brisbane","publishedAt":"2026-12-18 10:20 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"0175da1ff4c14a847b83bf451e9a4497dc4527c22daba6a88141dc5a546e23b0","latestPrivateVersion":"1.18.1"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -574,6 +580,42 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.18.1',
+      date: '18 Dec 2026',
+      changes: [
+        'Reserve space for multi-day bands only on dates they actually cover.'
+      ]
+    },
+    {
+      version: '1.18.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Show holiday and exam periods as continuous weekly calendar bands.'
+      ]
+    },
+    {
+      version: '1.17.1',
+      date: '18 Dec 2026',
+      changes: [
+        'Move the approved Friday Normal, inference and class-preparation allocations to the confirmed late-start times.'
+      ]
+    },
+    {
+      version: '1.17.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Show the current-time line for forecasts with explicit start and end times.'
+      ]
+    },
+    {
+      version: '1.16.0',
+      date: '18 Dec 2026',
+      changes: [
+        'Update the Brisbane clock, current-time indicator and overdue status while the planner is open.',
+        'Improve timing legends and touch zoom, and support separate informational reminders.'
+      ]
+    },
     {
       version: '1.15.8',
       date: '18 Dec 2026',
@@ -853,7 +895,11 @@ const plannerMeta = {
 };
 
 // Add a new numbered revision for each batch of schedule changes; descriptions must be public-safe.
-const scheduleChanges = [];
+const scheduleChanges = [
+  {revision:1, date:'18 Dec 2026', plannerVersion:'1.16.0', changes:['Added informational reminders in the private view.']},
+  {revision:2, date:'18 Dec 2026', plannerVersion:'1.17.1', changes:['Moved the Friday STAT preparation chain to the confirmed 10:00-13:30 allocation.']},
+  {revision:3, date:'18 Dec 2026', plannerVersion:'1.18.0', changes:['Adjusted the displayed holiday period and restored continuous period bands.']}
+];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
   : scheduleChanges;
@@ -872,11 +918,12 @@ const privatePlannerData = {
   {d:'2026-12-15', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 4 + collaborative Quiz 4', s:'done'},
   {d:'2026-12-15', c:'STAT', k:'A', t:'Quiz 4 individual complete', s:'done'},
   {d:'2026-12-17', c:'STAT', k:'L', t:'Sampling distribution + confidence intervals', s:'done', timing:'allocated', time:'09:10-11:55', approvedAt:'17 Dec'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Normal distributions', s:'planned', timing:'allocated', time:'07:45-09:00', estimate:'1h15m', approvedAt:'17 Dec'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'t decisions and power', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Applied Class 5 exercise pre-flight', s:'planned', timing:'forecast', time:'10:15-10:35', estimate:'est. 20m'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Normal distributions', s:'planned', timing:'allocated', time:'10:00-11:15', estimate:'1h15m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'t decisions and power', s:'planned', timing:'allocated', time:'11:25-12:25', estimate:'60m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Applied Class 5 exercise pre-flight', s:'planned', timing:'allocated', time:'12:45-13:05', estimate:'20m', approvedAt:'18 Dec 09:45'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Zoom, RStudio and class setup', s:'planned', timing:'allocated', time:'13:05-13:30', estimate:'25m', approvedAt:'18 Dec 09:45'},
   {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 5 + collaborative Quiz 5', s:'planned'},
-  {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff, retention and source capture', s:'planned', timing:'forecast', time:'15:00-15:10', estimate:'est. 10m'},
+  {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff, retention and source capture', s:'planned', timing:'allocated', time:'15:00-15:10', estimate:'10m', approvedAt:'18 Dec 09:45'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1-Q5 first pass', s:'planned', timing:'forecast', time:'09:00-10:30', estimate:'est. 90m'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Named-gap retries', s:'planned', timing:'forecast', time:'10:45-11:45', estimate:'est. 60m'},
   {d:'2026-12-19', c:'STAT', k:'L', t:'Recovery decision', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
@@ -920,10 +967,10 @@ const privatePlannerData = {
   {d:'2027-01-29', c:'ECON', k:'A', t:'Impact Report due 16:00', s:'planned', a:true},
   ],
   breakSpans: [
-  {from:'2026-12-24', to:'2027-01-10', label:'ECON teaching break · 24 Dec-10 Jan (STAT classes still run as shown)'}
+  {from:'2026-12-24', to:'2027-01-04', label:'Holiday break', publicLabel:'Holiday break'}
   ],
   examSpans: [
-  {from:'2027-02-06', to:'2027-02-13', label:'A · STAT + ECON exam period · 6-13 Feb (exact sittings TBA)'}
+  {from:'2027-02-06', to:'2027-02-13', label:'Exam period', publicLabel:'Exam period'}
   ]
   // PLANNER_DATA_END
 };
@@ -970,10 +1017,45 @@ const usesFixedOnlyBadge = () => versionAtLeast(presentationVersion(), '1.7.0');
 
 const start = new Date(2026, 11, 1, 12);
 const end = new Date(2027, 1, 13, 12);
-const brisbaneToday = new Intl.DateTimeFormat('en-CA', {timeZone:'Australia/Brisbane', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+const brisbaneDateFormatter = new Intl.DateTimeFormat('en-CA', {timeZone:'Australia/Brisbane', year:'numeric', month:'2-digit', day:'2-digit'});
+const brisbaneClockFormatter = new Intl.DateTimeFormat('en-GB', {timeZone:'Australia/Brisbane', hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
+const brisbaneDate = now => {
+  const parts=Object.fromEntries(brisbaneDateFormatter.formatToParts(now).map(part=>[part.type,part.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+};
+let brisbaneToday = brisbaneDate(new Date());
 const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 const pretty = d => d.toLocaleDateString('en-AU', {weekday:'short', day:'numeric', month:'short'});
 const eventTiming = e => e.timing || (e.fixed ? 'fixed' : (e.a ? 'fixed' : ''));
+const eventInterval = event => {
+  const match=/^(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?((?:[01]\d|2[0-3]):[0-5]\d)-((?:[01]\d|2[0-3]):[0-5]\d)$/.exec(event.time || '');
+  if (!match) return null;
+  const startTime=Date.parse(event.d+'T'+match[1]+':00+10:00');
+  const endTime=Date.parse(event.d+'T'+match[2]+':00+10:00');
+  return endTime>startTime ? {start:startTime, end:endTime} : null;
+};
+const eventDeadline = event => {
+  if (!['fixed','allocated'].includes(eventTiming(event))) return null;
+  const interval=eventInterval(event);
+  if (interval) return interval.end;
+  if (eventTiming(event)!=='fixed' || !/deadline|due/i.test(event.t)) return null;
+  const match=/\b((?:[01]\d|2[0-3]):[0-5]\d)\b/.exec(event.t);
+  return match ? Date.parse(event.d+'T'+match[1]+':00+10:00') : null;
+};
+const eventStatus = (event, now) => {
+  if (event.s==='done') return 'done';
+  const deadline=eventDeadline(event);
+  if (deadline!==null && now>=deadline) return 'past-open';
+  return ['progress','past-open'].includes(event.s) ? 'open' : event.s;
+};
+const privateNotes = Array.isArray(window.STUDY_PLANNER_PRIVATE_NOTES) ? window.STUDY_PLANNER_PRIVATE_NOTES : [];
+if (!isPublishedPage && !Array.isArray(window.STUDY_PLANNER_PRIVATE_NOTES)) {
+  console.error('The private planner notes file could not be loaded.');
+  const warning=document.createElement('div');
+  warning.className='note';
+  warning.textContent='Private informational notes could not be loaded. Check the planner notes file.';
+  document.getElementById('plannerSurface').prepend(warning);
+}
 const mondayOf = date => {
   const result = new Date(date);
   result.setDate(result.getDate() - ((result.getDay()+6)%7));
@@ -1023,6 +1105,7 @@ const publicDayEvents = dayEvents => {
   }, 0);
   const combined = {
     ...forecast[0],
+    time: undefined,
     estimate: minutes ? 'est. '+compactDuration(minutes) : 'estimate pending',
     s: forecast.every(e => e.s === 'done') ? 'done' : 'planned'
   };
@@ -1132,6 +1215,8 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
 };
 let eventMap = {};
 const expandedHistoryMonths = new Set();
+let calendarScale=1;
+let periodSegments=[];
 function rebuildEventMap() {
   eventMap = {};
   events.forEach(e => (eventMap[e.d] ||= []).push(e));
@@ -1140,7 +1225,9 @@ rebuildEventMap();
 
 function renderCalendar() {
   const host = document.getElementById('calendar');
+  const scrollLeft=host.scrollLeft;
   host.innerHTML = '';
+  periodSegments=[];
   host.className = 'calendar-scroll calendar-frame';
   const ranges = [
     {title:'December 2026', start:new Date(2026, 11, 1, 12), end:new Date(2026, 11, 31, 12)},
@@ -1153,10 +1240,11 @@ function renderCalendar() {
     if (rangeIndex>0 && iso(gridOrigin)<iso(range.start)) gridOrigin.setDate(gridOrigin.getDate()+7);
     const month = document.createElement('section');
     month.className = 'month';
+    month.style.zoom=String(calendarScale);
     const rangeStartKey=iso(range.start), rangeEndKey=iso(range.end);
     const hasWeekendEvent=events.some(event => {
       if (event.d < rangeStartKey || event.d > rangeEndKey) return false;
-      const weekday=new Date(event.d+'T12:00:00+10:00').getDay();
+      const weekday=new Date(event.d+'T12:00:00').getDay();
       return weekday===0 || weekday===6;
     });
     if (hasWeekendEvent) month.classList.add('full-weekend');
@@ -1171,16 +1259,21 @@ function renderCalendar() {
     const calendarDay = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     const visibleDays = Math.ceil(((calendarDay(lastVisible)-calendarDay(gridStart))/86400000+1)/7)*7;
     const relevantWeeks = new Map();
+    const weekPeriods = new Map();
+    const periods = [
+      ...breakSpans.map(span=>({span,kind:'break'})),
+      ...examSpans.map(span=>({span,kind:'exam'}))
+    ];
     for (let index=0; index<visibleDays; index+=7) {
       const weekStart = new Date(gridStart); weekStart.setDate(gridStart.getDate()+index);
       const weekEnd = new Date(weekStart); weekEnd.setDate(weekStart.getDate()+6);
       const weekStartKey=iso(weekStart), weekEndKey=iso(weekEnd);
       const hasOverdue=events.some(event =>
         event.d>=weekStartKey && event.d<=weekEndKey &&
-        event.d<brisbaneToday && event.s!=='done' &&
-        eventTiming(event)!=='forecast'
+        eventStatus(event,Date.now())==='past-open'
       );
       relevantWeeks.set(index / 7, weekEndKey>=brisbaneToday || hasOverdue);
+      weekPeriods.set(index / 7,periods.filter(({span})=>span.from<=weekEndKey && span.to>=weekStartKey));
     }
     const hiddenWeekCount=[...relevantWeeks.values()].filter(relevant=>!relevant).length;
     const expanded=expandedHistoryMonths.has(range.title);
@@ -1205,6 +1298,8 @@ function renderCalendar() {
       const trailingNextMonth = key>iso(range.end) && rangeIndex<ranges.length-1;
       const showCellContent = !outsideRange || trailingNextMonth;
       cell.className = 'day' + (outsideRange?' outside':'') + (key===brisbaneToday?' today':'');
+      cell.dataset.date=key;
+      cell.dataset.periodContent=String(showCellContent);
       if (!expanded && !relevantWeeks.get(Math.floor(i/7))) cell.hidden=true;
       if (key === brisbaneToday) cell.setAttribute('aria-label','Today '+pretty(d));
       const date = document.createElement('div'); date.className='date'; date.textContent=d.getDate();
@@ -1215,53 +1310,121 @@ function renderCalendar() {
         date.appendChild(marker);
       }
       cell.appendChild(date);
+      const periodSpace=document.createElement('div');
+      periodSpace.className='period-space';
+      let occupiedTracks=0;
+      weekPeriods.get(Math.floor(i/7)).forEach(({span},index)=>{
+        if (showCellContent && key>=span.from && key<=span.to) occupiedTracks=index+1;
+      });
+      periodSpace.style.height=(occupiedTracks*28)+'px';
+      periodSpace.setAttribute('aria-hidden','true');
+      cell.appendChild(periodSpace);
+      if (key===brisbaneToday) {
+        const clock=document.createElement('span');
+        clock.className='day-clock';
+        clock.setAttribute('aria-label','Current Brisbane time');
+        cell.appendChild(clock);
+      }
       if (Math.floor(i/7)===firstVisibleWeek) {
         const weekday=document.createElement('span');
         weekday.className='day-weekday';
         weekday.textContent=d.toLocaleDateString('en-AU',{weekday:'short'});
         cell.appendChild(weekday);
       }
-      if (showCellContent) breakSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
-        const band = document.createElement('div');
-        band.className='event break break-span';
-        if (key===span.from) band.classList.add('start');
-        if (key===span.to) band.classList.add('end');
-        band.textContent=isPublicRendering()
-          ? (key===span.from?'University teaching break':'Break')
-          : (key===span.from?span.label:'Break');
-        cell.appendChild(band);
-      });
-      if (showCellContent) examSpans.filter(span => key>=span.from && key<=span.to).forEach(span => {
-        const band = document.createElement('div');
-        band.className='event exam-span';
-        if (key===span.from) band.classList.add('start');
-        if (key===span.to) band.classList.add('end');
-        band.textContent=isPublicRendering()
-          ? (key===span.from?'University exam period · 6-13 Feb':'Exam period')
-          : (key===span.from?span.label:'Exam period');
-        cell.appendChild(band);
-      });
       const dayEvents = eventMap[key] || [];
       const visibleDayEvents = isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents;
       if (showCellContent) visibleDayEvents.forEach(e => {
         const item = document.createElement('div');
         const timing = eventTiming(e);
         const assessed = e.a || e.k === 'A';
-        let status = e.s;
-        if (status === 'progress') status = 'open';
-        if (timing === 'forecast' && status === 'past-open') status = 'open';
-        if (timing !== 'forecast' && key < brisbaneToday && e.s !== 'done') status = 'past-open';
+        const status = eventStatus(e,Date.now());
         item.className = 'event '+status+(timing?' '+timing:'')+(assessed?' assessed':'')+(isPublicRendering()?' public-event':'');
+        const interval=eventInterval(e);
+        if (interval) {
+          item.dataset.start=String(interval.start);
+          item.dataset.end=String(interval.end);
+        }
         item.setAttribute('aria-label', isPublicRendering()
           ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? fixedEventLabel(e) : timing === 'allocated' ? 'Flexible · confirmed · allocated time' : timing === 'forecast' ? 'Flexible · forecast · unallocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
           : [e.c, e.t, timing === 'forecast' ? 'Flexible · forecast · unallocated' : timing === 'allocated' ? 'Flexible · confirmed · allocated time' : timing === 'fixed' ? fixedEventLabel(e) : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         renderEventContent(item, e, timing, assessed, completionState(e, status));
         cell.appendChild(item);
       });
+      if (showCellContent && !isPublicRendering()) {
+        privateNotes.filter(note=>note.d===key).forEach(note=>{
+          const row=document.createElement(note.acknowledge ? 'label' : 'div');
+          row.className='calendar-info';
+          if (note.acknowledge) {
+            const checkbox=document.createElement('input');
+            checkbox.type='checkbox';
+            const storageKey='study-planner-note-ack-'+note.id;
+            checkbox.checked=localStorage.getItem(storageKey)==='true';
+            checkbox.addEventListener('change',()=>localStorage.setItem(storageKey,String(checkbox.checked)));
+            row.appendChild(checkbox);
+          }
+          const text=document.createElement('span');
+          const icon=document.createElement('span');
+          icon.className='calendar-info-icon';
+          icon.textContent='ⓘ ';
+          text.append(icon,document.createTextNode(note.category+' · '+note.text));
+          row.appendChild(text);
+          cell.appendChild(row);
+        });
+      }
       grid.appendChild(cell);
     }
+    const cells=[...grid.children];
+    weekPeriods.forEach((tracks,week)=>{
+      const weekCells=cells.slice(week*7,week*7+7);
+      if (weekCells[0].hidden) return;
+      tracks.forEach(({span,kind},track)=>{
+        const matching=weekCells.filter(cell=>cell.dataset.periodContent==='true' && cell.dataset.date>=span.from && cell.dataset.date<=span.to);
+        if (!matching.length) return;
+        const first=matching[0], last=matching[matching.length-1];
+        const starts=first.dataset.date===span.from, ends=last.dataset.date===span.to;
+        const label=isPublicRendering() ? (span.publicLabel || (kind==='exam'?'University exam period':'University teaching break')) : span.label;
+        const shortDate=value=>new Date(value+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+        const band=document.createElement('div');
+        band.className='period-band '+(kind==='exam'?'exam':'holiday')+(starts?' start':'')+(ends?' end':'');
+        band.style.top=(34+track*28)+'px';
+        band.textContent=starts
+          ? label+' · '+shortDate(span.from)+'–'+shortDate(span.to)+(ends?'':' →')
+          : ends ? '← Ends '+shortDate(span.to) : '← '+label+' · continued →';
+        band.setAttribute('aria-label',label+', '+shortDate(span.from)+' to '+shortDate(span.to)+(kind==='exam'?', individual sittings not yet known':''));
+        first.appendChild(band);
+        periodSegments.push({band,first,last,starts,ends});
+      });
+    });
     month.appendChild(grid);
     host.appendChild(month);
+  });
+  host.scrollLeft=scrollLeft;
+  sizePeriodBands();
+  paintCurrentTime(Date.now());
+}
+
+function sizePeriodBands() {
+  periodSegments.forEach(({band,first,last,starts,ends})=>{
+    const width=(last.getBoundingClientRect().right-first.getBoundingClientRect().left)/calendarScale;
+    band.style.width=Math.max(0,width-(starts?5:0)-(ends?5:0))+'px';
+  });
+}
+
+function paintCurrentTime(now) {
+  document.querySelectorAll('#calendar .day.today').forEach(cell=>{
+    const clock=cell.querySelector('.day-clock');
+    if (clock) clock.textContent=brisbaneClockFormatter.format(new Date(now));
+    cell.querySelectorAll('.current-time-line').forEach(line=>line.remove());
+    cell.querySelectorAll('.event[data-start][data-end]').forEach(item=>{
+      const startTime=Number(item.dataset.start), endTime=Number(item.dataset.end);
+      if (now<startTime || now>=endTime) return;
+      const line=document.createElement('div');
+      line.className='current-time-line';
+      line.setAttribute('aria-hidden','true');
+      const top=item.getBoundingClientRect().top-cell.getBoundingClientRect().top;
+      line.style.top=((top+item.getBoundingClientRect().height*(now-startTime)/(endTime-startTime))/calendarScale)+'px';
+      cell.appendChild(line);
+    });
   });
 }
 
@@ -1279,11 +1442,14 @@ function renderTopics() {
 }
 
 renderCalendar(); renderTopics();
-document.getElementById('completedCount').textContent=events.filter(e=>e.s==='done').length;
-document.getElementById('openCount').textContent=events.filter(e=>['open','past-open','progress','planned'].includes(e.s)).length;
-document.getElementById('assessmentCount').textContent=events.filter(e=>e.a && e.d>=brisbaneToday && e.s!=='done').length;
-const next = events.filter(e=>e.d>=brisbaneToday && ['progress','open','planned'].includes(e.s)).sort((a,b)=>a.d.localeCompare(b.d))[0];
-document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00+10:00'))+' · '+next.t+(next.timing==='forecast'?' · forecast only':'') : 'No known item';
+function renderSummary() {
+  document.getElementById('completedCount').textContent=events.filter(e=>e.s==='done').length;
+  document.getElementById('openCount').textContent=events.filter(e=>['open','past-open','progress','planned'].includes(e.s)).length;
+  document.getElementById('assessmentCount').textContent=events.filter(e=>e.a && e.d>=brisbaneToday && e.s!=='done').length;
+  const next=events.filter(e=>e.d>=brisbaneToday && ['progress','open','planned'].includes(e.s)).sort((a,b)=>a.d.localeCompare(b.d))[0];
+  document.getElementById('nextItem').textContent=next ? pretty(new Date(next.d+'T12:00:00'))+' · '+next.t+(next.timing==='forecast'?' · forecast only':'') : 'No known item';
+}
+renderSummary();
 
 const publicDelta = () => {
   const latestPrivate = publicState.context === 'public'
@@ -1327,9 +1493,9 @@ const privateDisplayVersion = publicState.context === 'public'
 const privateDisplayUpdatedAt = publicState.context === 'public'
   ? (publicState.latestPrivateUpdatedAt || plannerMeta.updatedAt)
   : plannerMeta.updatedAt;
-document.getElementById('privateFreshness').textContent=privateDisplayUpdatedAt;
+document.getElementById('privateFreshness').textContent=privateDisplayUpdatedAt.replace(/ Brisbane$/, '');
 document.getElementById('privateVersion').textContent='v'+privateDisplayVersion;
-document.getElementById('publicFreshness').textContent=publicState.publishedAt || 'Date unavailable';
+document.getElementById('publicFreshness').textContent=(publicState.publishedAt || 'Date unavailable').replace(/ Brisbane$/, '');
 document.getElementById('publicVersion').textContent=publicState.version ? 'v'+publicState.version : 'unversioned';
 document.getElementById('publicationDelta').textContent=publicDelta();
 const relativeSource = privateDisplayUpdatedAt;
@@ -1431,7 +1597,7 @@ document.getElementById('closeRelease').onclick=()=>releaseDialog.close();
 releaseDialog.addEventListener('click', event => { if (event.target===releaseDialog) releaseDialog.close(); });
 
 const calendarBtn=document.getElementById('calendarBtn'), topicsBtn=document.getElementById('topicsBtn');
-calendarBtn.onclick=()=>{document.getElementById('calendarView').classList.add('active'); document.getElementById('topicsView').classList.remove('active'); calendarBtn.classList.add('active'); topicsBtn.classList.remove('active');};
+calendarBtn.onclick=()=>{document.getElementById('calendarView').classList.add('active'); document.getElementById('topicsView').classList.remove('active'); calendarBtn.classList.add('active'); topicsBtn.classList.remove('active'); sizePeriodBands(); paintCurrentTime(Date.now());};
 topicsBtn.onclick=()=>{document.getElementById('topicsView').classList.add('active'); document.getElementById('calendarView').classList.remove('active'); topicsBtn.classList.add('active'); calendarBtn.classList.remove('active');};
 
 function reviewSample(mode, event, status) {
@@ -1462,7 +1628,10 @@ function reviewLegend(mode) {
   const isPublic=mode==='public';
   clone.querySelectorAll('[data-public-style]').forEach(el => {
     const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
-    if (style==='study') {
+    if (el.classList.contains('forecast-key')) {
+      el.style.background=isPublic?'var(--allocated)':'var(--forecast)';
+      el.style.setProperty('--legend-rail',isPublic?'var(--info)':'var(--highlight)');
+    } else if (style==='study') {
       el.style.background=el.dataset.privateStyle==='forecast'?'var(--forecast)':'var(--allocated)';
       el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed var(--highlight)':'5px double var(--info)';
     } else if (style==='quiet-complete') {
@@ -1727,7 +1896,10 @@ function applyPlannerMode(mode) {
   });
   document.querySelectorAll('#plannerLegend [data-public-style]').forEach(el => {
     const style=isPublic?el.dataset.publicStyle:el.dataset.privateStyle;
-    if (style==='study') {
+    if (el.classList.contains('forecast-key')) {
+      el.style.background=isPublic?'var(--allocated)':'var(--forecast)';
+      el.style.setProperty('--legend-rail',isPublic?'var(--info)':'var(--highlight)');
+    } else if (style==='study') {
       el.style.background=el.dataset.privateStyle==='forecast'?'var(--forecast)':'var(--allocated)';
       el.style.borderLeft=el.dataset.privateStyle==='forecast'?'5px dashed var(--highlight)':'5px double var(--info)';
     } else if (style==='quiet-complete') {
@@ -1775,6 +1947,7 @@ function applyPlannerMode(mode) {
     topicsBtn.classList.remove('active');
   }
   renderCalendar();
+  renderSummary();
   renderScheduleChanges();
   renderUnreadState();
 }
@@ -1787,6 +1960,46 @@ document.getElementById('visualReviewBtn').onclick=()=>{renderVisualReview(); vi
 document.getElementById('closeVisualReview').onclick=()=>visualReviewDialog.close();
 visualReviewDialog.addEventListener('click', event => { if (event.target===visualReviewDialog) visualReviewDialog.close(); });
 applyPlannerMode(plannerMode);
+const calendarHost=document.getElementById('calendar');
+let pinchStart=null;
+const touchDistance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+calendarHost.addEventListener('touchstart',event=>{
+  if (event.touches.length===2) pinchStart={distance:touchDistance(event.touches),scale:calendarScale};
+}, {passive:true});
+calendarHost.addEventListener('touchmove',event=>{
+  if (!pinchStart || event.touches.length!==2 || pinchStart.distance===0) return;
+  const desired=pinchStart.scale*touchDistance(event.touches)/pinchStart.distance;
+  if (calendarScale===1 && desired>=1) return;
+  event.preventDefault();
+  const monthWidths=[...calendarHost.querySelectorAll('.month')].map(month=>month.getBoundingClientRect().width/calendarScale);
+  const minimum=Math.min(1,calendarHost.clientWidth/Math.max(...monthWidths));
+  calendarScale=Math.max(minimum,Math.min(1,desired));
+  calendarHost.querySelectorAll('.month').forEach(month=>{month.style.zoom=String(calendarScale);});
+  sizePeriodBands();
+  paintCurrentTime(Date.now());
+}, {passive:false});
+const finishPinch=event=>{ if (event.touches.length<2) pinchStart=null; };
+calendarHost.addEventListener('touchend',finishPinch,{passive:true});
+calendarHost.addEventListener('touchcancel',finishPinch,{passive:true});
+let lastClockState='';
+function updateCalendarClock() {
+  const now=Date.now();
+  const today=brisbaneDate(new Date(now));
+  const state=today+'|'+events.map(event=>eventStatus(event,now)).join(',');
+  if (state!==lastClockState) {
+    brisbaneToday=today;
+    lastClockState=state;
+    renderCalendar();
+    renderSummary();
+  } else {
+    paintCurrentTime(now);
+  }
+}
+updateCalendarClock();
+window.setInterval(updateCalendarClock,15000);
+window.addEventListener('focus',updateCalendarClock);
+document.addEventListener('visibilitychange',()=>{ if (!document.hidden) updateCalendarClock(); });
+window.addEventListener('resize',()=>{sizePeriodBands(); paintCurrentTime(Date.now());});
 </script>
 </body>
 </html>
