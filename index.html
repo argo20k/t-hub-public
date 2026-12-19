@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.21.1">
-<meta name="study-planner-updated-at" content="2026-12-19 09:38 Brisbane">
+<meta name="study-planner-version" content="1.21.2">
+<meta name="study-planner-updated-at" content="2026-12-19 10:00 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -92,6 +92,7 @@
   .legend-title { font-weight: 800; color: #dce5ec; margin-bottom: 5px; font-size: 12px; }
   .legend-grid { display: grid; gap: 5px; }
   .legend-note { margin-top: 5px; color: var(--muted); font-size: 11px; }
+  .legend-quiet-note { color: var(--muted); font-size: 10px; font-weight: 400; }
   .swatch { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 12px; }
   .dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid #718090; flex: 0 0 auto; }
   .forecast-key { position: relative; border-left: 0; }
@@ -475,7 +476,7 @@
           <div class="legend-title">Completion / work state</div>
           <div class="legend-grid">
             <span class="swatch"><span class="event-state state-past-open">! Overdue</span>Incomplete timed commitment or deadline has passed</span>
-            <span class="swatch"><span class="event-state state-complete" data-private-style="complete" data-public-style="neutral-complete">✓ Complete</span><span data-private-text="Evidence recorded" data-public-text="Complete">Evidence recorded</span></span>
+            <span class="swatch"><span class="event-state state-complete" data-private-style="complete" data-public-style="neutral-complete">✓ Complete</span><span>Finished</span><span class="legend-quiet-note" data-private-text="" data-public-text="Muted for visual simplicity"> </span></span>
             <span class="swatch"><span class="event-state state-open">□ Not started</span>Named work is unfinished</span>
           </div>
         </section>
@@ -494,7 +495,6 @@
             <span class="swatch"><span class="dot" style="background:var(--break);border-color:var(--break-border)"></span>Holiday / teaching break</span>
             <span class="swatch"><span class="dot" style="background:var(--surface-2);border:2px solid var(--border)"></span>Exam window · exact sitting TBA</span>
             <span class="swatch"><span class="today-key"></span>Today</span>
-            <span id="blankLegend" class="swatch" hidden>Blank = no commitment shown</span>
           </div>
           <div id="estimateLegend" class="legend-note"><strong>est. 45m</strong> for estimates<br><strong>45m</strong> confirmed / reported duration</div>
         </section>
@@ -563,7 +563,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.1","latestPrivateUpdatedAt":"2026-12-19 10:00 Brisbane","publishedAt":"2026-12-19 09:41 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"cf8812e5227dc8c1646c1bc8ab555f66b30af029762941a1cf4fa5d429302a9b","latestPrivateVersion":"1.21.2"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.2","latestPrivateUpdatedAt":"2026-12-19 10:00 Brisbane","publishedAt":"2026-12-19 10:03 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"bc1d8f6f2f2dd625db7a01f2e3bc269581eff6dd9fb6418184e64e4a7da936f1","latestPrivateVersion":"1.21.2"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -595,6 +595,14 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.21.2',
+      date: '19 Dec 2026',
+      changes: [
+        'Use consistent completion wording in Personal and Public views, with a compact public-only muted-color note.',
+        'Remove the unnecessary blank-day legend entry.'
+      ]
+    },
     {
       version: '1.21.1',
       date: '19 Dec 2026',
@@ -1739,13 +1747,6 @@ function reviewLegend(mode) {
     el.hidden=isPublic;
     el.style.display=isPublic?'none':'';
   });
-  const blank=clone.querySelectorAll('.swatch');
-  blank.forEach(el => {
-    if (el.textContent.trim()==='Blank = no commitment shown') {
-      el.hidden=!isPublic;
-      el.style.display=isPublic?'':'none';
-    }
-  });
   return clone;
 }
 function privateOptionSample(option, event, status) {
@@ -1965,7 +1966,6 @@ function applyPlannerMode(mode) {
       ? 'The published snapshot is unavailable'
       : 'Compare published v'+publicState.version+' with preview v'+plannerMeta.version);
   document.querySelectorAll('.private-only-legend').forEach(el => el.hidden=isPublic);
-  document.getElementById('blankLegend').hidden=!isPublic;
   document.getElementById('estimateLegend').hidden=false;
   document.querySelectorAll('#plannerLegend [data-private-text]').forEach(el => {
     el.textContent=!isPublic
