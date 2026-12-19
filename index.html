@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.21.2">
-<meta name="study-planner-updated-at" content="2026-12-19 10:00 Brisbane">
+<meta name="study-planner-version" content="1.21.3">
+<meta name="study-planner-updated-at" content="2026-12-20 07:12 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -563,7 +563,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.2","latestPrivateUpdatedAt":"2026-12-20 07:12 Brisbane","publishedAt":"2026-12-19 10:03 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"bc1d8f6f2f2dd625db7a01f2e3bc269581eff6dd9fb6418184e64e4a7da936f1","latestPrivateVersion":"1.21.3"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.3","latestPrivateUpdatedAt":"2026-12-20 07:12 Brisbane","publishedAt":"2026-12-20 07:15 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"185663b8a4fa3c08951369835ecd47917ddd9e4c2912e06ca8bfa15dd58f67d9","latestPrivateVersion":"1.21.3"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -595,6 +595,14 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.21.3',
+      date: '20 Dec 2026',
+      changes: [
+        'Correct Friday’s completed social block to its recorded actual timing.',
+        'Record Saturday’s Quiz 5 Q1 completion and allocate the remaining Sunday assessment and diagnostic work.'
+      ]
+    },
     {
       version: '1.21.2',
       date: '19 Dec 2026',
@@ -969,7 +977,8 @@ const scheduleChanges = [
   {revision:3, date:'18 Dec 2026', plannerVersion:'1.18.0', changes:['Adjusted the displayed holiday period and restored continuous period bands.']},
   {revision:4, date:'18 Dec 2026', plannerVersion:'1.20.0', changes:['Completed the Friday Normal/inference preparation, moved into class setup, and added a confirmed two-hour personal commitment after class.']},
   {revision:5, date:'18 Dec 2026', plannerVersion:'1.20.1', changes:['Marked Applied Class 5 and collaborative Quiz 5 complete, relabelled the social commitment, and added a post-social retention review.']},
-  {revision:6, date:'18 Dec 2026', plannerVersion:'1.20.2', changes:['Completed the post-class mixed retention review.']}
+  {revision:6, date:'18 Dec 2026', plannerVersion:'1.20.2', changes:['Completed the post-class mixed retention review.']},
+  {revision:7, date:'20 Dec 2026', plannerVersion:'1.21.3', changes:['Corrected Friday’s completed social block to 15:10-18:50, recorded Quiz 5 Q1 complete, and allocated Sunday’s remaining assessment work.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -995,14 +1004,12 @@ const privatePlannerData = {
   {d:'2026-12-18', c:'STAT', k:'L', t:'Zoom, RStudio and class setup', s:'done', timing:'allocated', time:'13:05-13:30', estimate:'25m', approvedAt:'18 Dec 09:45'},
   {d:'2026-12-18', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 5 + collaborative Quiz 5', s:'done'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Friday handoff and source capture', s:'done', timing:'allocated', time:'15:00-15:10', estimate:'10m', approvedAt:'18 Dec 09:45'},
-  {d:'2026-12-18', c:'PERSONAL', k:'L', t:'Catching up with friends', publicTitle:'Catching up with friends', s:'planned', timing:'allocated', time:'15:10-17:10', estimate:'2h', approvedAt:'18 Dec 13:20'},
+  {d:'2026-12-18', c:'PERSONAL', k:'L', t:'Catching up with friends', publicTitle:'Catching up with friends', s:'done', timing:'allocated', time:'15:10-18:50', estimate:'3h30m active', approvedAt:'18 Dec 13:20'},
   {d:'2026-12-18', c:'STAT', k:'L', t:'Post-social mixed retention review', s:'done', timing:'allocated', time:'19:00-19:10', estimate:'10m', approvedAt:'18 Dec 15:04'},
-  {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1-Q5 first pass', s:'planned', timing:'forecast', time:'09:00-10:30', estimate:'est. 90m'},
-  {d:'2026-12-19', c:'STAT', k:'A', t:'Named-gap retries', s:'planned', timing:'forecast', time:'10:45-11:45', estimate:'est. 60m'},
-  {d:'2026-12-19', c:'STAT', k:'L', t:'Recovery decision', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
-  {d:'2026-12-20', c:'STAT', k:'A', t:'Final Quiz 4/5 gap block', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
-  {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check', s:'planned', timing:'forecast', time:'10:15-11:45', estimate:'est. 90m'},
-  {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'planned', timing:'forecast', time:'11:45-12:00', estimate:'est. 15m'},
+  {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1 complete; Q2-Q5 remain', s:'done', timing:'allocated', time:'20:05-20:15', estimate:'10m'},
+  {d:'2026-12-20', c:'STAT', k:'A', t:'Quiz 5 Q2-Q5 completion and verification', s:'planned', timing:'allocated', time:'09:30-10:30', estimate:'60m', approvedAt:'20 Dec 07:12'},
+  {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check', s:'planned', timing:'allocated', time:'10:45-12:15', estimate:'90m', approvedAt:'20 Dec 07:12'},
+  {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'planned', timing:'allocated', time:'12:15-12:30', estimate:'15m', approvedAt:'20 Dec 07:12'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'Final Blackboard verification', s:'planned', timing:'forecast', time:'10:00-10:30', estimate:'est. 30m'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'14:00 · Quizzes 4/5 individual deadlines · Quiz 5 incomplete', s:'planned', a:true},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
