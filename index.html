@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.22.0">
-<meta name="study-planner-updated-at" content="2026-12-20 14:15 Brisbane (approx.)">
+<meta name="study-planner-version" content="1.23.0">
+<meta name="study-planner-updated-at" content="2026-12-20 14:25 Brisbane (approx.)">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -563,7 +563,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.22.0","latestPrivateUpdatedAt":"2026-12-20 14:25 Brisbane (approx.)","publishedAt":"2026-12-20 13:59 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"6c803a20f2ade98e9a400b28dc5bbcdefefc8efc68fb16150178c73d00b9857c","latestPrivateVersion":"1.23.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.23.0","latestPrivateUpdatedAt":"2026-12-20 14:25 Brisbane (approx.)","publishedAt":"2026-12-20 14:22 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"aa2bac34dc51fdb0f647ef5343ca4ecaa67203100252cfd582ac7e1c88ad3186","latestPrivateVersion":"1.23.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -595,6 +595,15 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.23.0',
+      date: '20 Dec 2026',
+      changes: [
+        'Use compact reconciled-day callouts in completed weekly history and expanded phase checklists for active days.',
+        'Clarify that Topic 1-4 learning is gated before Country Report analysis while later ECON topics follow submission.',
+        'Reserve a recurring Sunday 15:00-15:30 next-week indexing and review task through the semester.'
+      ]
+    },
     {
       version: '1.22.0',
       date: '20 Dec 2026',
@@ -1013,7 +1022,8 @@ const scheduleChanges = [
   {revision:8, date:'20 Dec 2026', plannerVersion:'1.21.4', changes:['Moved Sunday Quiz 5 Q2-Q5 ahead of the diagnostic and shifted the close-out later.']},
   {revision:9, date:'20 Dec 2026', plannerVersion:'1.21.5', changes:['Completed the remaining individual assessment work and added a private post-holiday grading reminder.']},
   {revision:10, date:'20 Dec 2026', plannerVersion:'1.21.6', changes:['Closed the Sunday diagnostic block early; remaining questions are deferred without a new scheduled time.']},
-  {revision:11, date:'20 Dec 2026', plannerVersion:'1.22.0', changes:['Protected 21-25 December from study, moved the Country Report evidence route to 26 December and assigned every open prerequisite a named destination.']}
+  {revision:11, date:'20 Dec 2026', plannerVersion:'1.22.0', changes:['Protected 21-25 December from study, moved the Country Report evidence route to 26 December and assigned every open prerequisite a named destination.']},
+  {revision:12, date:'20 Dec 2026', plannerVersion:'1.23.0', changes:['Added daily phase checklists, reconciled-day callouts and a timed Sunday weekly indexing/review forecast.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1048,6 +1058,7 @@ const privatePlannerData = {
   {d:'2026-12-21', c:'STAT', k:'A', t:'Quiz 4/5 status already complete; verify only on discrepancy', s:'done'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'14:00 · Quizzes 4/5 individual deadlines', s:'planned', a:true},
   {d:'2026-12-26', c:'STAT', k:'L', t:'Index Quiz 6/7 and Research Project releases · waiting if unavailable', s:'planned', timing:'forecast'},
+  {d:'2026-12-27', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
   {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
   {d:'2027-01-11', c:'STAT', k:'A', t:'14:00 · Quizzes 6/7 individual deadlines', s:'planned', a:true},
@@ -1083,6 +1094,12 @@ const privatePlannerData = {
   {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report submit and retain receipt before 16:00', s:'planned', timing:'forecast'},
   {d:'2027-01-09', c:'ECON', k:'L', t:'Acquire Lecture 6/Topics 5-7; close Lecture 5 and remaining Inflation outcomes', s:'planned', timing:'forecast'},
   {d:'2027-01-10', c:'ECON', k:'L', t:'Finish prerequisite-ready Fiscal Policy / Money and Banking route', s:'planned', timing:'forecast'},
+  {d:'2027-01-03', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
+  {d:'2027-01-10', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
+  {d:'2027-01-17', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
+  {d:'2027-01-24', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
+  {d:'2027-01-31', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
+  {d:'2027-02-07', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
   {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 09:00', s:'planned', a:true},
   {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 16:00', s:'planned', a:true},
   {d:'2027-01-12', c:'ECON', k:'L', t:'Monetary Policy + Money/Banking self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
