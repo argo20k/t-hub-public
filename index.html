@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.21.5">
-<meta name="study-planner-updated-at" content="2026-12-20 12:42 Brisbane">
+<meta name="study-planner-version" content="1.21.6">
+<meta name="study-planner-updated-at" content="2026-12-20 13:40 Brisbane (approx.)">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -563,7 +563,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.5","latestPrivateUpdatedAt":"2026-12-20 13:40 Brisbane (approx.)","publishedAt":"2026-12-20 12:49 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"91a57fff4ef152677b3850b7c469c301b29fd9a3c5bcb5c0952f728d600d0f22","latestPrivateVersion":"1.21.6"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.6","latestPrivateUpdatedAt":"2026-12-20 13:40 Brisbane (approx.)","publishedAt":"2026-12-20 13:54 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"11e9e9382529715c6b015b48a092e01e567f621cafcd0a233d5c791adf22325e","latestPrivateVersion":"1.21.6"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -595,6 +595,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.21.6',
+      date: '20 Dec 2026',
+      changes: [
+        'Close the Sunday diagnostic block early and defer its remaining questions without a new scheduled time.'
+      ]
+    },
     {
       version: '1.21.5',
       date: '20 Dec 2026',
@@ -995,7 +1002,8 @@ const scheduleChanges = [
   {revision:6, date:'18 Dec 2026', plannerVersion:'1.20.2', changes:['Completed the post-class mixed retention review.']},
   {revision:7, date:'20 Dec 2026', plannerVersion:'1.21.3', changes:['Corrected Friday’s completed social block to 15:10-18:50, recorded Quiz 5 Q1 complete, and allocated Sunday’s remaining assessment work.']},
   {revision:8, date:'20 Dec 2026', plannerVersion:'1.21.4', changes:['Moved Sunday Quiz 5 Q2-Q5 ahead of the diagnostic and shifted the close-out later.']},
-  {revision:9, date:'20 Dec 2026', plannerVersion:'1.21.5', changes:['Completed the remaining individual assessment work and added a private post-holiday grading reminder.']}
+  {revision:9, date:'20 Dec 2026', plannerVersion:'1.21.5', changes:['Completed the remaining individual assessment work and added a private post-holiday grading reminder.']},
+  {revision:10, date:'20 Dec 2026', plannerVersion:'1.21.6', changes:['Closed the Sunday diagnostic block early; remaining questions are deferred without a new scheduled time.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1025,7 +1033,7 @@ const privatePlannerData = {
   {d:'2026-12-18', c:'STAT', k:'L', t:'Post-social mixed retention review', s:'done', timing:'allocated', time:'19:00-19:10', estimate:'10m', approvedAt:'18 Dec 15:04'},
   {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1 complete; Q2-Q5 remain', s:'done', timing:'allocated', time:'20:05-20:15', estimate:'10m'},
   {d:'2026-12-20', c:'STAT', k:'A', t:'Quiz 5 Q2-Q5 completion and verification', s:'done', timing:'allocated', time:'10:51-12:30', estimate:'99m', approvedAt:'20 Dec 10:51 approx.'},
-  {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check (after Quiz 5 verification)', s:'planned', timing:'allocated', time:'13:30-15:00', estimate:'90m', approvedAt:'20 Dec 10:51 approx.'},
+  {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check (partial: Q1-Q5 correct; Q6-Q10 deferred)', s:'done', timing:'allocated', time:'13:30-15:00', estimate:'90m', approvedAt:'20 Dec 10:51 approx.'},
   {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'planned', timing:'allocated', time:'15:00-15:15', estimate:'15m', approvedAt:'20 Dec 10:51 approx.'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'Final Blackboard verification', s:'planned', timing:'forecast', time:'10:00-10:30', estimate:'est. 30m'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'14:00 · Quizzes 4/5 individual deadlines', s:'planned', a:true},
@@ -1083,7 +1091,7 @@ const topics = [
   {course:'STAT1201', name:'Normal distributions', status:'done', period:'Week 3', detail:'Interactive Friday learning completed through z-scores, pnorm right/left/between probabilities, and qnorm percentiles; the Applied Class 5 transfer route remains live.'},
   {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'done', period:'Week 3', detail:'Sampling distribution, confidence intervals and sample-size learning completed on 17 December; t decisions and power remain in the separate next topic.'},
   {course:'STAT1201', name:'t decisions and power', status:'done', period:'Week 3', detail:'Interactive learning and Applied Class 5 consolidated P-value decisions, Type I/II errors, power factors, paired t-statistics and one-sided alternatives. Collaborative Q6-Q10 were verified complete.'},
-  {course:'STAT1201', name:'Quiz 5 individual Q1-Q5', status:'open', period:'Due 21 Dec', detail:'Exact prompts and R/data routes indexed; work remains incomplete.'},
+  {course:'STAT1201', name:'Quiz 5 individual Q1-Q5', status:'done', period:'Due 21 Dec', detail:'All five individual questions were accepted on 20 December; the owner-supplied Progress Page shows 2.0%.'},
   {course:'STAT1201', name:'Later weekly material and Research Project', status:'waiting', period:'January', detail:'Future Blackboard topics/resources and project instructions need acquisition as released.'},
   {course:'ECON1020', name:'GDP and course foundations', status:'done', period:'Week 1', detail:'Lecture 1 note, slides and transcript complete; Topic 1 tutorial indexed.'},
   {course:'ECON1020', name:'Economic growth', status:'done', period:'Week 1-2', detail:'Lecture 2 and tutorial Q1-Q4 walkthrough complete; paraphrasing was reviewed with models, not independently mastered.'},
