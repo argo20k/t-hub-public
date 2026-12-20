@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.21.6">
-<meta name="study-planner-updated-at" content="2026-12-20 13:40 Brisbane (approx.)">
+<meta name="study-planner-version" content="1.22.0">
+<meta name="study-planner-updated-at" content="2026-12-20 14:15 Brisbane (approx.)">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -563,7 +563,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.21.6","latestPrivateUpdatedAt":"2026-12-20 14:15 Brisbane (approx.)","publishedAt":"2026-12-20 13:54 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"11e9e9382529715c6b015b48a092e01e567f621cafcd0a233d5c791adf22325e","latestPrivateVersion":"1.22.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.22.0","latestPrivateUpdatedAt":"2026-12-20 14:15 Brisbane (approx.)","publishedAt":"2026-12-20 13:59 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"6c803a20f2ade98e9a400b28dc5bbcdefefc8efc68fb16150178c73d00b9857c","latestPrivateVersion":"1.22.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -595,6 +595,15 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.22.0',
+      date: '20 Dec 2026',
+      changes: [
+        'Add the approved Christmas study pause and a prerequisite-first Country Report route from 26 December.',
+        'Give every open Week 1-3 study outcome a named active, waiting or later destination and remove stale ECON forecasts.',
+        'Add bounded STAT release checks and the post-report bridge into later course prerequisites.'
+      ]
+    },
     {
       version: '1.21.6',
       date: '20 Dec 2026',
@@ -1003,7 +1012,8 @@ const scheduleChanges = [
   {revision:7, date:'20 Dec 2026', plannerVersion:'1.21.3', changes:['Corrected Friday’s completed social block to 15:10-18:50, recorded Quiz 5 Q1 complete, and allocated Sunday’s remaining assessment work.']},
   {revision:8, date:'20 Dec 2026', plannerVersion:'1.21.4', changes:['Moved Sunday Quiz 5 Q2-Q5 ahead of the diagnostic and shifted the close-out later.']},
   {revision:9, date:'20 Dec 2026', plannerVersion:'1.21.5', changes:['Completed the remaining individual assessment work and added a private post-holiday grading reminder.']},
-  {revision:10, date:'20 Dec 2026', plannerVersion:'1.21.6', changes:['Closed the Sunday diagnostic block early; remaining questions are deferred without a new scheduled time.']}
+  {revision:10, date:'20 Dec 2026', plannerVersion:'1.21.6', changes:['Closed the Sunday diagnostic block early; remaining questions are deferred without a new scheduled time.']},
+  {revision:11, date:'20 Dec 2026', plannerVersion:'1.22.0', changes:['Protected 21-25 December from study, moved the Country Report evidence route to 26 December and assigned every open prerequisite a named destination.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1034,9 +1044,10 @@ const privatePlannerData = {
   {d:'2026-12-19', c:'STAT', k:'A', t:'Quiz 5 individual Q1 complete; Q2-Q5 remain', s:'done', timing:'allocated', time:'20:05-20:15', estimate:'10m'},
   {d:'2026-12-20', c:'STAT', k:'A', t:'Quiz 5 Q2-Q5 completion and verification', s:'done', timing:'allocated', time:'10:51-12:30', estimate:'99m', approvedAt:'20 Dec 10:51 approx.'},
   {d:'2026-12-20', c:'STAT', k:'L', t:'Mid-Semester Check (partial: Q1-Q5 correct; Q6-Q10 deferred)', s:'done', timing:'allocated', time:'13:30-15:00', estimate:'90m', approvedAt:'20 Dec 10:51 approx.'},
-  {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'planned', timing:'allocated', time:'15:00-15:15', estimate:'15m', approvedAt:'20 Dec 10:51 approx.'},
-  {d:'2026-12-21', c:'STAT', k:'A', t:'Final Blackboard verification', s:'planned', timing:'forecast', time:'10:00-10:30', estimate:'est. 30m'},
+  {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'done', timing:'allocated', time:'15:00-15:15', estimate:'15m', approvedAt:'20 Dec 14:15 approx.'},
+  {d:'2026-12-21', c:'STAT', k:'A', t:'Quiz 4/5 status already complete; verify only on discrepancy', s:'done'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'14:00 · Quizzes 4/5 individual deadlines', s:'planned', a:true},
+  {d:'2026-12-26', c:'STAT', k:'L', t:'Index Quiz 6/7 and Research Project releases · waiting if unavailable', s:'planned', timing:'forecast'},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
   {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
   {d:'2027-01-11', c:'STAT', k:'A', t:'14:00 · Quizzes 6/7 individual deadlines', s:'planned', a:true},
@@ -1056,13 +1067,22 @@ const privatePlannerData = {
   {d:'2026-12-08', c:'ECON', k:'L', t:'Topic 2 Growth tutorial', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
-  {d:'2026-12-15', c:'ECON', k:'L', t:'Lecture 5 AD-AS learning · source complete', s:'planned', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-15', c:'ECON', k:'L', t:'Topic 4 Inflation tutorial', s:'planned', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-17', c:'ECON', k:'L', t:'Fiscal Policy self-paced learning', s:'planned', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-17', c:'ECON', k:'L', t:'AD-AS tutorial self-paced learning', s:'planned', timing:'forecast', estimate:'est. 60m'},
-  {d:'2026-12-18', c:'ECON', k:'L', t:'Country Report source plan', s:'planned', timing:'forecast', estimate:'est. 45m'},
-  {d:'2026-12-22', c:'ECON', k:'L', t:'Inflation worksheet first pass', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
-  {d:'2026-12-23', c:'ECON', k:'L', t:'Lecture 5 AD-AS core-model learning', s:'planned', timing:'forecast', time:'09:00-10:00', estimate:'est. 60m'},
+  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan', s:'planned', timing:'forecast'},
+  {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence set + independent analysis', s:'planned', timing:'forecast'},
+  {d:'2026-12-28', c:'ECON', k:'A', t:'Country Report · finish Section 1 analysis', s:'planned', timing:'forecast'},
+  {d:'2026-12-29', c:'ECON', k:'A', t:'Country Report · benchmark dataset and peer structure', s:'planned', timing:'forecast'},
+  {d:'2026-12-30', c:'ECON', k:'A', t:'Country Report · Section 2 analysis and original figures', s:'planned', timing:'forecast'},
+  {d:'2026-12-31', c:'ECON', k:'A', t:'Country Report · references, figures and compliance review', s:'planned', timing:'forecast'},
+  {d:'2027-01-01', c:'ECON', k:'A', t:'Country Report · compliance fixes and early Turnitin preparation', s:'planned', timing:'forecast'},
+  {d:'2027-01-02', c:'ECON', k:'A', t:'Country Report · similarity review and genuine corrections', s:'planned', timing:'forecast'},
+  {d:'2027-01-03', c:'ECON', k:'A', t:'Country Report · remaining evidence and prose', s:'planned', timing:'forecast'},
+  {d:'2027-01-04', c:'ECON', k:'A', t:'Country Report · close remaining content gaps', s:'planned', timing:'forecast'},
+  {d:'2027-01-05', c:'ECON', k:'A', t:'Country Report · final permitted proofreading route', s:'planned', timing:'forecast'},
+  {d:'2027-01-06', c:'ECON', k:'A', t:'Country Report · final substantive check and export', s:'planned', timing:'forecast'},
+  {d:'2027-01-07', c:'ECON', k:'A', t:'Country Report final rehearsal + Impact Report release check', s:'planned', timing:'forecast'},
+  {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report submit and retain receipt before 16:00', s:'planned', timing:'forecast'},
+  {d:'2027-01-09', c:'ECON', k:'L', t:'Acquire Lecture 6/Topics 5-7; close Lecture 5 and remaining Inflation outcomes', s:'planned', timing:'forecast'},
+  {d:'2027-01-10', c:'ECON', k:'L', t:'Finish prerequisite-ready Fiscal Policy / Money and Banking route', s:'planned', timing:'forecast'},
   {d:'2027-01-07', c:'ECON', k:'A', t:'Impact Report releases 09:00', s:'planned', a:true},
   {d:'2027-01-08', c:'ECON', k:'A', t:'Country Report due 16:00', s:'planned', a:true},
   {d:'2027-01-12', c:'ECON', k:'L', t:'Monetary Policy + Money/Banking self-paced learning', s:'planned', timing:'forecast', estimate:'est. 120m'},
@@ -1089,17 +1109,17 @@ const topics = [
   {course:'STAT1201', name:'Probability, conditional probability and expectation', status:'done', period:'Week 2', detail:'Quiz 3 individual and collaborative work complete and verified.'},
   {course:'STAT1201', name:'Binomial distributions and sample proportions', status:'done', period:'Week 3', detail:'Applied Class 4 and Quiz 4 complete; exact outcomes were verified.'},
   {course:'STAT1201', name:'Normal distributions', status:'done', period:'Week 3', detail:'Interactive Friday learning completed through z-scores, pnorm right/left/between probabilities, and qnorm percentiles; the Applied Class 5 transfer route remains live.'},
-  {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'done', period:'Week 3', detail:'Sampling distribution, confidence intervals and sample-size learning completed on 17 December; t decisions and power remain in the separate next topic.'},
+  {course:'STAT1201', name:'Sampling distributions, confidence intervals and sample size', status:'done', period:'Week 3', detail:'Sampling distribution, confidence intervals and sample-size learning completed on 17 December. t decisions and power were completed through the later Week 3 route.'},
   {course:'STAT1201', name:'t decisions and power', status:'done', period:'Week 3', detail:'Interactive learning and Applied Class 5 consolidated P-value decisions, Type I/II errors, power factors, paired t-statistics and one-sided alternatives. Collaborative Q6-Q10 were verified complete.'},
   {course:'STAT1201', name:'Quiz 5 individual Q1-Q5', status:'done', period:'Due 21 Dec', detail:'All five individual questions were accepted on 20 December; the owner-supplied Progress Page shows 2.0%.'},
-  {course:'STAT1201', name:'Later weekly material and Research Project', status:'waiting', period:'January', detail:'Future Blackboard topics/resources and project instructions need acquisition as released.'},
+  {course:'STAT1201', name:'Later weekly material and Research Project', status:'waiting', period:'January', detail:'Check and index the empty releases on 26 and 29 December and 4 January. Schedule only released, prerequisite-ready material.'},
   {course:'ECON1020', name:'GDP and course foundations', status:'done', period:'Week 1', detail:'Lecture 1 note, slides and transcript complete; Topic 1 tutorial indexed.'},
   {course:'ECON1020', name:'Economic growth', status:'done', period:'Week 1-2', detail:'Lecture 2 and tutorial Q1-Q4 walkthrough complete; paraphrasing was reviewed with models, not independently mastered.'},
   {course:'ECON1020', name:'Unemployment', status:'done', period:'Week 2', detail:'Lecture and Activity 1/tutorial concepts complete; optional worksheet/country-report activities remain.'},
-  {course:'ECON1020', name:'Inflation', status:'open', period:'Week 2-3', detail:'Lecture source is indexed with named transcript gaps; Topic 4 Activities 1-3 remain uncompleted.'},
-  {course:'ECON1020', name:'Aggregate demand and supply', status:'open', period:'Week 3', detail:'Lecture 5 source pack is complete in two halves, but learning has not started.'},
-  {course:'ECON1020', name:'Country Report: Malaysia', status:'open', period:'Due 8 Jan', detail:'Instructions, corrected rubric and template indexed; planning and independent research/drafting remain.'},
-  {course:'ECON1020', name:'Fiscal policy and Topic 5-10', status:'waiting', period:'Dec-Jan', detail:'Later lecture/tutorial files are visible in Blackboard but not all have been supplied or indexed locally.'},
+  {course:'ECON1020', name:'Inflation', status:'open', period:'Week 2-4', detail:'Lecture source and named gaps are indexed. Report-relevant concepts are prerequisites on 26-27 December; remaining worksheet outcomes move to 9-10 January.'},
+  {course:'ECON1020', name:'Aggregate demand and supply', status:'open', period:'Week 3 / 9 Jan', detail:'Lecture 5 source pack is complete; learning remains open and is assigned to 9 January after the Country Report.'},
+  {course:'ECON1020', name:'Country Report: Malaysia', status:'open', period:'Due 8 Jan', detail:'Instructions, corrected rubric and template are indexed. Topic 1-4 prerequisite gate and source plan start 26 December, with a daily evidence route through submission.'},
+  {course:'ECON1020', name:'Fiscal policy and Topic 5-10', status:'waiting', period:'9-10 Jan', detail:'Lecture 6 and Topic 5-7 source gaps have named acquisition dates; no learning is claimed from question files alone.'},
   {course:'ECON1020', name:'Impact Report and final exam', status:'waiting', period:'7 Jan / 6-13 Feb', detail:'Impact Report has not released; exact exam sitting, seat and venue are unknown.'}
 ];
 
