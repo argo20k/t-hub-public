@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.23.1">
-<meta name="study-planner-updated-at" content="2026-12-22 10:29 Brisbane (approx.)">
+<meta name="study-planner-version" content="1.25.0">
+<meta name="study-planner-updated-at" content="2026-12-22 13:30 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -100,40 +100,58 @@
   .today-key { width: 16px; height: 16px; border: 0; border-left: 5px solid var(--today); border-radius: 3px; background: var(--today-bg); }
   .type-key { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; font-size: 10px; font-weight: 900; color: white; background: #090f15; border: 1px solid #9ba8b4; }
   .calendar-frame { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 5px 16px rgba(0,0,0,.28); }
+  .calendar-scroll { overflow-anchor: none; }
   .month { background: var(--panel); border-bottom: 1px solid #617184; }
   .month:last-child { border-bottom: 0; }
   .month h2 { margin: 0; padding: 6px 10px; font-size: 14px; background: var(--panel-2); }
-  .month-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .month-heading { position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; background: color-mix(in srgb, var(--brand-soft) 52%, var(--surface-2)); border-bottom: 2px solid var(--brand); }
   .month-heading-context { display: contents; }
   .month-heading h2 { flex: 1 1 auto; padding: 0; border: 0; }
   .month-history-toggle { flex: 0 0 auto; padding: 4px 9px; font-size: 11px; }
+  .calendar-sticky-bar { position: fixed; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 10px; color: var(--text); background: color-mix(in srgb, var(--brand-soft) 52%, var(--surface-2)); border: 1px solid var(--brand); border-top: 0; border-radius: 0 0 10px 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .34); }
+  .calendar-sticky-title { font-size: 13px; font-weight: 850; }
+  .calendar-sticky-bar .month-history-toggle { font-size: 11px; }
   .days { display: grid; grid-template-columns: repeat(5, minmax(125px, 1fr)) minmax(68px, .52fr) minmax(68px, .52fr); }
   .month.full-weekend .days { grid-template-columns: repeat(7, minmax(125px, 1fr)); }
   .weekday { padding: 7px; text-align: center; font-weight: 800; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #101923; color: #cdd7df; }
-  .day { min-height: 120px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); position: relative; }
+  .day { --day-bg: var(--panel); min-height: 120px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--day-bg); position: relative; }
   .day:nth-child(7n) { border-right: 0; }
-  .day.outside { color: #64717e; background: #10171f; }
-  .day.today { background: var(--today-bg); border-left: 5px solid var(--today); }
+  .day.outside { --day-bg: #10171f; color: #64717e; }
+  .day.today { --day-bg: var(--today-bg); border-left: 5px solid var(--today); }
   .day-clock { position: absolute; top: 8px; right: 7px; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
-  .current-time-line { position: absolute; left: 0; right: 0; height: 2px; z-index: 1; background: var(--fixed); pointer-events: none; }
+  .current-time-line { position: absolute; left: 0; right: 0; height: 2px; z-index: 6; background: var(--fixed); pointer-events: none; }
   .current-time-line::before { content: ""; position: absolute; left: 0; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--fixed); }
   .day .event-private-head, .day .event-private-description, .day .event-private-footer,
-  .day .event-line, .day .event-content-line { position: relative; z-index: 2; }
-  .calendar-info { display: flex; align-items: baseline; gap: 5px; margin: 6px 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
-  .calendar-info input { flex: 0 0 auto; margin: 0; accent-color: var(--info); }
+  .day .event-line, .day .event-content-line { position: relative; z-index: 8; }
+  .day .event-private-head > *, .day .event-private-description > *, .day .event-private-footer > *,
+  .day .event-line > *, .day .event-content-line > * { position: relative; z-index: 8; }
+  .day .event-private-head > *:not(.option-fixed, .event-state), .day .event-private-description > *,
+  .day .event-private-footer > *:not(.event-state), .day .event-line > *:not(.event-kind.fixed-badge, .event-state),
+  .day .event-content-line > *:not(.event-state) { background: var(--event-text-bg, inherit); }
+  .calendar-info { display: flex; align-items: flex-start; gap: 5px; margin: 3px 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+  .calendar-info input { flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--info); }
   .calendar-info-icon { color: var(--info); font-weight: 800; }
-  .period-band { position: absolute; top: 34px; left: 0; z-index: 3; height: 25px; padding: 4px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--break); color: var(--break-ink); border-top: 1px solid var(--break-border); border-bottom: 1px solid var(--break-border); font-size: 11px; pointer-events: none; }
-  .period-band.start { left: 5px; border-left: 1px solid var(--break-border); border-radius: 6px 0 0 6px; }
-  .period-band.end { border-right: 1px solid var(--break-border); border-radius: 0 6px 6px 0; }
-  .period-band.start.end { border-radius: 6px; }
+  .period-band { position: absolute; left: 0; z-index: 2; min-height: 25px; height: 25px; margin: 0; padding: 4px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: var(--break); color: var(--break-ink); border: 1px solid var(--break-border); border-radius: 0; font-size: 11px; pointer-events: none; }
+  .period-band.start { left: 0; border-radius: 7px 0 0 7px; }
+  .period-band.end { border-radius: 0 7px 7px 0; }
+  .period-band.start.end { border-radius: 7px; }
   .period-band.exam { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
-  .date { display: flex; align-items: center; min-height: 21px; padding-right: 52px; font-weight: 900; margin-bottom: 5px; }
-  .day-weekday { position: absolute; top: 9px; left: 50%; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .02em; opacity: .68; transform: translateX(-50%); }
-  .today .date { display: inline-flex; align-items: center; gap: 5px; color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 2px 7px 2px 8px; }
-  .today .date::after { content: "Today"; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
-  .month-marker { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #fff; background: #6d4ed1; border-radius: 4px; padding: 2px 5px; margin-left: 5px; vertical-align: 2px; }
-  .outside .date { opacity: .55; }
-  .event { border-radius: 5px; padding: 4px 5px; margin: 3px 0; font-size: 11.5px; border: 1px solid rgba(255,255,255,.12); }
+  .date { position: relative; z-index: 7; display: flex; align-items: center; min-height: 27px; margin: 0 -7px 5px; padding: 0 59px 0 7px; background: var(--day-bg); font-weight: 900; }
+  .date-number { display: inline-flex; align-items: center; gap: 5px; }
+  .day-weekday { position: absolute; left: 50%; visibility: hidden; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .02em; opacity: .68; transform: translateX(-50%); }
+  .day.top-visible .day-weekday { visibility: visible; }
+  .today .date-number { color: var(--on-brand); background: var(--brand); border-radius: 999px; padding: 2px 7px 2px 8px; }
+  .today .date-number::after { content: "Today"; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+  .today .date { box-shadow: inset 5px 0 0 var(--today); }
+  .month-marker { display: inline-block; margin-left: 3px; color: inherit; font-size: 10px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+  .outside .date { color: var(--muted); }
+  .day-task-list { position: relative; z-index: 2; }
+  .event { --event-text-bg: var(--planned); border-radius: 5px; padding: 4px 5px; margin: 3px 0; font-size: 11.5px; border: 1px solid rgba(255,255,255,.12); }
+  .event.allocated { --event-text-bg: var(--allocated); }
+  .event.forecast { --event-text-bg: var(--forecast); }
+  .event.fixed { --event-text-bg: var(--fixed-soft); }
+  .event.past-open { --event-text-bg: var(--past-open); }
+  .event.done { --event-text-bg: var(--surface-2); }
   .event small { display: block; margin-top: 2px; }
   .event .course { font-weight: 900; display: inline-block; margin-right: 3px; }
   .event-header, .event-line, .event-content-line { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
@@ -211,6 +229,19 @@
   .visual-review-body { max-height: 72vh; overflow: auto; padding: 14px 17px 18px; }
   .visual-review-intro { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
   .review-pairs { display: grid; gap: 13px; }
+  .visual-review-details { border: 1px solid var(--border); border-radius: 11px; background: var(--surface-2); }
+  .visual-review-details > summary { padding: 11px 12px; cursor: pointer; font-weight: 850; }
+  .visual-review-details > .review-pairs { padding: 0 10px 10px; }
+  .ticker-review-sample { position: relative; min-height: 94px; padding: 13px 10px; overflow: hidden; border: 1px solid var(--border); border-radius: 9px; background: var(--today-bg); box-shadow: inset 5px 0 var(--today); }
+  .ticker-review-header { position: relative; z-index: 7; display: flex; align-items: center; justify-content: space-between; padding-bottom: 7px; border-bottom: 1px solid var(--border); background: var(--today-bg); font-size: 11px; font-weight: 850; }
+  .ticker-review-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ticker-review-sample .event { position: relative; z-index: 2; margin: 17px 0 0; }
+  .ticker-review-sample .event-private-head, .ticker-review-sample .event-private-description,
+  .ticker-review-sample .event-private-footer { position: relative; z-index: 8; }
+  .ticker-review-sample .event-private-head > *, .ticker-review-sample .event-private-description > *,
+  .ticker-review-sample .event-private-footer > *:not(.event-state) { position: relative; z-index: 8; background: var(--event-text-bg); }
+  .ticker-review-sample .current-time-line { z-index: 6; }
+  .review-pair.single-review { grid-template-columns: 1fr; }
   .review-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 9px; background: #101923; }
   .review-pair h3 { grid-column: 1 / -1; margin: 0; font-size: 14px; }
   .review-column { min-width: 0; }
@@ -284,12 +315,13 @@
   .type-key { color: var(--on-warning); background: var(--warning); border-color: var(--warning); }
   .calendar-frame { border-color: var(--border); border-radius: 14px; box-shadow: var(--shadow); }
   .month, .month h2, .weekday { border-color: var(--border); }
-  .month h2, .weekday { background: var(--surface-2); }
+  .month h2 { background: transparent; }
+  .weekday { background: var(--surface-2); }
   .weekday { color: var(--muted); }
   .day { padding: 7px; border-color: var(--border); min-height: 122px; }
-  .day.outside { color: var(--muted); background: color-mix(in srgb, var(--surface-2) 60%, var(--bg)); }
-  .day.today { background: var(--today-bg); border-left: 0; box-shadow: inset 5px 0 0 var(--today); }
-  .month-marker { color: var(--on-brand); background: var(--brand); border-radius: 5px; }
+  .day.outside { --day-bg: color-mix(in srgb, var(--surface-2) 60%, var(--bg)); color: var(--muted); }
+  .day.today { --day-bg: var(--today-bg); border-left: 0; box-shadow: inset 5px 0 0 var(--today); }
+  .month-marker { color: inherit; background: transparent; border-radius: 0; }
   .event { border-color: var(--border); border-radius: 7px; padding: 6px 7px; box-shadow: 0 3px 10px rgb(0 0 0 / .09); }
   .event-kind.fixed-badge, .option-fixed, .public-event .event-kind.fixed-badge { border: 0; background: var(--fixed); color: var(--on-fixed); box-shadow: none; }
   .event-state, .public-event .event-state { border: 0; background: color-mix(in srgb, var(--surface) 78%, transparent); box-shadow: none; }
@@ -341,6 +373,12 @@
     box-shadow: none;
   }
   .event.forecast.done::before, .public-event.forecast.done::before { background: var(--border); }
+  .event.past-open { --event-text-bg: var(--surface-2); }
+  .event.fixed.past-open { --event-text-bg: var(--fixed-soft); }
+  .public-event.allocated, .public-event.forecast { --event-text-bg: var(--allocated); }
+  .public-event.past-open { --event-text-bg: var(--past-open); }
+  .event.done,
+  .public-event.done { --event-text-bg: var(--surface-2); }
   .event.done .option-fixed,
   .event.done .event-kind,
   .event.done .fixed-label,
@@ -382,6 +420,7 @@
     .days { grid-template-columns: repeat(5, minmax(110px, 1fr)) minmax(62px, .5fr) minmax(62px, .5fr); }
     .month.full-weekend .days { grid-template-columns: repeat(7, minmax(110px, 1fr)); }
     .calendar-scroll { overflow-x: auto; overscroll-behavior-inline: contain; -webkit-overflow-scrolling: touch; }
+    .calendar-sticky-bar { width: calc(100% - 16px); }
     .month { min-width: 900px; }
     .month.full-weekend { min-width: 1050px; }
     .month-heading-context {
@@ -436,8 +475,8 @@
   <div class="controls">
     <div id="plannerModeSwitch" class="mode-switch" role="group" aria-label="Planner display mode">
       <button id="privateModeBtn" class="active" type="button">Personal</button>
+      <button id="publishedModeBtn" type="button">Public</button>
       <button id="publicModeBtn" type="button">Public preview</button>
-      <button id="publishedModeBtn" type="button">Public now</button>
     </div>
     <div id="plannerViewSwitch" class="view-switch" role="group" aria-label="Planner view">
       <button id="calendarBtn" class="active" type="button">Calendar: timeline</button>
@@ -469,6 +508,10 @@
 </div>
 <main>
   <div id="plannerSurface">
+  <div id="calendarStickyBar" class="calendar-sticky-bar" hidden>
+    <span class="calendar-sticky-title"></span>
+    <button class="month-history-toggle" type="button"></button>
+  </div>
   <div class="legend-wrap">
     <div id="plannerLegend" class="legend">
       <div class="legend-sections">
@@ -563,7 +606,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.23.1","latestPrivateUpdatedAt":"2026-12-22 13:30 Brisbane","publishedAt":"2026-12-22 10:48 Brisbane","legacy":false,"context":"public","pendingVersions":2,"fingerprint":"e74ca165bc2e6a2bf6fc786de108fff66e9cf415fe0e134582a9fc0b924e3c1e","latestPrivateVersion":"1.25.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.25.0","latestPrivateUpdatedAt":"2026-12-22 13:30 Brisbane","publishedAt":"2026-12-22 13:39 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"412463231bcf046e336c76f87a5013e1e4da950169d68c24e4f4a7b0fc0717c2","latestPrivateVersion":"1.25.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -595,6 +638,30 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.25.0',
+      date: '22 Dec 2026',
+      changes: [
+        'Square multi-day band edges at week-row continuations while rounding only the true start and end of the band.'
+      ]
+    },
+    {
+      version: '1.24.0',
+      date: '22 Dec 2026',
+      changes: [
+        'Rename the compact history control to Show archived / Hide archived while keeping significant assessments visible.',
+        'Keep the viewed date anchored during archived expansion and add an aligned floating month header with its control while scrolling.',
+        'Clarify the planner modes as Personal, Public and Public preview, with matching preview disabled.',
+        'Anchor dates and tasks within each calendar row, show weekday labels only for the top visible week, and label muted month-rollover preview dates.',
+        'Keep Today’s accent visible through the pinned date header, fold task-card reviews, and add a single animated time-ticker visual-review sample.',
+        'Use Personal and Public terminology throughout visible planner and visual-review wording.',
+        'Keep the time ticker behind exact text-fragment backings so task text remains legible as it passes.',
+        'Match ticker text masks to each rendered card state without replacing semantic Fixed, Assessment or completion pills.',
+        'Normalize holiday and exam span bands to task height, spacing and stacking so they stay below date and month headers.',
+        'Align multi-day bands with ordinary task baselines and use one 3px rhythm for bands, tasks and notes.',
+        'Anchor band starts and ends to task-content boundaries, align note checkboxes to their text, and use est. — for missing Public estimates.'
+      ]
+    },
     {
       version: '1.23.1',
       date: '22 Dec 2026',
@@ -632,7 +699,7 @@ const plannerMeta = {
       date: '20 Dec 2026',
       changes: [
         'Record completed Quiz 5 individual work and Progress Page verification.',
-        'Add a private reminder to check for course-report grading news after Christmas.'
+        'Add a personal reminder to check for course-report grading news after Christmas.'
       ]
     },
     {
@@ -686,7 +753,7 @@ const plannerMeta = {
       date: '18 Dec 2026',
       changes: [
         'Mark Applied Class 5 and collaborative Quiz 5 complete, label the social block “Catching up with friends”, and add the post-social retention review.',
-        'Rename the detailed planner mode from Private to Personal.'
+        'Rename the detailed planner mode from Personal to Personal.'
       ]
     },
     {
@@ -750,7 +817,7 @@ const plannerMeta = {
       version: '1.15.7',
       date: '18 Dec 2026',
       changes: [
-        'Simplify the private legend Fixed entry to a short badge and concise meaning.'
+        'Simplify the personal legend Fixed entry to a short badge and concise meaning.'
       ]
     },
     {
@@ -764,16 +831,16 @@ const plannerMeta = {
       version: '1.15.5',
       date: '18 Dec 2026',
       changes: [
-        'Remove public-only label borders and text overrides so Fixed and completion labels match the private style.',
+        'Remove public-only label borders and text overrides so Fixed and completion labels match the personal style.',
         'Move weekday names into the first visible calendar-week cells and remove the separate weekday header row.',
-        'Retain and verify the February exam-window dates in private and public rendering.'
+        'Retain and verify the February exam-window dates in personal and public rendering.'
       ]
     },
     {
       version: '1.15.4',
       date: '18 Dec 2026',
       changes: [
-        'Use one urgent red Fixed treatment and identical timing wording in private and public planner modes.',
+        'Use one urgent red Fixed treatment and identical timing wording in personal and public planner modes.',
         'Keep estimate labels and the estimate legend consistent in every mode.',
         'Render each month-boundary week once and mark the first day of the new month on the shared row.'
       ]
@@ -783,7 +850,7 @@ const plannerMeta = {
       date: '18 Dec 2026',
       changes: [
         'Mute completed timing surfaces after every other status rule, including completed fixed classes.',
-        'Use one Warning semantic treatment for unfinished fixed classes in private and public views.'
+        'Use one Warning semantic treatment for unfinished fixed classes in personal and public views.'
       ]
     },
     {
@@ -809,7 +876,7 @@ const plannerMeta = {
       changes: [
         'Apply the shared T-Hub semantic design system across planner controls, states, calendar cards and dialogs.',
         'Add dark, light and system-following theme choices, with dark as the default.',
-        'Use consistent completion, overdue, fixed, allocated and forecast colours in private and public views.'
+        'Use consistent completion, overdue, fixed, allocated and forecast colours in personal and public views.'
       ]
     },
     {
@@ -832,14 +899,14 @@ const plannerMeta = {
       date: '17 Dec 2026',
       changes: [
         'Retire finalized version-wording experiments from Visual review.',
-        'Hide Visual review on the deployed public page and explain disabled private-only public controls on hover.'
+        'Hide Visual review on the deployed public page and explain disabled personal-only public controls on hover.'
       ]
     },
     {
       version: '1.13.2',
       date: '17 Dec 2026',
       changes: [
-        'Show Open live public planner only in the private workspace, not on the deployed public planner.',
+        'Show Open live public planner only in the personal workspace, not on the deployed public planner.',
         'Clarify the disabled Public now tooltip and use the purple call-to-action treatment for the live-site button.'
       ]
     },
@@ -887,7 +954,7 @@ const plannerMeta = {
       date: '17 Dec 2026',
       changes: [
         'Use an evenly spaced custom rail for forecast cards so dashed flexible markers remain consistent.',
-        'Prevent private green completion styling from overriding the subdued gray completion style in public views.'
+        'Prevent personal green completion styling from overriding the subdued gray completion style in public views.'
       ]
     },
     {
@@ -895,15 +962,15 @@ const plannerMeta = {
       date: '17 Dec 2026',
       changes: [
         'Apply the selected Option A private-card hierarchy: time first, red Fixed badge, course and task in the description, and flexible timing in a quiet footer.',
-        'Anchor Complete and Not started at the bottom right consistently without removing private task details.'
+        'Anchor Complete and Not started at the bottom right consistently without removing personal task details.'
       ]
     },
     {
       version: '1.8.0',
       date: '17 Dec 2026',
       changes: [
-        'Add two numbered private-card formatting options to Visual review without changing the live private layout.',
-        'Let the owner compare compact public-inspired and hybrid private arrangements element by element.'
+        'Add two numbered private-card formatting options to Visual review without changing the live personal layout.',
+        'Let the owner compare compact public-inspired and hybrid personal arrangements element by element.'
       ]
     },
     {
@@ -918,7 +985,7 @@ const plannerMeta = {
       version: '1.7.0',
       date: '17 Dec 2026',
       changes: [
-        'Use consistent Fixed, Flexible confirmed and Flexible forecast timing language while preserving detailed private states.',
+        'Use consistent Fixed, Flexible confirmed and Flexible forecast timing language while preserving detailed personal states.',
         'In public cards, show a prominent Fixed badge only; move commitment and flexibility detail into the description.'
       ]
     },
@@ -976,7 +1043,7 @@ const plannerMeta = {
       date: '17 Dec 2026',
       changes: [
         'Add clear Complete, Not started and Overdue icon labels while preserving existing timing rails and colour tints.',
-        'Add a private-only Public preview that uses the same compact card and legend layout, broad wording, daily flexible totals and the earliest useful week.'
+        'Add a personal-only Public preview that uses the same compact card and legend layout, broad wording, daily flexible totals and the earliest useful week.'
       ]
     },
     {
@@ -1010,7 +1077,7 @@ const plannerMeta = {
       date: '17 Dec 2026',
       changes: [
         'Separate Fixed, Allocated and Forecast-only timing from completion status.',
-        'Add private/public freshness, semantic versioning and publication drift.',
+        'Add personal/public freshness, semantic versioning and publication drift.',
         'Add browser-local What’s new notes, current-day edge treatment and forecast safeguards.'
       ]
     }
@@ -1027,7 +1094,7 @@ const scheduleChanges = [
   {revision:6, date:'18 Dec 2026', plannerVersion:'1.20.2', changes:['Completed the post-class mixed retention review.']},
   {revision:7, date:'20 Dec 2026', plannerVersion:'1.21.3', changes:['Corrected Friday’s completed social block to 15:10-18:50, recorded Quiz 5 Q1 complete, and allocated Sunday’s remaining assessment work.']},
   {revision:8, date:'20 Dec 2026', plannerVersion:'1.21.4', changes:['Moved Sunday Quiz 5 Q2-Q5 ahead of the diagnostic and shifted the close-out later.']},
-  {revision:9, date:'20 Dec 2026', plannerVersion:'1.21.5', changes:['Completed the remaining individual assessment work and added a private post-holiday grading reminder.']},
+  {revision:9, date:'20 Dec 2026', plannerVersion:'1.21.5', changes:['Completed the remaining individual assessment work and added a personal post-holiday grading reminder.']},
   {revision:10, date:'20 Dec 2026', plannerVersion:'1.21.6', changes:['Closed the Sunday diagnostic block early; remaining questions are deferred without a new scheduled time.']},
   {revision:11, date:'20 Dec 2026', plannerVersion:'1.22.0', changes:['Protected 21-25 December from study, moved the Country Report evidence route to 26 December and assigned every open prerequisite a named destination.']},
   {revision:12, date:'20 Dec 2026', plannerVersion:'1.23.0', changes:['Added daily phase checklists, reconciled-day callouts and a timed Sunday weekly indexing/review forecast.']},
@@ -1200,7 +1267,7 @@ const eventStatus = (event, now) => {
 };
 const privateNotes = Array.isArray(window.STUDY_PLANNER_PRIVATE_NOTES) ? window.STUDY_PLANNER_PRIVATE_NOTES : [];
 if (!isPublishedPage && !Array.isArray(window.STUDY_PLANNER_PRIVATE_NOTES)) {
-  console.error('The private planner notes file could not be loaded.');
+  console.error('The personal planner notes file could not be loaded.');
   const warning=document.createElement('div');
   warning.className='note';
   warning.textContent='Personal informational notes could not be loaded. Check the planner notes file.';
@@ -1257,7 +1324,7 @@ const publicDayEvents = dayEvents => {
   const combined = {
     ...forecast[0],
     time: undefined,
-    estimate: minutes ? 'est. '+compactDuration(minutes) : 'estimate pending',
+    estimate: minutes ? 'est. '+compactDuration(minutes) : 'est. —',
     s: forecast.every(e => e.s === 'done') ? 'done' : 'planned'
   };
   return fixed.concat(combined);
@@ -1278,7 +1345,7 @@ const appendEventPart = (item, className, value) => {
 const eventMainText = (event, timing) => {
   const time = publicEventTime(event);
   if (isPublicRendering() && timing === 'forecast') {
-    return event.estimate || 'estimate pending';
+    return event.estimate || 'est. —';
   }
   return time || (event.estimate || '');
 };
@@ -1325,7 +1392,10 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
     const description=document.createElement('div'); description.className='event-private-description';
     const identity=document.createElement('span');
     appendEventPart(identity,'course',event.c+' ·');
-    description.append(identity,document.createTextNode(eventTitle(event,timing)));
+    const descriptionText=document.createElement('span');
+    descriptionText.className='event-private-title';
+    descriptionText.textContent=eventTitle(event,timing);
+    description.append(identity,descriptionText);
     const footer=document.createElement('div'); footer.className='event-private-footer';
     if (timing==='allocated' || timing==='forecast') {
       appendEventPart(footer,'event-private-timing',timing==='allocated'?'Flexible · allocated':'Flexible · unallocated');
@@ -1367,9 +1437,13 @@ const renderEventContent = (item, event, timing, assessed, completion) => {
 let eventMap = {};
 const expandedCompletedMonths = new Set();
 const isCompletedFlexibleTask = event =>
-  event.s === 'done' && ['allocated','forecast'].includes(eventTiming(event));
+  event.s === 'done' &&
+  !event.a &&
+  event.k !== 'A' &&
+  ['allocated','forecast'].includes(eventTiming(event));
 let calendarScale=1;
 let periodSegments=[];
+let stickyScrollFrame=null;
 function rebuildEventMap() {
   eventMap = {};
   events.forEach(e => (eventMap[e.d] ||= []).push(e));
@@ -1432,7 +1506,6 @@ function renderCalendar() {
     }
     const hiddenWeekCount=[...relevantWeeks.values()].filter(relevant=>!relevant).length;
     const expanded=expandedCompletedMonths.has(range.title);
-    const firstVisibleWeek=expanded ? 0 : [...relevantWeeks].find(([, relevant])=>relevant)?.[0] ?? 0;
     const completedFlexibleTaskCount=events.filter(event =>
       event.d>=rangeStartKey && event.d<=rangeEndKey && isCompletedFlexibleTask(event)
     ).length;
@@ -1440,13 +1513,13 @@ function renderCalendar() {
       const completedToggle=document.createElement('button');
       completedToggle.type='button';
       completedToggle.className='month-history-toggle';
-      completedToggle.textContent=expanded ? 'Hide completed' : 'Show completed';
+      completedToggle.textContent=expanded ? 'Hide archived' : 'Show archived';
+      completedToggle.title=expanded
+        ? 'Hide prior weeks and routine completed flexible tasks'
+        : 'Show prior weeks and routine completed flexible tasks';
       completedToggle.setAttribute('aria-pressed',String(expanded));
       completedToggle.addEventListener('click',()=>{
-        expanded
-          ? expandedCompletedMonths.delete(range.title)
-          : expandedCompletedMonths.add(range.title);
-        renderCalendar();
+        toggleArchivedMonth(range.title, expanded);
       });
       headingContext.appendChild(completedToggle);
     }
@@ -1462,34 +1535,36 @@ function renderCalendar() {
       cell.dataset.periodContent=String(showCellContent);
       if (!expanded && !relevantWeeks.get(Math.floor(i/7))) cell.hidden=true;
       if (key === brisbaneToday) cell.setAttribute('aria-label','Today '+pretty(d));
-      const date = document.createElement('div'); date.className='date'; date.textContent=d.getDate();
-      if (trailingNextMonth && d.getDate()===1) {
+      const date = document.createElement('div'); date.className='date';
+      const dateNumber=document.createElement('span'); dateNumber.className='date-number';
+      dateNumber.append(document.createTextNode(String(d.getDate())));
+      if (trailingNextMonth) {
         const marker=document.createElement('span');
         marker.className='month-marker';
         marker.textContent=d.toLocaleDateString('en-AU',{month:'short'});
-        date.appendChild(marker);
+        dateNumber.appendChild(marker);
       }
+      date.appendChild(dateNumber);
+      const weekday=document.createElement('span');
+      weekday.className='day-weekday';
+      weekday.textContent=d.toLocaleDateString('en-AU',{weekday:'short'});
+      date.appendChild(weekday);
       cell.appendChild(date);
+      const taskList=document.createElement('div'); taskList.className='day-task-list';
       const periodSpace=document.createElement('div');
       periodSpace.className='period-space';
       let occupiedTracks=0;
       weekPeriods.get(Math.floor(i/7)).forEach(({span},index)=>{
         if (showCellContent && key>=span.from && key<=span.to) occupiedTracks=index+1;
       });
-      periodSpace.style.height=(occupiedTracks*28)+'px';
+      periodSpace.style.height=(occupiedTracks ? occupiedTracks*28-3 : 0)+'px';
       periodSpace.setAttribute('aria-hidden','true');
-      cell.appendChild(periodSpace);
+      taskList.appendChild(periodSpace);
       if (key===brisbaneToday) {
         const clock=document.createElement('span');
         clock.className='day-clock';
         clock.setAttribute('aria-label','Current Brisbane time');
         cell.appendChild(clock);
-      }
-      if (Math.floor(i/7)===firstVisibleWeek) {
-        const weekday=document.createElement('span');
-        weekday.className='day-weekday';
-        weekday.textContent=d.toLocaleDateString('en-AU',{weekday:'short'});
-        cell.appendChild(weekday);
       }
       const dayEvents = eventMap[key] || [];
       const renderedDayEvents = isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents;
@@ -1511,7 +1586,7 @@ function renderCalendar() {
           ? [publicEventTime(e), publicEventTitle(e), timing === 'fixed' ? fixedEventLabel(e) : timing === 'allocated' ? 'Flexible · allocated' : timing === 'forecast' ? 'Flexible · unallocated' : '', completionState(e, status).label].filter(Boolean).join(' · ')
           : [e.c, e.t, timing === 'forecast' ? 'Flexible · unallocated' : timing === 'allocated' ? 'Flexible · allocated' : timing === 'fixed' ? fixedEventLabel(e) : '', status === 'past-open' ? 'overdue' : status].filter(Boolean).join(' · '));
         renderEventContent(item, e, timing, assessed, completionState(e, status));
-        cell.appendChild(item);
+        taskList.appendChild(item);
       });
       if (showCellContent && !isPublicRendering()) {
         privateNotes.filter(note=>note.d===key).forEach(note=>{
@@ -1531,9 +1606,10 @@ function renderCalendar() {
           icon.textContent='ⓘ ';
           text.append(icon,document.createTextNode(note.category+' · '+note.text));
           row.appendChild(text);
-          cell.appendChild(row);
+          taskList.appendChild(row);
         });
       }
+      cell.appendChild(taskList);
       grid.appendChild(cell);
     }
     const cells=[...grid.children];
@@ -1549,12 +1625,14 @@ function renderCalendar() {
         const shortDate=value=>new Date(value+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
         const band=document.createElement('div');
         band.className='period-band '+(kind==='exam'?'exam':'holiday')+(starts?' start':'')+(ends?' end':'');
-        band.style.top=(34+track*28)+'px';
+        const laneTop=track*28;
+        band.style.top=laneTop+'px';
+        band.dataset.baseTop=String(laneTop);
         band.textContent=starts
           ? label+' · '+shortDate(span.from)+'–'+shortDate(span.to)+(ends?'':' →')
           : ends ? '← Ends '+shortDate(span.to) : '← '+label+' · continued →';
         band.setAttribute('aria-label',label+', '+shortDate(span.from)+' to '+shortDate(span.to)+(kind==='exam'?', individual sittings not yet known':''));
-        first.appendChild(band);
+        first.querySelector(':scope > .day-task-list').appendChild(band);
         periodSegments.push({band,first,last,starts,ends});
       });
     });
@@ -1564,12 +1642,142 @@ function renderCalendar() {
   host.scrollLeft=scrollLeft;
   sizePeriodBands();
   paintCurrentTime(Date.now());
+  updateCalendarStickyBar();
+}
+
+function captureCalendarAnchor(monthTitle) {
+  const month=[...document.querySelectorAll('#calendar .month')].find(section =>
+    section.querySelector('.month-heading h2')?.textContent===monthTitle
+  );
+  if (!month) return null;
+  const cells=[...month.querySelectorAll('.day:not([hidden])')];
+  const today=cells.find(cell=>cell.classList.contains('today'));
+  const candidate=today || cells
+    .filter(cell=>cell.getBoundingClientRect().bottom>0)
+    .sort((left,right)=>
+      Math.abs(left.getBoundingClientRect().top-16)-Math.abs(right.getBoundingClientRect().top-16)
+    )[0];
+  return candidate ? {date:candidate.dataset.date,top:candidate.getBoundingClientRect().top} : null;
+}
+
+function restoreCalendarAnchor(anchor) {
+  if (!anchor) return;
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      const cell=document.querySelector('#calendar .day[data-date="'+anchor.date+'"]:not([hidden])');
+      if (cell) window.scrollBy(0,cell.getBoundingClientRect().top-anchor.top);
+      updateCalendarStickyBar();
+    });
+  });
+}
+
+function toggleArchivedMonth(monthTitle, expanded) {
+  const anchor=captureCalendarAnchor(monthTitle);
+  expanded
+    ? expandedCompletedMonths.delete(monthTitle)
+    : expandedCompletedMonths.add(monthTitle);
+  renderCalendar();
+  restoreCalendarAnchor(anchor);
+}
+
+function updateCalendarStickyBar() {
+  const bar=document.getElementById('calendarStickyBar');
+  const months=[...document.querySelectorAll('#calendar .month')];
+  const active=months.find(month=>{
+    const heading=month.querySelector('.month-heading');
+    const rect=month.getBoundingClientRect();
+    return heading?.getBoundingClientRect().top<=0 && rect.bottom>46;
+  });
+  if (!active) {
+    bar.hidden=true;
+    updateVisibleWeekdayRow();
+    return;
+  }
+  const title=active.querySelector('.month-heading h2').textContent;
+  const sourceButton=active.querySelector('.month-history-toggle');
+  const button=bar.querySelector('.month-history-toggle');
+  const calendarRect=active.getBoundingClientRect();
+  const left=Math.max(8,calendarRect.left);
+  const right=Math.min(window.innerWidth-8,calendarRect.right);
+  bar.style.left=left+'px';
+  bar.style.width=Math.max(0,right-left)+'px';
+  bar.querySelector('.calendar-sticky-title').textContent=title;
+  button.hidden=!sourceButton;
+  if (sourceButton) {
+    const expanded=expandedCompletedMonths.has(title);
+    button.textContent=sourceButton.textContent;
+    button.title=sourceButton.title;
+    button.setAttribute('aria-pressed',String(expanded));
+    button.onclick=()=>toggleArchivedMonth(title,expanded);
+  }
+  bar.hidden=false;
+  updateVisibleWeekdayRow();
+}
+
+function updateVisibleWeekdayRow() {
+  const months=[...document.querySelectorAll('#calendar .month')];
+  const month=months.find(section=>{
+    const rect=section.getBoundingClientRect();
+    return rect.top<window.innerHeight && rect.bottom>46;
+  });
+  document.querySelectorAll('#calendar .day.top-visible').forEach(cell=>cell.classList.remove('top-visible'));
+  if (!month) return;
+  const boundary=Math.max(
+    0,
+    month.querySelector('.month-heading').getBoundingClientRect().bottom,
+    document.getElementById('calendarStickyBar').hidden
+      ? 0
+      : document.getElementById('calendarStickyBar').getBoundingClientRect().bottom
+  );
+  const cells=[...month.querySelectorAll('.day:not([hidden])')];
+  document.querySelectorAll('#calendar .day > .date, #calendar .day > .day-task-list').forEach(element=>{
+    element.style.top='';
+    element.style.clipPath='';
+  });
+  for (let index=0; index<cells.length; index+=7) {
+    const row=cells.slice(index,index+7);
+    if (!row.some(cell=>cell.getBoundingClientRect().bottom>boundary)) continue;
+    row.forEach(cell=>cell.classList.add('top-visible'));
+    positionVisibleRowContent(row,boundary);
+    break;
+  }
+}
+
+function positionVisibleRowContent(row,boundary) {
+  const targetTop=Math.ceil(boundary)+4;
+  row.forEach(cell=>{
+    const date=cell.querySelector(':scope > .date');
+    const tasks=cell.querySelector(':scope > .day-task-list');
+    if (!date || !tasks) return;
+    const cellBottom=cell.getBoundingClientRect().bottom-4;
+    const dateRect=date.getBoundingClientRect();
+    const dateOffset=Math.max(0,Math.min(
+      targetTop-dateRect.top,
+      cellBottom-dateRect.bottom
+    ));
+    date.style.top=Math.round(dateOffset)+'px';
+    const taskRect=tasks.getBoundingClientRect();
+    const taskTarget=targetTop+dateRect.height+5;
+    const taskOffset=Math.max(0,taskTarget-taskRect.top);
+    tasks.style.top=Math.round(taskOffset)+'px';
+    const availableBottom=Math.max(taskTarget,cellBottom);
+    const clippedBottom=Math.max(0,taskRect.bottom+taskOffset-availableBottom);
+    tasks.style.clipPath=clippedBottom>0
+      ? 'inset(0 -10000px '+Math.ceil(clippedBottom)+'px -10000px)'
+      : '';
+  });
 }
 
 function sizePeriodBands() {
   periodSegments.forEach(({band,first,last,starts,ends})=>{
-    const width=(last.getBoundingClientRect().right-first.getBoundingClientRect().left)/calendarScale;
-    band.style.width=Math.max(0,width-(starts?5:0)-(ends?5:0))+'px';
+    const firstRect=first.getBoundingClientRect();
+    const lastRect=last.getBoundingClientRect();
+    const contentRect=band.parentElement.getBoundingClientRect();
+    const lastContentRect=last.querySelector(':scope > .day-task-list').getBoundingClientRect();
+    const left=(starts ? contentRect.left : firstRect.left)-contentRect.left;
+    const right=ends ? lastContentRect.right : lastRect.right;
+    band.style.left=(left/calendarScale)+'px';
+    band.style.width=Math.max(0,(right-contentRect.left-left)/calendarScale)+'px';
   });
 }
 
@@ -1615,7 +1823,7 @@ function renderSummary() {
 renderSummary();
 
 const publicDelta = () => {
-  const latestPrivate = publicState.context === 'public'
+  const latestPersonal = publicState.context === 'public'
     ? (publicState.latestPrivateVersion || publicState.version || plannerMeta.version)
     : plannerMeta.version;
   if (!publicState.version) return 'Public version unavailable';
@@ -1623,7 +1831,7 @@ const publicDelta = () => {
     const pending = publicState.pendingVersions;
     return pending === 0 ? 'Up to date' : pending+' version'+(pending===1?'':'s')+' behind';
   }
-  const announcedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === latestPrivate);
+  const announcedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === latestPersonal);
   const publishedIndex = plannerMeta.releaseNotes.findIndex(note => note.version === publicState.version);
   const pending = announcedIndex >= 0 && publishedIndex >= 0
     ? Math.max(0, publishedIndex - announcedIndex)
@@ -1820,7 +2028,7 @@ function reviewLegend(mode) {
   clone.querySelectorAll('[data-private-text]').forEach(el => {
     el.textContent=isPublic?el.dataset.publicText:el.dataset.privateText;
   });
-  clone.querySelectorAll('.private-only-legend').forEach(el => {
+  clone.querySelectorAll('.personal-only-legend').forEach(el => {
     el.hidden=isPublic;
     el.style.display=isPublic?'none':'';
   });
@@ -1890,11 +2098,11 @@ function privateFormatOptions() {
   const choices=[
     {
       option:'a',
-      title:'Option A · compact public-inspired private card',
+      title:'Option A · compact public-inspired personal card',
       intro:'Time leads and the course moves into the description. A named Fixed badge is the only strong timing label; flexible detail moves to a quiet footer.',
       ids:[
         ['A.1','Header: exact time leads, with the named red Fixed badge when applicable.'],
-        ['A.2','Description: course and timing-authority label precede the full private task title.'],
+        ['A.2','Description: course and timing-authority label precede the full personal task title.'],
         ['A.3','Footer: Flexible · allocated or Flexible · unallocated appears in muted text.'],
         ['A.4','State: Complete / Not started remains visible at the lower right.'],
         ['A.5','Information kept: exact title, estimate, course and timing authority.']
@@ -1902,12 +2110,12 @@ function privateFormatOptions() {
     },
     {
       option:'b',
-      title:'Option B · hybrid private card',
+      title:'Option B · hybrid personal card',
       intro:'Course and task keep their familiar position. The named red Fixed badge is adopted, while time and flexible state stay below the full task description.',
       ids:[
         ['B.1','Header: course retains the current leading position.'],
         ['B.2','Header badge: only fixed events receive the red Fixed badge.'],
-        ['B.3','Description: full private task title remains on its own line.'],
+        ['B.3','Description: full personal task title remains on its own line.'],
         ['B.4','Meta row: exact time, flexible state and completion sit together below.'],
         ['B.5','Information kept: exact title, estimate, course and timing authority.']
       ]
@@ -1937,16 +2145,16 @@ function renderVisualReview() {
   const intro=document.createElement('p');
   intro.className='visual-review-intro';
   intro.textContent='This review uses the same renderer as the calendar. Public removes detail; it does not switch to another card format.';
+  const reviewModeLabel=mode=>mode==='private'?'Personal':'Public';
   const legendPair=document.createElement('div'); legendPair.className='review-pair legend-review';
   const legendTitle=document.createElement('h3'); legendTitle.textContent='Legend structure';
   ['private','public'].forEach(mode => {
     const column=document.createElement('section'); column.className='review-column';
-    const title=document.createElement('h4'); title.textContent=mode;
+    const title=document.createElement('h4'); title.textContent=reviewModeLabel(mode);
     column.append(title, reviewLegend(mode));
     appendReviewDifferences(column, mode==='private'
       ? [{type:'add',text:'Named Fixed labels.'},{type:'add',text:'Estimate guidance.'}]
       : [
-          {type:'add',text:'Blank-day meaning.'},
           {type:'add',text:'Only Fixed receives a strong badge.'},
           {type:'add',text:'Flexible status appears in the description.'},
           {type:'add',text:'Solid, double and dashed rails retained for detail.'}
@@ -1955,6 +2163,32 @@ function renderVisualReview() {
   });
   legendPair.prepend(legendTitle);
   const pairs=document.createElement('div'); pairs.className='review-pairs'; pairs.appendChild(legendPair);
+  const tickerPair=document.createElement('div'); tickerPair.className='review-pair single-review';
+  const tickerTitle=document.createElement('h3'); tickerTitle.textContent='Live time ticker'; tickerPair.appendChild(tickerTitle);
+  const tickerEvent={
+    d:'2026-12-22',c:'STUDY',k:'L',t:'Active flexible task',s:'planned',
+    timing:'allocated',time:'10:00-11:00',estimate:'60m'
+  };
+  const tickerColumn=document.createElement('section'); tickerColumn.className='review-column';
+  const tickerSample=document.createElement('div'); tickerSample.className='ticker-review-sample';
+  const tickerHeader=document.createElement('div'); tickerHeader.className='ticker-review-header';
+  const tickerTime=document.createElement('span'); tickerTime.className='ticker-review-time';
+  const tickerDate=document.createElement('span'); tickerDate.textContent='Today · 10:00–11:00';
+  tickerHeader.append(tickerDate,tickerTime);
+  const tickerCard=reviewSample('private',tickerEvent,'planned');
+  tickerSample.append(tickerHeader,tickerCard);
+  const ticker=document.createElement('div'); ticker.className='current-time-line'; ticker.setAttribute('aria-hidden','true');
+  tickerCard.appendChild(ticker);
+  tickerColumn.append(tickerSample);
+  appendReviewDifferences(tickerColumn,[{type:'add',text:'10-second loop: the ticker moves through the task while elapsed time advances.'}]);
+  tickerPair.appendChild(tickerColumn);
+  pairs.appendChild(tickerPair);
+  animateTickerReview(tickerSample,ticker,tickerTime);
+  const taskDetails=document.createElement('details'); taskDetails.className='visual-review-details';
+  const taskSummary=document.createElement('summary'); taskSummary.textContent='Task cards';
+  const taskPairs=document.createElement('div'); taskPairs.className='review-pairs';
+  taskDetails.append(taskSummary,taskPairs);
+  pairs.appendChild(taskDetails);
   const scenarios=[
     {
       title:'Fixed commitment · complete',
@@ -2004,14 +2238,32 @@ function renderVisualReview() {
     const title=document.createElement('h3'); title.textContent=scenario.title; pair.appendChild(title);
     ['private','public'].forEach(mode => {
       const column=document.createElement('section'); column.className='review-column';
-      const heading=document.createElement('h4'); heading.textContent=mode;
+      const heading=document.createElement('h4'); heading.textContent=reviewModeLabel(mode);
       column.append(heading, reviewSample(mode, scenario.event, scenario.status));
       appendReviewDifferences(column, mode==='private'?scenario.privateNotes:scenario.publicNotes);
       pair.appendChild(column);
     });
-    pairs.appendChild(pair);
+    taskPairs.appendChild(pair);
   });
   host.append(intro,pairs);
+}
+
+function animateTickerReview(sample,ticker,timeLabel) {
+  const started=performance.now();
+  const duration=10000;
+  const step=now=>{
+    if (!sample.isConnected) return;
+    const progress=((now-started)%duration)/duration;
+    const card=ticker.parentElement;
+    const top=4+(card.clientHeight-8)*progress;
+    ticker.style.top=top+'px';
+    const elapsed=Math.round(60*progress);
+    timeLabel.textContent=elapsed<60
+      ? '10:'+String(elapsed).padStart(2,'0')+' elapsed'
+      : '11:00 complete';
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 const privateModeBtn=document.getElementById('privateModeBtn');
@@ -2036,13 +2288,15 @@ function applyPlannerMode(mode) {
   privateModeBtn.setAttribute('aria-pressed', String(!isPublic));
   publishedModeBtn.setAttribute('aria-pressed', String(isPublishedView));
   publicModeBtn.setAttribute('aria-pressed', String(mode==='public'));
-  publishedModeBtn.disabled=publicMatchesPreview || !publishedSnapshot;
-  publishedModeBtn.title=publicMatchesPreview
-    ? 'Public is up to date · v'+plannerMeta.version
-    : (!publishedSnapshot
-      ? 'The published snapshot is unavailable'
-      : 'Compare published v'+publicState.version+' with preview v'+plannerMeta.version);
-  document.querySelectorAll('.private-only-legend').forEach(el => el.hidden=isPublic);
+  publishedModeBtn.disabled=!publishedSnapshot;
+  publishedModeBtn.title=!publishedSnapshot
+    ? 'The published snapshot is unavailable'
+    : 'View published v'+publicState.version;
+  publicModeBtn.disabled=publicMatchesPreview;
+  publicModeBtn.title=publicMatchesPreview
+    ? 'Public preview matches the published v'+plannerMeta.version
+    : 'Preview unpublished v'+plannerMeta.version+' against published v'+publicState.version;
+  document.querySelectorAll('.personal-only-legend').forEach(el => el.hidden=isPublic);
   document.getElementById('estimateLegend').hidden=false;
   document.querySelectorAll('#plannerLegend [data-private-text]').forEach(el => {
     el.textContent=!isPublic
@@ -2083,11 +2337,11 @@ function applyPlannerMode(mode) {
   calendarBtn.disabled=isPublic;
   topicsBtn.disabled=isPublic;
   calendarBtn.title=isPublic
-    ? 'Not available publicly · private planning views are omitted from the public planner'
+    ? 'Not available publicly · personal planning views are omitted from the public planner'
     : 'Show the semester calendar';
   topicsBtn.title=isPublic
-    ? 'Not available publicly · topic detail is retained in the private planner'
-    : 'Show private learning outcomes and detailed progress';
+    ? 'Not available publicly · topic detail is retained in the personal planner'
+    : 'Show personal learning outcomes and detailed progress';
   const visualReviewBtn=document.getElementById('visualReviewBtn');
   visualReviewBtn.disabled=isPublic;
   visualReviewBtn.hidden=isPublishedPage;
@@ -2173,7 +2427,14 @@ updateCalendarClock();
 window.setInterval(updateCalendarClock,15000);
 window.addEventListener('focus',updateCalendarClock);
 document.addEventListener('visibilitychange',()=>{ if (!document.hidden) updateCalendarClock(); });
-window.addEventListener('resize',()=>{sizePeriodBands(); paintCurrentTime(Date.now());});
+window.addEventListener('scroll',()=>{
+  if (stickyScrollFrame!==null) return;
+  stickyScrollFrame=requestAnimationFrame(()=>{
+    stickyScrollFrame=null;
+    updateCalendarStickyBar();
+  });
+},{passive:true});
+window.addEventListener('resize',()=>{sizePeriodBands(); paintCurrentTime(Date.now()); updateCalendarStickyBar();});
 </script>
 </body>
 </html>
