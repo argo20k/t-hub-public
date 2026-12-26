@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.28.5">
-<meta name="study-planner-updated-at" content="2026-12-26 12:57 Brisbane">
+<meta name="study-planner-version" content="1.28.6">
+<meta name="study-planner-updated-at" content="2026-12-26 13:27 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -656,7 +656,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.5","latestPrivateUpdatedAt":"2026-12-26 13:27 Brisbane","publishedAt":"2026-12-26 13:00 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"96fc1099682f878d8b1139de7472e028365002dfe74e910460710c551873ce28","latestPrivateVersion":"1.28.6"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.6","latestPrivateUpdatedAt":"2026-12-26 13:27 Brisbane","publishedAt":"2026-12-26 13:34 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"6f687287dbee22832f6715ed948b944b89a0db7bda607720a2da9e8fa2cf07cf","latestPrivateVersion":"1.28.6"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -688,6 +688,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.28.6',
+      date: '26 Dec 2026',
+      changes: [
+        'Move the 26 December Country Report study block to 13:27-16:27 after the reported lunch delay.'
+      ]
+    },
     {
       version: '1.28.5',
       date: '26 Dec 2026',
@@ -1248,7 +1255,8 @@ const scheduleChanges = [
   {revision:12, date:'20 Dec 2026', plannerVersion:'1.23.0', changes:['Added daily phase checklists, reconciled-day callouts and a timed Sunday weekly indexing/review forecast.']},
   {revision:13, date:'22 Dec 2026', plannerVersion:'1.23.1', changes:['Marked the 21 December Quiz 4/5 deadline complete from retained assessment evidence.']},
   {revision:14, date:'26 Dec 2026', plannerVersion:'1.28.3', changes:['Allocated the 26 December Country Report study block from 12:17-15:17 and added a bounded 28 December forum follow-up.']},
-  {revision:15, date:'26 Dec 2026', plannerVersion:'1.28.5', changes:['Moved the 26 December Country Report study allocation to 13:10-16:10 and added a fixed 17:00-18:00 basketball commitment.']}
+  {revision:15, date:'26 Dec 2026', plannerVersion:'1.28.5', changes:['Moved the 26 December Country Report study allocation to 13:10-16:10 and added a fixed 17:00-18:00 basketball commitment.']},
+  {revision:16, date:'26 Dec 2026', plannerVersion:'1.28.6', changes:['Moved the 26 December Country Report study allocation to 13:27-16:27 after the reported lunch delay.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1304,7 +1312,7 @@ const privatePlannerData = {
   {d:'2026-12-08', c:'ECON', k:'L', t:'Topic 2 Growth tutorial', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
-  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan', s:'planned', timing:'allocated', time:'13:10-16:10', estimate:'3h shared study block', approvedAt:'26 Dec'},
+  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan', s:'planned', timing:'allocated', time:'13:27-16:27', estimate:'3h shared study block', approvedAt:'26 Dec'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', fixed:true, time:'17:00-18:00', t:'Basketball', publicTitle:'Basketball', s:'planned'},
   {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence set + independent analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-28', c:'ECON', k:'A', t:'Country Report · finish Section 1 analysis', s:'planned', timing:'forecast'},
