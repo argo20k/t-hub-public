@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.28.7">
-<meta name="study-planner-updated-at" content="2026-12-26 14:07 Brisbane">
+<meta name="study-planner-version" content="1.28.8">
+<meta name="study-planner-updated-at" content="2026-12-26 14:10 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -656,7 +656,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.7","latestPrivateUpdatedAt":"2026-12-26 14:10 Brisbane","publishedAt":"2026-12-26 14:09 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"594ea4559d8a86c399c4ac5b02c16c7b8f94b80c2f3bab29623a1fb6c5688e25","latestPrivateVersion":"1.28.8"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.8","latestPrivateUpdatedAt":"2026-12-26 14:10 Brisbane","publishedAt":"2026-12-26 14:11 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"bad5a9b7344d87f5f5b91ff61b802f81231e4f29368286dccd776b6cb451ef43","latestPrivateVersion":"1.28.8"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -688,6 +688,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.28.8',
+      date: '26 Dec 2026',
+      changes: [
+        'Sort calendar events chronologically within each day so fixed basketball appears between the two study segments.'
+      ]
+    },
     {
       version: '1.28.7',
       date: '26 Dec 2026',
@@ -1264,7 +1271,8 @@ const scheduleChanges = [
   {revision:14, date:'26 Dec 2026', plannerVersion:'1.28.3', changes:['Allocated the 26 December Country Report study block from 12:17-15:17 and added a bounded 28 December forum follow-up.']},
   {revision:15, date:'26 Dec 2026', plannerVersion:'1.28.5', changes:['Moved the 26 December Country Report study allocation to 13:10-16:10 and added a fixed 17:00-18:00 basketball commitment.']},
   {revision:16, date:'26 Dec 2026', plannerVersion:'1.28.6', changes:['Moved the 26 December Country Report study allocation to 13:27-16:27 after the reported lunch delay.']},
-  {revision:17, date:'26 Dec 2026', plannerVersion:'1.28.7', changes:['Moved the Country Report study allocation to 14:07-16:40 plus 18:00-18:27 after the completed Lan meeting, preserving fixed basketball at 17:00-18:00.']}
+  {revision:17, date:'26 Dec 2026', plannerVersion:'1.28.7', changes:['Moved the Country Report study allocation to 14:07-16:40 plus 18:00-18:27 after the completed Lan meeting, preserving fixed basketball at 17:00-18:00.']},
+  {revision:18, date:'26 Dec 2026', plannerVersion:'1.28.8', changes:['Kept each day’s calendar cards in chronological time order, with 17:00 basketball between the two study segments.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1321,8 +1329,8 @@ const privatePlannerData = {
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
   {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan', s:'planned', timing:'allocated', time:'14:07-16:40', estimate:'2h33m study segment', approvedAt:'26 Dec'},
-  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · continue source/data-plan milestone', s:'planned', timing:'allocated', time:'18:00-18:27', estimate:'27m study segment', approvedAt:'26 Dec'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', fixed:true, time:'17:00-18:00', t:'Basketball', publicTitle:'Basketball', s:'planned'},
+  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · continue source/data-plan milestone', s:'planned', timing:'allocated', time:'18:00-18:27', estimate:'27m study segment', approvedAt:'26 Dec'},
   {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence set + independent analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-28', c:'ECON', k:'A', t:'Country Report · finish Section 1 analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-29', c:'ECON', k:'A', t:'Country Report · benchmark dataset and peer structure', s:'planned', timing:'forecast'},
@@ -1530,6 +1538,15 @@ const publicDayEvents = dayEvents => {
   };
   return fixed.concat(combined);
 };
+const chronologicalDayEvents = dayEvents => dayEvents
+  .map((event,index)=>({event,index,interval:eventInterval(event)}))
+  .sort((left,right)=>{
+    if (left.interval && right.interval) return left.interval.start-right.interval.start || left.index-right.index;
+    if (left.interval) return -1;
+    if (right.interval) return 1;
+    return left.index-right.index;
+  })
+  .map(item=>item.event);
 const completionState = (event, status) => {
   if (status === 'past-open') return {icon:'!', label:'Overdue', className:'state-past-open'};
   if (event.s === 'done') return {icon:'✓', label:'Complete', className:'state-complete'};
@@ -1779,7 +1796,9 @@ function renderCalendar() {
         cell.appendChild(clock);
       }
       const dayEvents = eventMap[key] || [];
-      const renderedDayEvents = isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents;
+      const renderedDayEvents = chronologicalDayEvents(
+        isPublicRendering() ? publicDayEvents(dayEvents) : dayEvents
+      );
       const visibleDayEvents = expanded
         ? renderedDayEvents
         : renderedDayEvents.filter(event=>!isCompletedFlexibleTask(event));
