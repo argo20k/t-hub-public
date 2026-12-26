@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.28.14">
-<meta name="study-planner-updated-at" content="2026-12-26 19:56 Brisbane">
+<meta name="study-planner-version" content="1.28.16">
+<meta name="study-planner-updated-at" content="2026-12-26 22:17 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -656,7 +656,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.14","latestPrivateUpdatedAt":"2026-12-26 22:17 Brisbane","publishedAt":"2026-12-26 20:00 Brisbane","legacy":false,"context":"public","pendingVersions":2,"fingerprint":"6a8e590b2e1369c3f569349deb3979d0358b624f6454138b39b3c6c1085831eb","latestPrivateVersion":"1.28.16"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.16","latestPrivateUpdatedAt":"2026-12-26 22:17 Brisbane","publishedAt":"2026-12-26 22:27 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"c283f0ee27246c699d1eb45a02e8dece271c599c1d867501f9179eaeebf19eba","latestPrivateVersion":"1.28.16"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -688,6 +688,20 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.28.16',
+      date: '26 Dec 2026',
+      changes: [
+        'Mark the completed 26 December study segments complete and move the remaining 29m source/data-plan outcome to a named 27 December forecast, removing the overdue state.'
+      ]
+    },
+    {
+      version: '1.28.15',
+      date: '26 Dec 2026',
+      changes: [
+        'Record 19:56-21:28 study and the 21:29-22:00 no-content Rocket League stream; carry the remaining 29m study to 27 December.'
+      ]
+    },
     {
       version: '1.28.14',
       date: '26 Dec 2026',
@@ -1320,6 +1334,8 @@ const scheduleChanges = [
   {revision:21, date:'26 Dec 2026', plannerVersion:'1.28.12', changes:['Recorded 15:10-16:09 study and the 16:09-17:24 break, then moved basketball to 17:24-18:24 and the remaining study to 19:14-21:15 after shower and dinner.']},
   {revision:22, date:'26 Dec 2026', plannerVersion:'1.28.13', changes:['Recorded basketball and return through 19:10, rest/dinner to 19:45, and remaining study from 19:45-21:46.']},
   {revision:23, date:'26 Dec 2026', plannerVersion:'1.28.14', changes:['Recorded rest and dinner through 19:56 and moved remaining study to 19:56-21:57.']},
+  {revision:24, date:'26 Dec 2026', plannerVersion:'1.28.15', changes:['Recorded 19:56-21:28 study and a 21:29-22:00 no-content Rocket League stream; assigned the remaining 29m study to 27 December.']},
+  {revision:25, date:'26 Dec 2026', plannerVersion:'1.28.16', changes:['Marked the 26 December study segments complete and converted the remaining 29m milestone into a named 27 December deferred destination rather than an overdue block.']},
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1375,12 +1391,14 @@ const privatePlannerData = {
   {d:'2026-12-08', c:'ECON', k:'L', t:'Topic 2 Growth tutorial', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
-  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan (first segment)', s:'open', timing:'allocated', time:'15:10-16:09', estimate:'59m elapsed; milestone unfinished', approvedAt:'26 Dec'},
+  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan (first study segment)', s:'done', timing:'allocated', time:'15:10-16:09', estimate:'59m completed; milestone continues tomorrow', approvedAt:'26 Dec'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', t:'Sleep break (approximate)', publicTitle:'Sleep break', s:'done', timing:'allocated', time:'16:09-16:47', estimate:'approx 38m'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', t:'Personal rest break (approximate)', publicTitle:'Personal rest', s:'done', timing:'allocated', time:'16:47-17:24', estimate:'approx 37m'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', fixed:true, time:'17:24-19:10', t:'Basketball and return home', publicTitle:'Basketball', s:'done'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', t:'Rest and dinner', publicTitle:'Rest and dinner', s:'done', timing:'allocated', time:'19:10-19:56', estimate:'46m', approvedAt:'26 Dec'},
-  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · continue source/data-plan milestone', s:'planned', timing:'allocated', time:'19:56-21:57', estimate:'2h01m study segment', approvedAt:'26 Dec'},
+  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · continue source/data-plan milestone (second study segment)', s:'done', timing:'allocated', time:'19:56-21:28', estimate:'1h32m completed; 29m deferred', approvedAt:'26 Dec'},
+  {d:'2026-12-26', c:'PERSONAL', k:'L', t:'Short Rocket League tournament stream — network-affected; no retained output', publicTitle:'Short Rocket League stream', s:'done', timing:'allocated', time:'21:29-22:00', estimate:'31m', approvedAt:'26 Dec'},
+  {d:'2026-12-27', c:'ECON', k:'A', t:'Deferred from 26 Dec: finish 29m Country Report source/data-plan remainder before Section 1', s:'planned', timing:'forecast', estimate:'29m'},
   {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence set + independent analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-28', c:'ECON', k:'A', t:'Country Report · finish Section 1 analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-29', c:'ECON', k:'A', t:'Country Report · benchmark dataset and peer structure', s:'planned', timing:'forecast'},
