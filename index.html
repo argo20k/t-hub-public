@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.28.2">
-<meta name="study-planner-updated-at" content="2026-12-22 15:11 Brisbane">
+<meta name="study-planner-version" content="1.28.3">
+<meta name="study-planner-updated-at" content="2026-12-26 12:31 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -655,7 +655,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.2","latestPrivateUpdatedAt":"2026-12-26 12:31 Brisbane","publishedAt":"2026-12-22 15:12 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"54b4852aee6f8fdbc67f75c99db678720ef31cf0ea38a3266e226cc1ac3e42fe","latestPrivateVersion":"1.28.3"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.28.3","latestPrivateUpdatedAt":"2026-12-26 12:31 Brisbane","publishedAt":"2026-12-26 12:54 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"25380528b5de98d8bf15041d540b0c64b2ffd075a4d24214cf0616e4918f3d2b","latestPrivateVersion":"1.28.3"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -687,6 +687,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.28.3',
+      date: '26 Dec 2026',
+      changes: [
+        'Mirror the approved 26 December Country Report allocation and add a bounded 28 December STAT forum follow-up.'
+      ]
+    },
     {
       version: '1.28.2',
       date: '22 Dec 2026',
@@ -1224,7 +1231,8 @@ const scheduleChanges = [
   {revision:10, date:'20 Dec 2026', plannerVersion:'1.21.6', changes:['Closed the Sunday diagnostic block early; remaining questions are deferred without a new scheduled time.']},
   {revision:11, date:'20 Dec 2026', plannerVersion:'1.22.0', changes:['Protected 21-25 December from study, moved the Country Report evidence route to 26 December and assigned every open prerequisite a named destination.']},
   {revision:12, date:'20 Dec 2026', plannerVersion:'1.23.0', changes:['Added daily phase checklists, reconciled-day callouts and a timed Sunday weekly indexing/review forecast.']},
-  {revision:13, date:'22 Dec 2026', plannerVersion:'1.23.1', changes:['Marked the 21 December Quiz 4/5 deadline complete from retained assessment evidence.']}
+  {revision:13, date:'22 Dec 2026', plannerVersion:'1.23.1', changes:['Marked the 21 December Quiz 4/5 deadline complete from retained assessment evidence.']},
+  {revision:14, date:'26 Dec 2026', plannerVersion:'1.28.3', changes:['Allocated the 26 December Country Report study block from 12:17-15:17 and added a bounded 28 December forum follow-up.']}
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1258,7 +1266,8 @@ const privatePlannerData = {
   {d:'2026-12-20', c:'STAT', k:'L', t:'Week 3 close-out and next-resource plan', s:'done', timing:'allocated', time:'15:00-15:15', estimate:'15m', approvedAt:'20 Dec 14:15 approx.'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'Quiz 4/5 status already complete; verify only on discrepancy', s:'done'},
   {d:'2026-12-21', c:'STAT', k:'A', t:'14:00 · Quizzes 4/5 individual deadlines', s:'done', a:true},
-  {d:'2026-12-26', c:'STAT', k:'L', t:'Index Quiz 6/7 and Research Project releases · waiting if unavailable', s:'planned', timing:'forecast'},
+  {d:'2026-12-26', c:'STAT', k:'L', t:'Index Quiz 6/7 and Research Project releases within the approved study block · waiting if unavailable', s:'planned', timing:'forecast'},
+  {d:'2026-12-28', c:'STAT', k:'L', t:'Check Ed #49 once for an assignment-results timing answer', publicTitle:'Study source follow-up', s:'planned', timing:'forecast'},
   {d:'2026-12-27', c:'STUDY', k:'L', t:'Weekly indexing + next-week review', publicTitle:'Weekly study review', s:'planned', timing:'forecast', time:'Sun 15:00-15:30', estimate:'est. 30m'},
   {d:'2027-01-05', c:'STAT', k:'A', fixed:true, time:'Tue 18:00-19:30', t:'Applied Class 6 + collaborative Quiz 6', s:'planned'},
   {d:'2027-01-08', c:'STAT', k:'A', fixed:true, time:'Fri 13:30-15:00', t:'Applied Class 7 + collaborative Quiz 7', s:'planned'},
@@ -1279,7 +1288,7 @@ const privatePlannerData = {
   {d:'2026-12-08', c:'ECON', k:'L', t:'Topic 2 Growth tutorial', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Lecture · Inflation', s:'done'},
   {d:'2026-12-10', c:'ECON', k:'L', t:'Topic 3 Unemployment tutorial', s:'done'},
-  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan', s:'planned', timing:'forecast'},
+  {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · Topic 1-4 prerequisite gate + source/data plan', s:'planned', timing:'allocated', time:'12:17-15:17', estimate:'3h shared study block', approvedAt:'26 Dec'},
   {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence set + independent analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-28', c:'ECON', k:'A', t:'Country Report · finish Section 1 analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-29', c:'ECON', k:'A', t:'Country Report · benchmark dataset and peer structure', s:'planned', timing:'forecast'},
