@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.25">
-<meta name="study-planner-version" content="1.30.0">
-<meta name="study-planner-updated-at" content="2026-12-27 12:04 Brisbane">
+<meta name="study-planner-version" content="1.31.0">
+<meta name="study-planner-updated-at" content="2026-12-27 17:12 Brisbane">
 <title>UQ Summer Semester 2026 Planner</title>
 <style>
   :root {
@@ -656,7 +656,7 @@
   <div id="visualReviewBody" class="visual-review-body"></div>
 </dialog>
 <!-- PUBLICATION_STATE_START -->
-<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.30.0","latestPrivateUpdatedAt":"2026-12-27 17:12 Brisbane","publishedAt":"2026-12-27 12:10 Brisbane","legacy":false,"context":"public","pendingVersions":1,"fingerprint":"aba8b0798369795e003420dfc5b00f33eb908fb8860cf057037fe89de693d465","latestPrivateVersion":"1.31.0"};</script>
+<script>window.STUDY_PLANNER_PUBLIC_STATE = {"version":"1.31.0","latestPrivateUpdatedAt":"2026-12-27 17:12 Brisbane","publishedAt":"2026-12-27 17:28 Brisbane","legacy":false,"context":"public","pendingVersions":0,"fingerprint":"b29962cfc64a0535ab91458c690f551b8fef533fc11dbe34bbdc8936b3816c5f","latestPrivateVersion":"1.31.0"};</script>
 <!-- PUBLICATION_STATE_END -->
 <script>
 const themeKey = 'study-planner-theme';
@@ -688,6 +688,13 @@ const plannerMeta = {
   version: document.querySelector('meta[name="study-planner-version"]').content,
   updatedAt: document.querySelector('meta[name="study-planner-updated-at"]').content,
   releaseNotes: [
+    {
+      version: '1.31.0',
+      date: '27 Dec 2026',
+      changes: [
+        'Recorded an incomplete Country Report study attempt, moved the evening prerequisite block, and left dependent evidence/analysis unallocated.'
+      ]
+    },
     {
       version: '1.30.0',
       date: '27 Dec 2026',
@@ -1352,6 +1359,7 @@ const scheduleChanges = [
   {revision:25, date:'26 Dec 2026', plannerVersion:'1.28.16', changes:['Marked the 26 December study segments complete and converted the remaining 29m milestone into a named 27 December deferred destination rather than an overdue block.']},
   {revision:26, date:'27 Dec 2026', plannerVersion:'1.29.0', changes:['Allocated the 27 December Country Report remainder and Section 1 evidence/analysis blocks; retained the 15:00 Studies review.']},
   {revision:27, date:'27 Dec 2026', plannerVersion:'1.30.0', changes:['Moved the 27 December Country Report allocation to the updated Dayframe times and shifted the weekly Studies review to 15:30.']},
+  {revision:28, date:'27 Dec 2026', plannerVersion:'1.31.0', changes:['Recorded incomplete Country Report work and moved the remaining prerequisite block to the evening; dependent work remains unallocated.']},
 ];
 const visibleScheduleChanges = () => plannerMode==='published'
   ? scheduleChanges.filter(change=>versionAtLeast(publicState.version,change.plannerVersion))
@@ -1414,10 +1422,10 @@ const privatePlannerData = {
   {d:'2026-12-26', c:'PERSONAL', k:'L', t:'Rest and dinner', publicTitle:'Rest and dinner', s:'done', timing:'allocated', time:'19:10-19:56', estimate:'46m', approvedAt:'26 Dec'},
   {d:'2026-12-26', c:'ECON', k:'A', t:'Country Report · continue source/data-plan milestone (second study segment)', s:'done', timing:'allocated', time:'19:56-21:28', estimate:'1h32m completed; 29m deferred', approvedAt:'26 Dec'},
   {d:'2026-12-26', c:'PERSONAL', k:'L', t:'Short Rocket League tournament stream — network-affected; no retained output', publicTitle:'Short Rocket League stream', s:'done', timing:'allocated', time:'21:29-22:00', estimate:'31m', approvedAt:'26 Dec'},
-  {d:'2026-12-27', c:'ECON', k:'A', t:'Deferred from 26 Dec: finish 29m Country Report source/data-plan remainder before Section 1', s:'planned', timing:'allocated', time:'12:04-12:33', estimate:'29m', approvedAt:'27 Dec'},
-  {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence set', s:'planned', timing:'allocated', time:'12:33-13:33', estimate:'1h', approvedAt:'27 Dec'},
-  {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 independent analysis and evidence gaps', s:'planned', timing:'allocated', time:'14:03-15:23', estimate:'1h20m', approvedAt:'27 Dec'},
-  {d:'2026-12-27', c:'ECON', k:'A', t:'Weekly Studies index/review and release check', s:'planned', timing:'allocated', time:'15:30-16:00', estimate:'30m', approvedAt:'27 Dec'},
+  {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · source/data-plan prerequisite (incomplete attempt)', s:'done', timing:'allocated', time:'12:04-12:34', estimate:'about 30m; task not complete', approvedAt:'27 Dec'},
+  {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · continue source/data-plan prerequisite; task remains incomplete', s:'planned', timing:'allocated', time:'17:15-18:15', estimate:'1h', approvedAt:'27 Dec'},
+  {d:'2026-12-27', c:'ECON', k:'A', t:'Country Report · Section 1 evidence and independent analysis', s:'planned', timing:'forecast'},
+  {d:'2026-12-27', c:'ECON', k:'A', t:'Weekly Studies index/review and release check', s:'planned', timing:'forecast', estimate:'30m'},
   {d:'2026-12-28', c:'ECON', k:'A', t:'Country Report · finish Section 1 analysis', s:'planned', timing:'forecast'},
   {d:'2026-12-29', c:'ECON', k:'A', t:'Country Report · benchmark dataset and peer structure', s:'planned', timing:'forecast'},
   {d:'2026-12-30', c:'ECON', k:'A', t:'Country Report · Section 2 analysis and original figures', s:'planned', timing:'forecast'},
